@@ -31,7 +31,9 @@ function avvia() {
     }
     btn.disabled = false; btn.textContent = 'Apri la piantina 3D';
   });
-  dlg.addEventListener('close', () => { if (vista) { vista.chiudi(); vista = null; } });
+  dlg.addEventListener('close', () => { if (vista) { vista.chiudi(); vista = null; } if (/^#3d/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+  // link condivisibile (#3d, #3d-pista-13, #3d-impianto-Leiss%C3%A9): apre subito la piantina
+  if (/^#3d/.test(location.hash)) btn.click();
   $('p3dX').addEventListener('click', () => dlg.close());
 }
 
@@ -90,7 +92,7 @@ function meteoAdesso(d, t) {
   const f = g && Array.isArray(g.fasce) ? g.fasce.find(x => x && x.nome === nome) : null;
   // Per provare: ?meteo=71 (codice WMO, solo per la vista)
   const prova = /[?&]meteo=(\d{1,2})(?:&|$)/.exec(location.search);
-  if (prova && WMO.has(+prova[1])) return { tipo: WMO.get(+prova[1]), neve: 5, pioggia: 5, testo: NOMEMETEO[WMO.get(+prova[1])] + ' (simulato)' };
+  if (prova && WMO.has(+prova[1])) return { tipo: WMO.get(+prova[1]), codice: +prova[1], t: -3, fascia: 'simulata', neve: 5, pioggia: 5, testo: NOMEMETEO[WMO.get(+prova[1])] + ' (simulato)' };
   if (!f || !Number.isInteger(f.codice) || !WMO.has(f.codice)) return { tipo: null, testo: 'previsione non disponibile per quest\'ora' };
   const num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b ? v : null;
   const neve = num(f.neveCm, 0, 300), pioggia = num(f.pioggiaMm, 0, 500);
@@ -99,7 +101,7 @@ function meteoAdesso(d, t) {
   if (tipo === 'neve' && neve != null) testo += `, ${String(Math.round(neve * 10) / 10).replace('.', ',')} cm`;
   if (tipo === 'pioggia' && pioggia != null) testo += `, ${String(Math.round(pioggia * 10) / 10).replace('.', ',')} mm`;
   const ore = typeof f.ore === 'string' ? f.ore.slice(0, 10) : '';
-  return { tipo, neve, pioggia, testo: `${testo} (previsione Open-Meteo, ${nome.toLowerCase()} ${ore})` };
+  return { tipo, neve, pioggia, codice: f.codice, t: num(f.tMedia, -50, 40), fascia: `${nome.toLowerCase()} ${ore}`, testo: `${testo} (previsione Open-Meteo, ${nome.toLowerCase()} ${ore})` };
 }
 
 // ---------- posizione del sole (approssimata, basta per luce e giorno/notte) ----------
@@ -114,18 +116,28 @@ function sole(date, lat, lon) {
 }
 
 // ---------- vista ----------
+const COLORI = { blu: '#2f7bff', rossa: '#ff2d46', nera: '#17171c', raccordo: '#c9ccd8' };
+const NOMECOL = { blu: 'Blu · facile', rossa: 'Rossa · media', nera: 'Nera · difficile', raccordo: 'Collegamento tra piste' };
+const km = m => (m / 1000).toFixed(1).replace('.', ',') + ' km';
+const mt = m => Math.round(m).toLocaleString('it') + ' m';
+const hmTesto = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+
 async function creaVista(dlg, dir) {
   const ok = r => { if (!r.ok) throw new Error('file mancante: ' + r.url.split('/').pop().split('?')[0]); return r; };
-  const [T, scena, orari, dati, buf] = await Promise.all([
+  const ui = costruisciUI(dlg);
+  const hashIniziale = location.hash;
+  const [T, scena, orari, dati, buf, bufAlb] = await Promise.all([
     import('../vendor/three-0.187.0.js'),
     fetch(dir + 'scena.json').then(ok).then(r => r.json()),
     fetch(dir + 'orari.json').then(ok).then(r => r.json()),
     fetch('data.json?' + Date.now(), { cache: 'no-store' }).then(ok).then(r => r.json()).catch(() => null),
-    fetch(dir + 'terreno.bin').then(ok).then(r => r.arrayBuffer())
+    fetch(dir + 'terreno.bin').then(ok).then(r => r.arrayBuffer()),
+    fetch(dir + 'alberi.bin').then(ok).then(r => r.arrayBuffer()).catch(() => new ArrayBuffer(0))
   ]);
   const ter = scena && scena.terreno;
   if (!ter || !Number.isInteger(ter.nx) || !Number.isInteger(ter.nz) || buf.byteLength !== ter.nx * ter.nz * 2) throw new Error('rilievo non valido');
   if (!Array.isArray(scena.piste) || !Array.isArray(scena.impianti)) throw new Error('scena non valida');
+  ui.stato('Preparo il rilievo…');
 
   const { nx, nz, cella, x0, z0 } = ter;
   const dv = new DataView(buf), H = new Float32Array(nx * nz);
@@ -134,27 +146,38 @@ async function creaVista(dlg, dir) {
     let gx = (x - x0) / cella, gz = (z - z0) / cella;
     gx = Math.max(0, Math.min(nx - 1.001, gx)); gz = Math.max(0, Math.min(nz - 1.001, gz));
     const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, k = j * nx + i;
-    // stessa interpolazione dei triangoli del terreno (diagonale da (i+1,j) a (i,j+1))
     if (fx + fz <= 1) return H[k] + (H[k + 1] - H[k]) * fx + (H[k + nx] - H[k]) * fz;
     return H[k + nx + 1] + (H[k + nx] - H[k + nx + 1]) * (1 - fx) + (H[k + 1] - H[k + nx + 1]) * (1 - fz);
   };
+  const C = h => new T.Color(h);
 
-  const ui = costruisciUI(dlg);
   const canvas = ui.canvas;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'default' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(45, 1, 20, 80000);
+  const camera = new T.PerspectiveCamera(50, 1, 15, 90000);
   const controls = new T.OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 220; controls.maxDistance = 16000;
+  controls.enableDamping = true; controls.dampingFactor = 0.085;
+  controls.maxPolarAngle = 1.45; controls.minDistance = 150; controls.maxDistance = 20000;
   controls.screenSpacePanning = false;
+  controls.touches = { ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_PAN };
 
-  // --- terreno ---
-  const pos = new Float32Array(nx * nz * 3), col = new Float32Array(nx * nz * 3);
+  // --- cielo: sfera con sfumatura ---
+  const uCielo = { uBasso: { value: C('#c9d8ee') }, uAlto: { value: C('#2a5aa8') } };
+  const cielo = new T.Mesh(new T.SphereGeometry(60000, 32, 16), new T.ShaderMaterial({
+    side: T.BackSide, depthWrite: false, uniforms: uCielo,
+    vertexShader: 'varying float vH; void main(){ vH = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 uBasso; uniform vec3 uAlto; varying float vH; void main(){ gl_FragColor = vec4(mix(uBasso, uAlto, pow(clamp(vH,0.0,1.0),0.5)),1.0);\n#include <colorspace_fragment>\n}'
+  }));
+  scene.add(cielo);
+
+  // --- terreno: foto Sentinel-2 con neve in quota, luce calcolata qui ---
+  const pos = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2);
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
-    const k = j * nx + i; pos[k * 3] = x0 + i * cella; pos[k * 3 + 1] = H[k]; pos[k * 3 + 2] = z0 + j * cella;
+    const k = j * nx + i;
+    pos[k * 3] = x0 + i * cella; pos[k * 3 + 1] = H[k]; pos[k * 3 + 2] = z0 + j * cella;
+    uv[k * 2] = i / (nx - 1); uv[k * 2 + 1] = 1 - j / (nz - 1);
   }
   const idx = new Uint32Array((nx - 1) * (nz - 1) * 6); let q = 0;
   for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) {
@@ -163,87 +186,189 @@ async function creaVista(dlg, dir) {
   }
   const gTer = new T.BufferGeometry();
   gTer.setAttribute('position', new T.BufferAttribute(pos, 3));
+  gTer.setAttribute('uv', new T.BufferAttribute(uv, 2));
   gTer.setIndex(new T.BufferAttribute(idx, 1));
   gTer.computeVertexNormals();
-  const nrm = gTer.attributes.normal.array;
-  const C = (h) => new T.Color(h);
-  const cNeve = C('#f4f7fc'), cBosco = C('#3f5a48'), cRoccia = C('#8c8790'), cValle = C('#7a786c');
-  const tmp = new T.Color();
-  for (let k = 0; k < nx * nz; k++) {
-    const h = H[k], ny = nrm[k * 3 + 1];
-    tmp.copy(cNeve);
-    const bosco = Math.max(0, Math.min(1, (2150 - h) / 250)) * Math.max(0, Math.min(1, (ny - 0.72) / 0.12));
-    tmp.lerp(cBosco, bosco * 0.45);
-    tmp.lerp(cValle, Math.max(0, Math.min(1, (1100 - h) / 400)));
-    tmp.lerp(cRoccia, Math.max(0, Math.min(1, (0.78 - ny) / 0.15)) * 0.8);
-    col[k * 3] = tmp.r; col[k * 3 + 1] = tmp.g; col[k * 3 + 2] = tmp.b;
+  const texSat = await new Promise((res, rej) => new T.TextureLoader().load(dir + 'satellite.jpg', res, undefined, () => rej(new Error('foto satellitare mancante'))));
+  texSat.colorSpace = T.SRGBColorSpace; texSat.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const uTer = { uMap: { value: texSat }, uSole: { value: new T.Vector3(0.3, 0.8, -0.5).normalize() }, uColSole: { value: C('#ffffff') }, uAmb: { value: C('#8090a8') },
+                 uNeve: { value: 1 }, uSpento: { value: 0 }, uNotte: { value: 0 } };
+  const mTer = new T.ShaderMaterial({ uniforms: uTer,
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying float vH; void main(){ vUv = uv; vN = normal; vH = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D uMap; uniform vec3 uSole; uniform vec3 uColSole; uniform vec3 uAmb; uniform float uNeve; uniform float uSpento; uniform float uNotte;
+      varying vec2 vUv; varying vec3 vN; varying float vH;
+      void main(){
+        vec3 c = texture2D(uMap, vUv).rgb; vec3 n = normalize(vN);
+        float lum = dot(c, vec3(0.299,0.587,0.114));
+        float bosco = 1.0 - smoothstep(0.035, 0.075, lum);
+        float ripido = smoothstep(0.62, 0.45, n.y);
+        float neve = uNeve * smoothstep(850.0, 1250.0, vH) * (1.0 - bosco*0.75) * (1.0 - ripido*0.6);
+        vec3 bianco = mix(vec3(0.78,0.84,0.95), vec3(0.97,0.98,1.0), smoothstep(0.55, 0.95, n.y));
+        vec3 base = mix(c * 1.25, bianco, neve);
+        base = mix(base, base * vec3(0.9,0.95,1.0) + vec3(0.0,0.0,0.02), bosco * neve);
+        vec3 luce = uAmb + uColSole * max(dot(n, uSole), 0.0);
+        vec3 col = base * luce;
+        col = mix(col, col * vec3(0.55,0.62,0.85), uNotte);
+        float g = dot(col, vec3(0.33)); col = mix(col, vec3(g) * 0.55, uSpento * 0.8);
+        gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
+      }` });
+  const terreno = new T.Mesh(gTer, mTer);
+  scene.add(terreno);
+  // bordi del "plastico": pareti scure fino a 300 m
+  {
+    const v = [], bordo = [];
+    for (let i = 0; i < nx; i++) bordo.push([i, 0]);
+    for (let j = 1; j < nz; j++) bordo.push([nx - 1, j]);
+    for (let i = nx - 2; i >= 0; i--) bordo.push([i, nz - 1]);
+    for (let j = nz - 2; j >= 0; j--) bordo.push([0, j]);
+    for (let k = 0; k < bordo.length - 1; k++) {
+      const [ia, ja] = bordo[k], [ib, jb] = bordo[k + 1];
+      const xa = x0 + ia * cella, za = z0 + ja * cella, xb = x0 + ib * cella, zb = z0 + jb * cella, ha = H[ja * nx + ia], hb = H[jb * nx + ib];
+      v.push(xa, ha, za, xa, 300, za, xb, 300, zb, xa, ha, za, xb, 300, zb, xb, hb, zb);
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3));
+    scene.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: C('#1b1426'), side: T.DoubleSide })));
   }
-  gTer.setAttribute('color', new T.BufferAttribute(col, 3));
-  const mTer = new T.MeshLambertMaterial({ vertexColors: true });
-  scene.add(new T.Mesh(gTer, mTer));
 
-  // --- piste: nastri sul terreno; chiuse = trasparenti, desaturate, bordi sfumati ---
-  const COLORI = { blu: '#2f7bff', rossa: '#ff2d46', nera: '#141418', raccordo: '#c9c9d4' };
-  const vs = `attribute float lato; varying float vL; void main(){ vL = lato; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
-  const fs = `uniform vec3 uCol; uniform float uOp; uniform float uSoft; uniform float uBordo; uniform float uLum; uniform float uSel; varying float vL;
-    void main(){ float d = abs(vL); float a = 1.0 - smoothstep(1.0 - uSoft, 1.0, d);
-      vec3 c = mix(uCol, vec3(1.0), step(0.62, d) * uBordo);
-      c = mix(c, vec3(1.0, 0.95, 0.4), uSel * 0.55);
-      gl_FragColor = vec4(c * uLum, a * uOp); }`;
-  const piste = [];
+  // --- alberi (punti precalcolati dove la foto mostra bosco) ---
+  let alberi = null, nAlb = 0; const albM = [];
+  {
+    const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
+    nAlb = Math.min(20000, a.length / 3);
+    if (nAlb) {
+      const g = new T.ConeGeometry(4.2, 16, 5); g.translate(0, 8, 0);
+      const col = [], p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const t = p.getY(i) / 16; const c = C('#1f4a33').lerp(C('#e9eef6'), Math.max(0, t - 0.5) * 1.6); col.push(c.r, c.g, c.b); }
+      g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+      alberi = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true }), nAlb);
+      const d = new T.Object3D();
+      for (let k = 0; k < nAlb; k++) {
+        const x = x0 + a[k * 3] / 10, z = z0 + a[k * 3 + 1] / 10, s = a[k * 3 + 2] / 100;
+        d.position.set(x, quota(x, z) - 1, z); d.rotation.set(0, k, 0); d.scale.set(s, s * (0.9 + (k % 5) * 0.06), s); d.updateMatrix();
+        alberi.setMatrixAt(k, d.matrix); albM.push([x, z, d.matrix.clone()]);
+      }
+      scene.add(alberi);
+    }
+  }
+  const ZERO = new T.Matrix4().makeScale(0, 0, 0);
+  let albNascosti = [];
+  function liberaAlberi(punti, r) {
+    if (!alberi) return;
+    albNascosti.forEach(k => alberi.setMatrixAt(k, albM[k][2])); albNascosti = [];
+    if (punti) {
+      const cs = 100, griglia = new Map();
+      for (const p of punti) { const key = Math.floor(p[0] / cs) + ',' + Math.floor(p[1] / cs); if (!griglia.has(key)) griglia.set(key, []); griglia.get(key).push(p); }
+      for (let k = 0; k < albM.length; k++) {
+        const [x, z] = albM[k], gx = Math.floor(x / cs), gz = Math.floor(z / cs); let vicino = false;
+        for (let a = -1; a <= 1 && !vicino; a++) for (let b = -1; b <= 1 && !vicino; b++) { const L = griglia.get((gx + a) + ',' + (gz + b)); if (L) for (const p of L) if ((p[0] - x) ** 2 + (p[1] - z) ** 2 < r * r) { vicino = true; break; } }
+        if (vicino) { alberi.setMatrixAt(k, ZERO); albNascosti.push(k); }
+      }
+    }
+    alberi.instanceMatrix.needsUpdate = true;
+  }
+
+  // --- piste: nastri sul terreno orientati in discesa (uv.x = metri dall'inizio) ---
+  const vsNastro = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }';
+  const fsNastro = `uniform vec3 uCol; uniform float uOp; uniform float uMorbido; uniform float uBordo; uniform float uFlusso; uniform float uT; uniform float uLum; uniform float uW;
+    varying vec2 vUv;
+    void main(){
+      float e = abs(vUv.y - 0.5) * 2.0;
+      float a = uOp * (1.0 - smoothstep(1.0 - uMorbido, 1.0, e));
+      vec3 c = mix(uCol, vec3(1.0), smoothstep(0.66, 0.8, e) * uBordo);
+      float ch = fract((vUv.x - uT * 55.0) / 55.0);
+      float freccia = step(abs(vUv.y - 0.5) * 1.15 + ch, 0.55) * step(0.2, ch);
+      c = mix(c, vec3(1.0, 0.93, 0.45), freccia * uFlusso);
+      gl_FragColor = vec4(c * uLum, a);
+      #include <colorspace_fragment>
+    }`;
+  const fsAlone = 'uniform vec3 uCol; varying vec2 vUv; void main(){ float e = 1.0 - abs(vUv.y - 0.5) * 2.0; gl_FragColor = vec4(uCol, e * e * 0.6);\n#include <colorspace_fragment>\n}';
+  function nastro(pts, w, mat, alza) {
+    const p = [];
+    for (let k = 0; k < pts.length - 1; k++) { const a = pts[k], b = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let t = 0; t < n; t++) p.push([a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n]); }
+    p.push(pts[pts.length - 1]);
+    const v = [], u = [], ix = []; let dist = 0;
+    for (let k = 0; k < p.length; k++) {
+      const a = p[Math.max(0, k - 1)], b = p[Math.min(p.length - 1, k + 1)];
+      let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+      if (k) dist += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
+      const hc = quota(p[k][0], p[k][1]);
+      for (const s of [-1, 1]) { const x = p[k][0] - tz * w / 2 * s, z = p[k][1] + tx * w / 2 * s; v.push(x, Math.max(quota(x, z), hc) + alza, z); u.push(dist, s < 0 ? 0 : 1); }
+      if (k) { const o = (k - 1) * 2; ix.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(ix);
+    const m = new T.Mesh(g, mat); m.renderOrder = 2; return m;
+  }
+  // tratti raggruppati per numero (una pista OSM è fatta di più tratti)
+  const gruppi = new Map();
+  let nRacc = 0;
   for (const p of scena.piste) {
     if (!p || !Array.isArray(p.p) || p.p.length < 2) continue;
-    const pts = p.p.filter(v => Array.isArray(v) && Number.isFinite(v[0]) && Number.isFinite(v[1]));
+    let pts = p.p.filter(v => Array.isArray(v) && Number.isFinite(v[0]) && Number.isFinite(v[1]));
     if (pts.length < 2) continue;
-    const racc = p.colore === 'raccordo' || p.n == null;
-    const W = racc ? 18 : 34;
-    const P = new Float32Array(pts.length * 6), L = new Float32Array(pts.length * 2), I = [];
-    for (let k = 0; k < pts.length; k++) {
-      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
-      let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
-      const ox = -tz * W / 2, oz = tx * W / 2;
-      const xa = pts[k][0] + ox, za = pts[k][1] + oz, xb = pts[k][0] - ox, zb = pts[k][1] - oz;
-      P.set([xa, quota(xa, za) + 3, za, xb, quota(xb, zb) + 3, zb], k * 6);
-      L[k * 2] = -1; L[k * 2 + 1] = 1;
-      if (k) { const s = (k - 1) * 2; I.push(s, s + 1, s + 2, s + 1, s + 3, s + 2); }
-    }
-    const g = new T.BufferGeometry();
-    g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('lato', new T.BufferAttribute(L, 1)); g.setIndex(I);
-    const m = new T.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, transparent: true, depthWrite: false, side: T.DoubleSide,
-      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
-      uniforms: { uCol: { value: C(COLORI[p.colore] || COLORI.raccordo) }, uOp: { value: 1 }, uSoft: { value: 0.15 }, uBordo: { value: 1 }, uLum: { value: 1 }, uSel: { value: 0 } } });
-    const mesh = new T.Mesh(g, m); mesh.renderOrder = racc ? 1 : 2;
-    scene.add(mesh);
-    piste.push({ n: typeof p.n === 'string' ? p.n : null, nome: String(p.nome || '').slice(0, 80), colore: p.colore, racc, mesh, m, pts,
-                 len: pts.reduce((s, v, k) => k ? s + Math.hypot(v[0] - pts[k - 1][0], v[1] - pts[k - 1][1]) : 0, 0) });
+    if (quota(pts[0][0], pts[0][1]) < quota(pts[pts.length - 1][0], pts[pts.length - 1][1])) pts = pts.slice().reverse();
+    const racc = p.colore === 'raccordo' || typeof p.n !== 'string';
+    const key = racc ? 'r' + (nRacc++) : 'n' + p.n;
+    if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
+    gruppi.get(key).tratti.push(pts);
   }
-  // numeri delle piste: sul tratto più lungo di ogni numero
-  const etichette = new Map();
-  for (const p of piste) if (p.n && (!etichette.has(p.n) || etichette.get(p.n).len < p.len)) etichette.set(p.n, p);
-  const sprites = [];
-  for (const [n, p] of etichette) {
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const x = c.getContext('2d');
-    x.fillStyle = COLORI[p.colore] || '#888'; x.strokeStyle = '#fff'; x.lineWidth = 6;
-    x.beginPath(); x.arc(32, 32, 27, 0, 7); x.fill(); x.stroke();
-    x.fillStyle = '#fff'; x.font = `700 ${n.length > 2 ? 22 : 28}px system-ui,-apple-system,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText(n, 32, 34);
-    const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace;
-    const sm = new T.SpriteMaterial({ map: tex, sizeAttenuation: false, depthWrite: false, depthTest: false, transparent: true });
-    const s = new T.Sprite(sm); s.scale.set(0.034, 0.034, 1); s.renderOrder = 5;
-    const mid = p.pts[Math.floor(p.pts.length / 2)];
-    s.position.set(mid[0], quota(mid[0], mid[1]) + 30, mid[1]);
-    scene.add(s); sprites.push({ n, s, sm });
+  const piste = [];
+  for (const g of gruppi.values()) {
+    const w = g.racc ? 14 : 28;
+    const m = new T.ShaderMaterial({ vertexShader: vsNastro, fragmentShader: fsNastro, transparent: true, depthWrite: false, side: T.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
+      uniforms: { uCol: { value: C(COLORI[g.colore] || COLORI.raccordo) }, uOp: { value: 1 }, uMorbido: { value: 0.12 }, uBordo: { value: 1 }, uFlusso: { value: 0 }, uT: { value: 0 }, uLum: { value: 1 }, uW: { value: w } } });
+    const gr = new T.Group(); g.tratti.forEach(t => gr.add(nastro(t, w, m, 3.5)));
+    scene.add(gr);
+    g.m = m; g.gr = gr; g.w = w;
+    g.pts = g.tratti.flat();
+    g.prof = profilo(g.tratti);
+    piste.push(g);
+  }
+  function profilo(tratti) {
+    const tr = tratti.map(t => t.map(v => [v[0], v[1], quota(v[0], v[1])]));
+    tr.sort((a, b) => b[0][2] - a[0][2]);
+    const usati = new Set([0]); let cat = tr[0].slice();
+    for (;;) {
+      const fine = cat[cat.length - 1]; let best = -1, bd = 80;
+      tr.forEach((t, k) => { if (!usati.has(k)) { const d = Math.hypot(t[0][0] - fine[0], t[0][1] - fine[1]); if (d < bd) { bd = d; best = k; } } });
+      if (best < 0) break; usati.add(best); cat = cat.concat(tr[best]);
+    }
+    const dist = [0]; for (let k = 1; k < cat.length; k++) dist.push(dist[k - 1] + Math.hypot(cat[k][0] - cat[k - 1][0], cat[k][1] - cat[k - 1][1]));
+    let pmax = 0;
+    for (let k = 0, m = 0; k < cat.length; k++) { while (m < cat.length - 1 && dist[m] - dist[k] < 60) m++; const dd = dist[m] - dist[k]; if (dd >= 50) pmax = Math.max(pmax, (cat[k][2] - cat[m][2]) / dd); }
+    const tutte = tr.flat();
+    let alto = tutte[0], basso = tutte[0]; for (const v of tutte) { if (v[2] > alto[2]) alto = v; if (v[2] < basso[2]) basso = v; }
+    const lun = tr.reduce((s, t) => s + t.reduce((a, v, k) => k ? a + Math.hypot(v[0] - t[k - 1][0], v[1] - t[k - 1][1]) : 0, 0), 0);
+    return { cat, dist, lun, alto, basso, pmax };
+  }
+
+  // --- etichette (canvas, font di sistema) ---
+  function etichetta(testo, sfondo, grande) {
+    const k = 2, c = document.createElement('canvas'), x = c.getContext('2d'), f = (grande ? 26 : 20) * k;
+    const font = `700 ${f}px system-ui,-apple-system,"Segoe UI",sans-serif`; x.font = font;
+    const w = Math.ceil(Math.max(f + 14 * k, x.measureText(testo).width + 22 * k)), h = Math.ceil(f + 14 * k);
+    c.width = w; c.height = h; x.font = font;
+    const r = h / 2 - 2 * k;
+    x.fillStyle = sfondo; x.strokeStyle = 'rgba(255,255,255,0.95)'; x.lineWidth = 3 * k;
+    x.beginPath(); x.moveTo(r + 2 * k, 2 * k); x.arcTo(w - 2 * k, 2 * k, w - 2 * k, h - 2 * k, r); x.arcTo(w - 2 * k, h - 2 * k, 2 * k, h - 2 * k, r); x.arcTo(2 * k, h - 2 * k, 2 * k, 2 * k, r); x.arcTo(2 * k, 2 * k, w - 2 * k, 2 * k, r); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(testo, w / 2, h / 2 + k);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace;
+    const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, sizeAttenuation: false, transparent: true }));
+    const sc = 0.00058 / k; s.scale.set(w * sc, h * sc, 1); s.renderOrder = 10; scene.add(s); return s;
+  }
+  for (const g of piste) if (g.n) {
+    let best = g.tratti[0]; for (const t of g.tratti) if (t.length > best.length) best = t;
+    const v = best[Math.floor(best.length * 0.45)];
+    g.bollo = etichetta(g.n, COLORI[g.colore] || '#666', false); g.bollo.position.set(v[0], quota(v[0], v[1]) + 25, v[1]);
   }
 
   // --- impianti ---
-
-  const PASSO = { seggiovia: 60, telecabina: 110, 'tapis roulant': 10 };
-  const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
-  const ACCEL = 4; // animazione 4 volte più veloce del reale, altrimenti a distanza non si vede
-  const S = 6;     // seggiole e cabine ingrandite 6 volte, altrimenti invisibili
-  // altezza del cavo sul terreno: alzata in proporzione alle seggiole ingrandite
+  const S = 5; // seggiole e cabine ingrandite 5 volte
   const ALT = { seggiovia: 4.2 * S, telecabina: 5.5 * S, funivia: 7 * S + 15, 'tapis roulant': 0.8 };
+  const PASSO = { seggiovia: 55, telecabina: 110, 'tapis roulant': 10 };
+  const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
+  const ACCEL = 3;
   const box_ = (w, h, d, x, y, z) => { const g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
   const asta = box_(0.12, 3, 0.12, 0, -1.5, 0);
   const GEO = {
@@ -252,20 +377,21 @@ async function creaVista(dlg, dir) {
     funivia: T.mergeGeometries([box_(0.2, 4, 0.2, 0, -2, 0), box_(3.5, 3, 6.5, 0, -5.5, 0)]).scale(S, S, S),
     'tapis roulant': box_(1.2, 0.5, 1.2, 0, 0.25, 0)
   };
-  const geoPilone = new T.BoxGeometry(1.2 * S, 1, 1.2 * S); geoPilone.translate(0, 0.5, 0);
-  const geoStaz = new T.BoxGeometry(12 * S / 2, 7 * S / 2, 20 * S / 2); geoStaz.translate(0, 7 * S / 4, 0);
-  const VIOLA = C('#b98cff');
+  const geoPilone = new T.BoxGeometry(1.1 * S, 1, 1.1 * S); geoPilone.translate(0, 0.5, 0);
+  const geoStaz = new T.BoxGeometry(7 * S, 4 * S, 11 * S); geoStaz.translate(0, 2 * S, 0);
+  const VIOLA = C('#b98cff'), GRIGIO = C('#8b8b98'), GIALLO = C('#ffd84a');
   const orariMap = new Map();
   const stag = orari && orari.stagione;
   for (const o of (Array.isArray(orari && orari.impianti) ? orari.impianti : [])) if (o && typeof o.nome === 'string' && finestreOk(o.orari)) orariMap.set(o.nome, o);
   const impianti = [];
   const dummy = new T.Object3D();
+  const geoCavo = new T.CylinderGeometry(1, 1, 1, 5, 1, true); geoCavo.translate(0, 0.5, 0); geoCavo.rotateX(Math.PI / 2);
   for (const im of scena.impianti) {
     if (!im || !Array.isArray(im.p) || im.p.length < 2 || !ALT[im.tipo]) continue;
     const tipo = im.tipo, hp = ALT[tipo];
     const pts = im.p.map(v => new T.Vector3(v[0], quota(v[0], v[1]) + hp, v[1]));
     const off = tipo === 'tapis roulant' ? 0.9 : tipo === 'funivia' ? 9 : 6;
-    const linea = (seg) => pts.map((p, k) => {
+    const linea = seg => pts.map((p, k) => {
       const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
       const t = new T.Vector3(b.x - a.x, 0, b.z - a.z).normalize();
       return new T.Vector3(p.x - t.z * off * seg, p.y, p.z + t.x * off * seg);
@@ -274,34 +400,43 @@ async function creaVista(dlg, dir) {
     const giro = su.concat(giu);
     const cum = [0]; for (let k = 1; k < giro.length; k++) cum.push(cum[k - 1] + giro[k].distanceTo(giro[k - 1]));
     const lun = cum[cum.length - 1];
-    const mLinea = new T.LineBasicMaterial({ color: VIOLA, transparent: true });
-    const cavo = new T.LineSegments(new T.BufferGeometry().setFromPoints(giro.flatMap((p, k) => k && k !== su.length ? [giro[k - 1], p] : [])), mLinea);
-    scene.add(cavo);
-    const mVei = new T.MeshLambertMaterial({ color: VIOLA, transparent: true });
-    let n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
-    const vei = new T.InstancedMesh(GEO[tipo], mVei, n);
-    scene.add(vei);
+    const gr = new T.Group(); scene.add(gr);
+    // cavi: cilindri sottili (visibili anche da lontano), uno per tratto
+    const mCavo = new T.MeshBasicMaterial({ color: VIOLA, transparent: true });
+    const segs = []; for (let k = 1; k < giro.length; k++) if (k !== su.length) segs.push([giro[k - 1], giro[k]]);
+    const cavi = new T.InstancedMesh(geoCavo, mCavo, segs.length);
+    const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'funivia' ? 2.2 : 1.6;
+    segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc, rc, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); });
+    gr.add(cavi);
+    const mVei = new T.MeshLambertMaterial({ color: tipo === 'seggiovia' ? C('#3a3550') : GIALLO, transparent: true });
+    const n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
+    const vei = new T.InstancedMesh(GEO[tipo], mVei, n); gr.add(vei);
     const mStr = new T.MeshLambertMaterial({ color: C('#d9d9e3'), transparent: true });
     const piloni = pts.slice(1, -1);
-    let pil = null;
     if (piloni.length && tipo !== 'tapis roulant') {
-      pil = new T.InstancedMesh(geoPilone, mStr, piloni.length);
+      const pil = new T.InstancedMesh(geoPilone, mStr, piloni.length);
       piloni.forEach((p, k) => { const g = quota(p.x, p.z); dummy.position.set(p.x, g, p.z); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, p.y - g, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix); });
-      scene.add(pil);
+      gr.add(pil);
     }
-    let staz = null;
     if (tipo !== 'tapis roulant') {
-      staz = new T.InstancedMesh(geoStaz, mStr, 2);
+      const staz = new T.InstancedMesh(geoStaz, new T.MeshLambertMaterial({ color: C('#ece4d4'), transparent: true }), 2);
       [pts[0], pts[pts.length - 1]].forEach((p, k) => {
         const q2 = pts[k ? pts.length - 2 : 1];
-        dummy.position.set(p.x, quota(p.x, p.z), p.z); dummy.scale.set(1, 1, 1); dummy.rotation.set(0, Math.atan2(q2.x - p.x, q2.z - p.z), 0); dummy.updateMatrix(); staz.setMatrixAt(k, dummy.matrix);
+        dummy.position.set(p.x, quota(p.x, p.z) - 2, p.z); dummy.scale.set(1, 1, 1); dummy.rotation.set(0, Math.atan2(q2.x - p.x, q2.z - p.z), 0); dummy.updateMatrix(); staz.setMatrixAt(k, dummy.matrix);
       });
-      scene.add(staz);
+      gr.add(staz); gr.userData.staz = staz;
     }
-    const o = orariMap.get(im.nome) || null;
-    impianti.push({ nome: String(im.nome).slice(0, 80), tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mLinea, mStr, pts, orario: o,
-      fase: Math.random() * lun, centro: pts[Math.floor(pts.length / 2)] });
+    const a = pts[0], b = pts[pts.length - 1];
+    let lu = 0; for (let k = 1; k < pts.length; k++) lu += Math.hypot(pts[k].x - pts[k - 1].x, pts[k].z - pts[k - 1].z, quota(pts[k].x, pts[k].z) - quota(pts[k - 1].x, pts[k - 1].z));
+    const rec = { nome: String(im.nome).slice(0, 80), tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mCavo, mStr, gr, pts,
+      orario: orariMap.get(im.nome) || null, fase: (impianti.length * 97) % lun, centro: pts[Math.floor(pts.length / 2)].clone(),
+      basso: [a.x, a.z, quota(a.x, a.z)], alto: [b.x, b.z, quota(b.x, b.z)], lungh: lu };
+    rec.targa = etichetta(rec.nome, '#6d3fe0', false); rec.targa.position.set(b.x, b.y + 45, b.z); rec.targa.center.set(0.5, 0); rec.targa.visible = false;
+    impianti.push(rec);
   }
+  // impianti con lo stesso nome (Aosta - Pila ha tre tronchi): trattati come uno solo
+  const nomiImp = [...new Set(impianti.map(im => im.nome))];
+  const tronchi = nome => impianti.filter(im => im.nome === nome);
   const puntoA = (im, s) => {
     s = ((s % im.lun) + im.lun) % im.lun;
     let k = 1; while (k < im.cum.length - 1 && im.cum[k] < s) k++;
@@ -311,7 +446,7 @@ async function creaVista(dlg, dir) {
   const posiziona = (im, t) => {
     if (im.tipo === 'funivia') {
       const mezzo = im.cum[im.nSu - 1], T_ = mezzo / VEL.funivia / ACCEL;
-      const f = 0.5 - 0.5 * Math.cos(Math.PI * (((t / T_) % 2) < 1 ? (t / T_) % 1 : 1 - (t / T_) % 1));
+      const ph = (t / T_) % 2, f = 0.5 - 0.5 * Math.cos(Math.PI * (ph < 1 ? ph : 2 - ph));
       [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
     } else {
       const v = VEL[im.tipo] * ACCEL;
@@ -320,327 +455,491 @@ async function creaVista(dlg, dir) {
     im.vei.instanceMatrix.needsUpdate = true;
   };
   impianti.forEach(im => posiziona(im, 0));
+  // impianto per salire: quello con la stazione di monte più vicina all'inizio della pista
+  for (const g of piste) {
+    let best = null, bd = 450;
+    for (const im of impianti) { if (im.alto[2] < g.prof.alto[2] - 15) continue; const d = Math.hypot(im.alto[0] - g.prof.alto[0], im.alto[1] - g.prof.alto[1]); if (d < bd) { bd = d; best = im; } }
+    g.salita = best ? best.nome : null;
+  }
+  // località: dalle stazioni degli impianti
+  const luogo = (nome, im, dove) => { const r = tronchi(im).sort((a, b) => dove === 'basso' ? a.basso[2] - b.basso[2] : b.alto[2] - a.alto[2])[0]; if (!r) return; const p = r[dove]; const s = etichetta(nome, 'rgba(20,12,38,0.92)', true); s.position.set(p[0], p[2] + 120, p[1]); s.center.set(0.5, 0); luoghi.push(s); };
+  const luoghi = [];
+  luogo('Aosta', 'Aosta - Pila', 'basso'); luogo('Pila', 'Pila - Gorraz', 'basso'); luogo('Couis', 'Gorraz - Couis', 'alto'); luogo('Platta de Grevon', 'Couis - Platta de Grevon', 'alto'); luogo('Grand Grimod', 'Gorraz Gran Grimod', 'alto');
 
-  // --- luci, cielo, meteo ---
-  const hemi = new T.HemisphereLight(0xf2f6ff, 0x5a5a66, 1.0); scene.add(hemi);
-  const luce = new T.DirectionalLight(0xffffff, 2.0); scene.add(luce); scene.add(luce.target);
+  // --- luci (per alberi, impianti) e meteo ---
+  const hemi = new T.HemisphereLight(0xeef3ff, 0x506070, 1.4); scene.add(hemi);
+  const luce = new T.DirectionalLight(0xffffff, 1.6); scene.add(luce); scene.add(luce.target);
   const meteoGr = new T.Group(); scene.add(meteoGr);
   const tex = (fn, w = 128) => { const c = document.createElement('canvas'); c.width = c.height = w; fn(c.getContext('2d'), w); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; };
-  const texNuvola = tex((x, w) => { for (let k = 0; k < 7; k++) { const cx = w * (0.25 + 0.5 * Math.random()), cy = w * (0.4 + 0.2 * Math.random()), r = w * (0.18 + 0.12 * Math.random()); const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); } });
-  const texSole = tex((x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.18, 'rgba(255,220,140,1)'); g.addColorStop(0.3, 'rgba(255,200,90,0.35)'); g.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
-  let particelle = null, nuvole = [], solSprite = null, stelle = null;
-  const AREA = 7000, ALTO = 2600;
-  function pulisciMeteo() {
-    for (const o of [...meteoGr.children]) { meteoGr.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }
-    particelle = null; nuvole = []; solSprite = null; stelle = null;
-  }
+  const texNuvola = tex((x, w) => { for (let k = 0; k < 8; k++) { const cx = w * (0.22 + 0.56 * ((k * 37) % 10) / 10), cy = w * (0.42 + 0.16 * ((k * 53) % 10) / 10), r = w * (0.16 + 0.12 * ((k * 71) % 10) / 10); const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); } });
+  const texSole = tex((x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(255,245,210,1)'); g.addColorStop(0.16, 'rgba(255,225,150,1)'); g.addColorStop(0.3, 'rgba(255,205,100,0.35)'); g.addColorStop(1, 'rgba(255,190,80,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+  let particelle = null, nuvole = [], effetto = true;
+  const AREA = 6000, ALTO = 2200;
+  function pulisciMeteo() { for (const o of [...meteoGr.children]) { meteoGr.remove(o); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); } particelle = null; nuvole = []; }
   function preparaMeteo(met, giorno, sunDir) {
     pulisciMeteo();
-    const tipo = met.tipo;
-    const coperto = tipo === 'coperto' || tipo === 'nebbia' || tipo === 'pioggia' || tipo === 'neve';
+    const tipo = met.tipo, coperto = tipo === 'coperto' || tipo === 'nebbia' || tipo === 'pioggia' || tipo === 'neve';
     if (tipo === 'poco' || coperto) {
-      const nN = tipo === 'poco' ? 7 : 22;
+      const nN = tipo === 'poco' ? 8 : 24;
       for (let k = 0; k < nN; k++) {
-        const m = new T.SpriteMaterial({ map: texNuvola, transparent: true, depthWrite: false, opacity: coperto ? 0.55 : 0.4, color: giorno ? (coperto ? 0xb8bcc6 : 0xffffff) : 0x3a3d48 });
-        const s = new T.Sprite(m); const sz = 1800 + Math.random() * 2200; s.scale.set(sz, sz * 0.55, 1);
-        s.position.set((Math.random() - 0.5) * AREA, (tipo === 'nebbia' ? 2000 : 3100) + Math.random() * 500, (Math.random() - 0.5) * AREA);
-        s.userData.v = 8 + Math.random() * 10; meteoGr.add(s); nuvole.push(s);
+        const m = new T.SpriteMaterial({ map: texNuvola, transparent: true, depthWrite: false, opacity: coperto ? 0.6 : 0.45, color: giorno ? (coperto ? 0xc4c8d2 : 0xffffff) : 0x3a3d48 });
+        const s = new T.Sprite(m); const sz = 1800 + ((k * 389) % 2200); s.scale.set(sz, sz * 0.55, 1);
+        s.position.set(((k * 1777) % AREA) - AREA / 2, (tipo === 'nebbia' ? 2100 : 3200) + ((k * 131) % 500), ((k * 2311) % (AREA * 1.6)) - AREA * 0.8);
+        s.userData.v = 8 + (k % 7) * 2; meteoGr.add(s); nuvole.push(s);
       }
     }
     if (giorno && (tipo === 'sereno' || tipo === 'poco')) {
-      solSprite = new T.Sprite(new T.SpriteMaterial({ map: texSole, transparent: true, depthWrite: false, fog: false }));
-      solSprite.scale.set(9000, 9000, 1); solSprite.position.copy(sunDir).multiplyScalar(45000); meteoGr.add(solSprite);
+      const s = new T.Sprite(new T.SpriteMaterial({ map: texSole, transparent: true, depthWrite: false })); s.scale.set(7000, 7000, 1); s.position.copy(sunDir).multiplyScalar(50000); meteoGr.add(s);
     }
     if (!giorno && (tipo === 'sereno' || tipo === 'poco' || tipo === null)) {
       const n = 900, p = new Float32Array(n * 3);
-      for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, e = Math.asin(Math.random() * 0.95 + 0.05); p.set([Math.cos(a) * Math.cos(e) * 50000, Math.sin(e) * 50000, Math.sin(a) * Math.cos(e) * 50000], k * 3); }
+      for (let k = 0; k < n; k++) { const a = (k * 2.399) % (Math.PI * 2), e = Math.asin(0.08 + 0.9 * ((k * 0.6180339) % 1)); p.set([Math.cos(a) * Math.cos(e) * 55000, Math.sin(e) * 55000, Math.sin(a) * Math.cos(e) * 55000], k * 3); }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-      stelle = new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8 }));
-      meteoGr.add(stelle);
+      meteoGr.add(new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.85 })));
     }
-    if (tipo === 'neve' || tipo === 'pioggia') {
+    if ((tipo === 'neve' || tipo === 'pioggia') && effetto) {
       const quant = tipo === 'neve' ? (met.neve ?? 2) : (met.pioggia ?? 2);
-      const n = Math.round(Math.max(400, Math.min(1800, 400 + quant * 160)));
-      if (tipo === 'neve') {
-        const p = new Float32Array(n * 3);
-        for (let k = 0; k < n; k++) p.set([(Math.random() - 0.5) * AREA, Math.random() * ALTO, (Math.random() - 0.5) * AREA], k * 3);
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-        particelle = new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 3, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false }));
-      } else {
-        const p = new Float32Array(n * 6);
-        for (let k = 0; k < n; k++) { const x = (Math.random() - 0.5) * AREA, y = Math.random() * ALTO, z = (Math.random() - 0.5) * AREA; p.set([x, y, z, x + 6, y - 60, z], k * 6); }
-        const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
-        particelle = new T.LineSegments(g, new T.LineBasicMaterial({ color: 0x9ec5ff, transparent: true, opacity: 0.6, depthWrite: false }));
-      }
-      particelle.userData.tipo = tipo; meteoGr.add(particelle);
+      const n = Math.round(Math.max(600, Math.min(2200, 600 + quant * 180)));
+      const neve = tipo === 'neve', p = new Float32Array(n * (neve ? 3 : 6));
+      for (let k = 0; k < n; k++) { const x = Math.random() * AREA - AREA / 2, y = Math.random() * ALTO, z = Math.random() * AREA - AREA / 2; if (neve) p.set([x, y, z], k * 3); else p.set([x, y, z, x + 5, y - 55, z], k * 6); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+      particelle = neve ? new T.Points(g, new T.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0.85, depthWrite: false }))
+                        : new T.LineSegments(g, new T.LineBasicMaterial({ color: 0xa8ccff, transparent: true, opacity: 0.55, depthWrite: false }));
+      particelle.frustumCulled = false; particelle.userData.neve = neve; meteoGr.add(particelle);
     }
   }
   function animaMeteo(dt) {
-    const c = controls.target;
-    for (const s of nuvole) { s.position.x += s.userData.v * dt * ACCEL; if (s.position.x - c.x > AREA / 2) s.position.x -= AREA; }
+    for (const s of nuvole) { s.position.x += s.userData.v * dt * 4; if (s.position.x > AREA / 2) s.position.x -= AREA; }
     if (particelle) {
-      const a = particelle.geometry.attributes.position, p = a.array, neve = particelle.userData.tipo === 'neve';
-      const vy = (neve ? 1.2 : 9) * 40 * dt, base = c.y - 600, step = neve ? 3 : 6;
+      particelle.position.set(controls.target.x, controls.target.y - 500, controls.target.z);
+      const a = particelle.geometry.attributes.position, p = a.array, neve = particelle.userData.neve, step = neve ? 3 : 6, vy = (neve ? 45 : 380) * dt;
       for (let k = 0; k < p.length; k += step) {
-        p[k + 1] -= vy; if (neve) p[k] += Math.sin((p[k + 1] + k) * 0.01) * dt * 20;
-        if (!neve) p[k + 4] -= vy;
-        if (p[k + 1] < base) { const nx_ = c.x + (Math.random() - 0.5) * AREA, nz_ = c.z + (Math.random() - 0.5) * AREA, ny_ = base + ALTO;
-          p[k] = nx_; p[k + 1] = ny_; p[k + 2] = nz_; if (!neve) { p[k + 3] = nx_ + 6; p[k + 4] = ny_ - 60; p[k + 5] = nz_; } }
+        p[k + 1] -= vy; if (neve) p[k] += Math.sin(p[k + 1] * 0.01 + k) * dt * 15; else p[k + 4] -= vy;
+        if (p[k + 1] < 0) { p[k + 1] += ALTO; if (!neve) p[k + 4] += ALTO; }
       }
       a.needsUpdate = true;
     }
   }
 
-  // --- stato: orari, fonte, giorno/notte ---
+  // --- stato: fonte, orari, giorno/notte ---
   const imp = leggiImpianti(dati);
-  let movimento = false, statoT = null;
+  let movimento = false, statoT = null, met = { tipo: null, testo: '' }, ultimoGiorno = true;
+  const finImpianto = (nome, t) => {
+    const o = orariMap.get(nome); if (!o) return null;
+    return finestreOk(o.orariMarVen) && t.gs >= 2 && t.gs <= 5 ? o.orariMarVen : o.orari;
+  };
   function aggiornaStato() {
     const t = adesso(); statoT = t;
     const inStagione = !stag || (t.data >= stag.dal && t.data <= stag.al);
     const datoOggi = !!(imp && imp.giorno === t.data && !imp.vecchio);
-    const sd = sole(new Date(), 45.67, 7.31);
-    // con ?ora=... il sole segue l'ora simulata
-    let el = sd.el, az = sd.az;
-    if (/[?&]ora=/.test(location.search)) { const d = new Date(); const fake = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(t.min / 60) - 1, t.min % 60)); const s2 = sole(fake, 45.67, 7.31); el = s2.el; az = s2.az; }
-    const giorno = el > -0.035;
+    let sd = sole(new Date(), 45.67, 7.31);
+    if (/[?&]ora=/.test(location.search)) { const d = new Date(); sd = sole(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(t.min / 60) - 1, t.min % 60)), 45.67, 7.31); }
+    const el = sd.el, az = sd.az, giorno = el > -0.035; ultimoGiorno = giorno;
     const sunDir = new T.Vector3(Math.sin(az) * Math.cos(el), Math.max(Math.sin(el), 0.05), -Math.cos(az) * Math.cos(el)).normalize();
-    // luce sul rilievo: direzione del sole ma mai troppo radente, altrimenti i versanti nord di Pila sono tutti in ombra
-    const luceDir = new T.Vector3(sunDir.x, 0, sunDir.z).normalize().multiplyScalar(Math.cos(0.75)).setY(Math.sin(0.75));
-    const met = dati ? meteoAdesso(dati, t) : { tipo: null, testo: 'previsione non disponibile' };
+    // luce sul rilievo: direzione del sole ma mai radente, altrimenti i versanti nord di Pila restano in ombra
+    const luceDir = giorno ? new T.Vector3(sunDir.x, 0, sunDir.z).normalize().multiplyScalar(Math.cos(0.8)).setY(Math.sin(0.8)) : new T.Vector3(0.3, 0.85, -0.4).normalize();
+    met = dati ? meteoAdesso(dati, t) : { tipo: null, testo: 'previsione non disponibile' };
     const coperto = met.tipo && met.tipo !== 'sereno' && met.tipo !== 'poco';
-    const lumGiorno = Math.max(0, Math.min(1, (el + 0.035) / 0.2));
-    luce.position.copy(controls.target).addScaledVector(giorno ? luceDir : new T.Vector3(0.3, 0.8, -0.5).normalize(), 10000); luce.target.position.copy(controls.target);
-    luce.intensity = giorno ? (coperto ? 0.6 : 1.8) * (0.35 + 0.65 * lumGiorno) : 0.25;
-    luce.color.set(giorno ? 0xfff4e6 : 0x8aa0ff);
-    hemi.intensity = giorno ? (coperto ? 1.9 : 1.7) * (0.4 + 0.6 * lumGiorno) : 0.18;
-    scene.background = C(giorno ? (coperto ? '#2b2d35' : '#17315c') : '#000000');
+    const crepuscolo = Math.max(0, Math.min(1, (el + 0.035) / 0.2));
+    uTer.uSole.value.copy(luceDir);
+    uTer.uColSole.value.set(giorno ? (coperto ? '#7d828c' : '#fff1dc') : '#3a4670').multiplyScalar(giorno ? 0.55 + 0.45 * crepuscolo : 1);
+    uTer.uAmb.value.set(giorno ? (coperto ? '#b6bcc8' : '#8e9ab0') : '#2a3150');
+    uTer.uNotte.value = giorno ? 0 : 0.6;
+    luce.position.copy(controls.target).addScaledVector(luceDir, 10000); luce.target.position.copy(controls.target);
+    luce.intensity = giorno ? (coperto ? 0.8 : 1.8) : 0.25; hemi.intensity = giorno ? (coperto ? 1.6 : 1.3) : 0.3;
+    uCielo.uBasso.value.set(giorno ? (coperto ? '#9aa1ad' : '#cfdff2') : '#1b2140');
+    uCielo.uAlto.value.set(giorno ? (coperto ? '#4d5361' : '#2d63b8') : '#03040c');
     preparaMeteo(met, giorno, sunDir);
-    const lum = giorno ? 1 : 0.55;
+    const lum = giorno ? 1 : 0.6;
 
     movimento = false;
-    const funz = new Set(); let primo = Infinity;
     for (const im of impianti) {
-      const src = imp ? (imp.stato.get(im.nome) || null) : null;
-      let fin = im.orario ? im.orario.orari : null;
-      if (im.orario && finestreOk(im.orario.orariMarVen) && t.gs >= 2 && t.gs <= 5) fin = im.orario.orariMarVen;
+      const src = imp ? (imp.stato.get(im.nome) || null) : null, fin = finImpianto(im.nome, t);
       const inOrario = !!fin && inStagione && dentro(fin, t.min);
-      if (fin) for (const w of fin) { const a = hm(w[0]); if (a > t.min && a < primo) primo = a; }
       let stato;
-      if (!fin) stato = 'nd';
-      else if (!inOrario) stato = 'fermo';
-      else if (!src) stato = 'nd';
-      else if (src === 'chiuso') stato = 'chiuso';
-      else if (!datoOggi) stato = 'incerto';
-      else stato = 'funziona';
-      im.stato = stato; im.src = src; im.fin = fin; im.inOrario = inOrario;
-      const vivo = stato === 'funziona';
-      if (vivo) { funz.add(im.nome); movimento = true; }
-      const op = vivo ? 1 : stato === 'incerto' ? 0.6 : 0.22;
-      const colV = vivo || stato === 'incerto' ? VIOLA : C('#8b8b98');
-      im.mVei.opacity = op; im.mVei.color.copy(colV); im.mVei.depthWrite = op > 0.5;
-      im.mLinea.opacity = vivo ? 0.95 : stato === 'incerto' ? 0.6 : 0.25; im.mLinea.color.copy(colV);
-      im.mStr.opacity = vivo || stato === 'incerto' ? 1 : 0.35; im.mStr.depthWrite = im.mStr.opacity > 0.5;
+      if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiuso') stato = 'chiuso'; else if (!datoOggi) stato = 'incerto'; else stato = 'funziona';
+      Object.assign(im, { stato, src, fin, inOrario });
+      if (stato === 'funziona') movimento = true;
     }
     const pOr = orari && orari.piste && finestreOk(orari.piste.orari) ? orari.piste : null;
-    let nAperte = 0;
-    for (const p of piste) {
-      let fin = pOr ? pOr.orari : null;
-      if (pOr && p.n && pOr.eccezioni && Object.prototype.hasOwnProperty.call(pOr.eccezioni, p.n) && finestreOk(pOr.eccezioni[p.n])) fin = pOr.eccezioni[p.n];
+    for (const g of piste) {
+      // pila.it: le piste aprono con l'impianto che le serve e chiudono 15 minuti dopo
+      let fin = null, fonteOr = '';
+      const fs = g.salita ? finImpianto(g.salita, t) : null;
+      if (fs) { fin = fs.map(w => [w[0], hmTesto(Math.min(hm(w[1]) + 15, 1439)).padStart(5, '0')]); fonteOr = 'orario di ' + g.salita + ' + 15 minuti (regola pila.it)'; }
+      else if (pOr) { fin = pOr.orari; fonteOr = 'orario generale delle piste (ricavato da pila.it)'; }
       const inOrario = !!fin && inStagione && dentro(fin, t.min);
+      const src = g.racc || !imp ? null : imp.pisteChiuse.has(g.nome) ? 'chiusa' : 'aperta';
       let stato;
-      if (p.racc) stato = inOrario ? 'raccordo' : 'fermo';
-      else if (!fin) stato = 'nd';
-      else if (!inOrario) stato = 'fermo';
-      else if (!imp) stato = 'nd';
-      else if (imp.pisteChiuse.has(p.nome)) stato = 'chiusa';
-      else if (!datoOggi) stato = 'incerto';
-      else stato = 'aperta';
-      p.stato = stato; p.fin = fin; p.src = p.racc || !imp ? null : imp.pisteChiuse.has(p.nome) ? 'chiusa' : 'aperta';
-      const aperta = stato === 'aperta' || stato === 'raccordo';
-      const u = p.m.uniforms;
-      u.uOp.value = aperta ? (p.racc ? 0.75 : 1) : stato === 'incerto' ? 0.7 : 0.28;
-      u.uSoft.value = aperta || stato === 'incerto' ? 0.15 : 0.95;
-      u.uBordo.value = aperta && !p.racc ? 1 : 0;
-      u.uLum.value = lum;
-      const base = C(COLORI[p.colore] || COLORI.raccordo);
-      if (!aperta && stato !== 'incerto') { const gr = (base.r + base.g + base.b) / 3; base.lerp(new T.Color(gr, gr, gr), 0.6); }
-      u.uCol.value.copy(base);
-    }
-    for (const { n, sm } of sprites) {
-      const pp = piste.filter(p => p.n === n);
-      const aperta = pp.some(p => p.stato === 'aperta');
-      sm.opacity = aperta ? 1 : pp.some(p => p.stato === 'incerto') ? 0.7 : 0.35;
-      if (aperta) nAperte++;
+      if (g.racc) stato = inOrario ? 'raccordo' : 'fermo'; else if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiusa') stato = 'chiusa'; else if (!datoOggi) stato = 'incerto'; else stato = 'aperta';
+      Object.assign(g, { stato, src, fin, fonteOr, lum });
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) movimento = false;
-    // testo in alto
-    const fonte = imp ? `${imp.fonte}, dato ${imp.quando}${datoOggi ? '' : ' (non di oggi)'}` : 'stato impianti non disponibile';
-    let riga;
-    if (!inStagione) riga = 'Fuori stagione: impianti fermi.';
-    else if (funz.size) riga = `In funzione adesso: ${funz.size} impianti su ${new Set(impianti.map(im => im.nome)).size} disegnati · piste aperte: ${nAperte} su ${sprites.length} numerate.`;
-    else if (impianti.some(im => im.stato === 'incerto')) riga = 'Impianti in orario ma stato di oggi non ancora disponibile: fermi in attesa del dato.';
-    else riga = primo < Infinity ? `Impianti fermi: fuori orario. Primo impianto alle ${Math.floor(primo / 60)}.${String(primo % 60).padStart(2, '0')}.` : 'Impianti fermi: fuori orario (riaprono domattina).';
+    applicaAspetto();
+    // intestazione
+    const nImp = nomiImp.filter(n => tronchi(n)[0].stato === 'funziona').length, nPis = piste.filter(g => g.stato === 'aperta').length, nNum = piste.filter(g => g.n).length;
+    let primo = Infinity; for (const n of nomiImp) { const f = tronchi(n)[0].fin; if (f) for (const w of f) { const a = hm(w[0]); if (a > t.min && a < primo) primo = a; } }
     ui.ora.textContent = 'Ore ' + t.testo;
-    ui.riga.textContent = riga;
-    ui.fonte.textContent = 'Stato: ' + fonte + ' · Orari: ' + (orari && orari.fonte ? orari.fonte + ', verificati il ' + orari.verificato : 'n.d.');
-    ui.meteo.textContent = 'Meteo: ' + met.testo + (giorno ? '' : ' · notte');
-    riempiElenco();
+    ui.riga.textContent = !inStagione ? 'Fuori stagione' : nImp ? `In funzione ${nImp}/${nomiImp.length} impianti · aperte ${nPis}/${nNum} piste`
+      : impianti.some(im => im.stato === 'incerto') ? 'In orario, ma lo stato di oggi non è ancora arrivato' : primo < Infinity ? `Tutto fermo: primo impianto alle ${hmTesto(primo)}` : 'Tutto fermo: riapre domattina';
+    ui.meteoBtn(met, giorno);
+    riempiElenco(); riempiMeteo();
     if (sel) mostraScheda(sel);
     richiedi();
   }
+  function applicaAspetto() {
+    const pSel = sel && sel.k === 'p' ? sel.o : null, iSel = sel && sel.k === 'i' ? sel.o : null;
+    uTer.uSpento.value = sel ? 1 : 0;
+    luoghi.forEach(s => { s.material.opacity = sel ? 0.35 : 1; });
+    for (const g of piste) {
+      const u = g.m.uniforms, mia = pSel === g;
+      const aperta = g.stato === 'aperta' || g.stato === 'raccordo';
+      let op = aperta ? (g.racc ? 0.8 : 1) : g.stato === 'incerto' ? 0.75 : 0.3;
+      g.gr.visible = !pSel || mia;
+      if (iSel) op *= 0.15;
+      if (mia) op = 1;
+      u.uOp.value = op; u.uMorbido.value = aperta || mia || g.stato === 'incerto' ? 0.12 : 0.9;
+      u.uBordo.value = (aperta && !g.racc) || mia ? 1 : 0; u.uLum.value = g.lum;
+      u.uFlusso.value = mia ? 1 : 0;
+      const base = C(COLORI[g.colore] || COLORI.raccordo);
+      if (!aperta && g.stato !== 'incerto' && !mia) { const gr = (base.r + base.g + base.b) / 3; base.lerp(new T.Color(gr, gr, gr), 0.6); }
+      u.uCol.value.copy(base);
+      g.m.depthTest = !mia; g.gr.children.forEach(m => { m.renderOrder = mia ? 6 : 2; });
+      if (g.bollo) { g.bollo.visible = !pSel || mia; g.bollo.material.opacity = mia ? 1 : iSel ? 0.2 : aperta ? 1 : g.stato === 'incerto' ? 0.75 : 0.4; }
+    }
+    for (const im of impianti) {
+      const vivo = im.stato === 'funziona', mio = iSel && iSel === im.nome;
+      let op = vivo ? 1 : im.stato === 'incerto' ? 0.65 : 0.25;
+      if (pSel) op *= 0.25; if (iSel && !mio) op *= 0.15; if (mio) op = Math.max(op, 0.9);
+      im.mVei.opacity = op; im.mVei.depthWrite = op > 0.5;
+      im.mCavo.opacity = mio ? 1 : op; im.mCavo.color.copy(mio ? GIALLO : vivo || im.stato === 'incerto' ? VIOLA : GRIGIO);
+      im.mStr.opacity = Math.min(1, op + 0.15); im.mStr.depthWrite = op > 0.5;
+      if (im.gr.userData.staz) { im.gr.userData.staz.material.opacity = Math.min(1, op + 0.3); }
+      im.targa.visible = !!mio && im === tronchi(im.nome).sort((a, b) => b.alto[2] - a.alto[2])[0];
+    }
+    if (alberi) alberi.material.color.set(sel ? 0x8a8a8a : 0xffffff);
+  }
 
-  // --- elenco aperti/chiusi dentro la piantina ---
-  const etStato = { funziona: 'in funzione', fermo: 'fermo, fuori orario', chiuso: 'chiuso', nd: 'stato non disponibile', incerto: 'aperto per la fonte, dato non di oggi',
-                    aperta: 'aperta', chiusa: 'chiusa', raccordo: 'collegamento' };
-  function riga(lista, testo, stato, fn) {
-    const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
-    const pal = document.createElement('i'); pal.className = 'p3d-dot p3d-' + stato; b.append(pal, document.createTextNode(testo));
-    b.addEventListener('click', fn); li.append(b); lista.append(li);
+  // --- elenco (cassetto in basso) ---
+  let scheda = 'p', soloAperte = false;
+  const etStato = { funziona: 'In funzione', fermo: 'Fermo', chiuso: 'Chiuso oggi', nd: 'Stato n.d.', incerto: 'Dato non di oggi', aperta: 'Aperta ora', chiusa: 'Chiusa oggi', raccordo: 'Collegamento' };
+  function pillola(stato, src, femminile) {
+    const s = document.createElement('span'); s.className = 'p3d-pill';
+    if (stato === 'funziona' || stato === 'aperta') { s.classList.add('on'); s.textContent = femminile ? 'Aperta ora' : 'In funzione'; }
+    else if (stato === 'fermo' && (src === 'aperto' || src === 'aperta')) { s.classList.add('oggi'); s.textContent = femminile ? 'Aperta oggi · fuori orario' : 'Aperto oggi · fermo ora'; }
+    else if (stato === 'chiuso' || stato === 'chiusa' || src === 'chiuso' || src === 'chiusa') { s.classList.add('off'); s.textContent = femminile ? 'Chiusa oggi' : 'Chiuso oggi'; }
+    else if (stato === 'incerto') { s.classList.add('oggi'); s.textContent = 'Dato non di oggi'; }
+    else { s.textContent = 'n.d.'; }
+    return s;
+  }
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function voce(bollo, coloreBollo, nome, sotto, pill, fn, spenta) {
+    const b = el('button', 'p3d-it' + (spenta ? ' spenta' : '')); b.type = 'button';
+    const bd = el('span', 'p3d-bd', bollo); bd.style.background = coloreBollo;
+    const tx = el('span', 'p3d-tx'); tx.append(el('span', 'p3d-nm', nome), el('span', 'p3d-mt', sotto));
+    b.append(bd, tx); if (pill) b.append(pill);
+    if (fn) b.addEventListener('click', fn);
+    return b;
   }
   function riempiElenco() {
-    const L = ui.elenco; L.textContent = '';
-    const sez = (titolo, voci, vuoto) => { const h = document.createElement('h4'); h.textContent = titolo; L.append(h); const ul = document.createElement('ul'); L.append(ul); if (!voci.length) { const li = document.createElement('li'); li.className = 'mute'; li.textContent = vuoto; ul.append(li); } voci.forEach(v => riga(ul, v.t, v.s, v.f)); };
-    const ordImp = [...impianti].filter((im, k, a) => a.findIndex(x => x.nome === im.nome) === k);
-    const tutte = new Map(); for (const p of piste) if (p.n && !tutte.has(p.n)) tutte.set(p.n, p);
-    const pisteOrd = [...tutte.values()].sort((a, b) => parseInt(a.n) - parseInt(b.n) || a.n.localeCompare(b.n));
-    const vImp = im => ({ t: im.nome + ' · ' + etStato[im.stato], s: im.stato, f: () => seleziona({ k: 'i', o: im }, true) });
-    const vPis = p => ({ t: p.n + ' ' + p.nome + ' · ' + etStato[p.stato], s: p.stato, f: () => seleziona({ k: 'p', o: p }, true) });
-    const impAp = im => im.src === 'aperto', pisAp = p => p.src === 'aperta';
-    sez('Impianti aperti oggi (secondo la fonte)', ordImp.filter(impAp).map(vImp), 'Nessuno');
-    sez('Piste aperte oggi (secondo la fonte)', pisteOrd.filter(pisAp).map(vPis), 'Nessuna');
-    sez('Impianti chiusi o senza dato', ordImp.filter(im => !impAp(im)).map(vImp), 'Nessuno');
-    sez('Piste chiuse o senza dato', pisteOrd.filter(p => !pisAp(p)).map(vPis), 'Nessuna');
-    const nota = document.createElement('p'); nota.className = 'mute';
-    nota.textContent = 'Fun Park Chacard e Fun Slope non sono disegnati (mancano su OpenStreetMap). "Fermo, fuori orario" = aperto oggi per la fonte, ma adesso fuori dal suo orario.';
+    const L = ui.lista; L.textContent = '';
+    ui.tabP.setAttribute('aria-selected', String(scheda === 'p')); ui.tabI.setAttribute('aria-selected', String(scheda === 'i'));
+    ui.solo.textContent = scheda === 'p' ? 'Solo aperte' : 'Solo aperti'; ui.solo.setAttribute('aria-pressed', String(soloAperte));
+    const ap = g => g.src === 'aperta';
+    if (scheda === 'p') {
+      const numerate = piste.filter(g => g.n).sort((a, b) => parseInt(a.n) - parseInt(b.n) || a.n.localeCompare(b.n));
+      for (const [col, tit] of [['blu', 'Piste blu · facili'], ['rossa', 'Piste rosse · medie'], ['nera', 'Piste nere · difficili']]) {
+        const righe = numerate.filter(g => g.colore === col && (!soloAperte || ap(g)));
+        if (!righe.length) continue;
+        const tutte = numerate.filter(g => g.colore === col);
+        L.append(el('div', 'p3d-grp', `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte oggi`));
+        righe.forEach(g => L.append(voce(g.n, COLORI[g.colore], g.nome, `${km(g.prof.lun)} · ${mt(g.prof.alto[2] - g.prof.basso[2])} di dislivello`, pillola(g.stato, g.src, true), () => seleziona({ k: 'p', o: g }, true), g.src === 'chiusa')));
+      }
+      // piste ufficiali non disegnate (mancano su OpenStreetMap)
+      const disegnate = new Set(numerate.map(g => g.n));
+      const mancanti = (Array.isArray(scena.ufficiali) ? scena.ufficiali : []).filter(u => u && typeof u.n === 'string' && !disegnate.has(u.n));
+      const righeM = mancanti.filter(u => !soloAperte || (imp && !imp.pisteChiuse.has(String(u.nome))));
+      if (righeM.length) {
+        L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (mancano su OpenStreetMap)'));
+        righeM.forEach(u => { const ch = imp ? imp.pisteChiuse.has(String(u.nome)) : null; const pl = el('span', 'p3d-pill' + (ch === false ? ' oggi' : ch ? ' off' : ''), ch === null ? 'n.d.' : ch ? 'Chiusa oggi' : 'Aperta oggi'); L.append(voce(u.n, COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, ch)); });
+      }
+      if (!L.children.length) L.append(el('p', 'p3d-vuoto', 'Nessuna pista aperta oggi.'));
+    } else {
+      for (const [tipi, tit] of [[['telecabina', 'funivia'], 'Telecabine e funivia'], [['seggiovia'], 'Seggiovie'], [['tapis roulant'], 'Tapis roulant']]) {
+        const nomi = nomiImp.filter(n => tipi.includes(tronchi(n)[0].tipo) && (!soloAperte || tronchi(n)[0].src === 'aperto'));
+        if (!nomi.length) continue;
+        L.append(el('div', 'p3d-grp', tit));
+        nomi.forEach(n => {
+          const tr = tronchi(n), im = tr[0], b = tr.reduce((a, x) => x.basso[2] < a[2] ? x.basso : a, tr[0].basso), a = tr.reduce((s, x) => x.alto[2] > s[2] ? x.alto : s, tr[0].alto);
+          L.append(voce(im.tipo === 'seggiovia' ? 'S' : im.tipo === 'funivia' ? 'F' : im.tipo === 'telecabina' ? 'T' : 'R', '#6d3fe0', n, `${mt(b[2])} → ${mt(a[2])}${im.fin ? ' · ' + testoFin(im.fin) : ''}`, pillola(im.stato, im.src, false), () => seleziona({ k: 'i', o: n }, true), im.src === 'chiuso'));
+        });
+      }
+      const nonDis = imp ? [...imp.stato.keys()].filter(n => !nomiImp.includes(n)) : [];
+      if (nonDis.length && !soloAperte) { L.append(el('div', 'p3d-grp', 'Non disegnati sul 3D')); nonDis.forEach(n => L.append(voce('·', '#555', n, 'manca su OpenStreetMap', el('span', 'p3d-pill' + (imp.stato.get(n) === 'aperto' ? ' oggi' : ' off'), imp.stato.get(n) === 'aperto' ? 'Aperto oggi' : 'Chiuso oggi'), null, imp.stato.get(n) !== 'aperto'))); }
+    }
+    const nota = el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + ' · Orari: ' + (orari && orari.fonte ? `${orari.fonte}, verificati il ${orari.verificato}` : 'n.d.') + '.');
     L.append(nota);
+    ui.somma.textContent = imp ? `Oggi aperte ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n).length} piste disegnate · ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.length} impianti` : 'Stato di oggi non disponibile';
   }
+  ui.tabP.addEventListener('click', () => { scheda = 'p'; riempiElenco(); });
+  ui.tabI.addEventListener('click', () => { scheda = 'i'; riempiElenco(); });
+  ui.solo.addEventListener('click', () => { soloAperte = !soloAperte; riempiElenco(); });
+
+  // --- pannello meteo ---
+  function riempiMeteo() {
+    const P = ui.meteo; P.textContent = '';
+    P.append(el('h3', null, 'Meteo sulla piantina'));
+    P.append(el('p', null, met.tipo ? 'Adesso: ' + met.testo : 'Adesso: ' + (met.testo || 'previsione non disponibile')));
+    const ns = dati && dati.impianti && Number.isFinite(dati.impianti.neveSuoloCm) && dati.impianti.neveSuoloCm >= 0 && dati.impianti.neveSuoloCm < 1000 ? dati.impianti.neveSuoloCm : null;
+    if (ns != null) P.append(el('p', null, 'Neve al suolo: ' + ns + ' cm (' + (imp ? imp.fonte + ', ' + imp.quando : 'fonte impianti') + ')'));
+    const lista = Array.isArray(dati && dati.meteo) ? dati.meteo.slice(0, 2) : [];
+    for (const g of lista) {
+      if (!g || typeof g.giorno !== 'string') continue;
+      const r = el('div', 'p3d-mg'); r.append(el('b', null, g.giorno.slice(0, 20)));
+      const f = Array.isArray(g.fasce) ? g.fasce : [];
+      for (const x of f) {
+        if (!x || typeof x.nome !== 'string') continue;
+        const neve = Number.isFinite(x.neveCm) ? String(Math.round(x.neveCm * 10) / 10).replace('.', ',') + ' cm' : '';
+        const tm = Number.isFinite(x.tMedia) ? Math.round(x.tMedia) + '°' : '';
+        const c = Number.isInteger(x.codice) && WMO.has(x.codice) ? NOMEMETEO[WMO.get(x.codice)] : (x.stato === 'passata' ? 'passata' : 'n.d.');
+        r.append(el('span', null, `${x.nome}: ${c}${tm ? ' · ' + tm : ''}${neve ? ' · neve ' + neve : ''}`));
+      }
+      P.append(r);
+    }
+    const lab = el('label', 'p3d-chk'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = effetto;
+    cb.addEventListener('change', () => { effetto = cb.checked; preparaMeteo(met, ultimoGiorno, new T.Vector3(0, 1, 0)); aggiornaStato(); });
+    lab.append(cb, document.createTextNode(' Neve o pioggia che cade'));
+    P.append(lab, el('p', 'p3d-fonte', 'Previsione Open-Meteo dal data.json della pagina' + (dati && typeof dati.meteoOra === 'string' ? ', letta ' + dati.meteoOra.slice(0, 40) : '') + '. È una previsione, non il tempo osservato.'));
+  }
+  ui.meteoApri.addEventListener('click', () => { const ap = ui.meteo.hidden; ui.meteo.hidden = !ap; ui.meteoApri.setAttribute('aria-expanded', String(ap)); });
 
   // --- selezione ---
   let sel = null;
   function seleziona(s, vola) {
-    if (sel && sel.k === 'p') piste.filter(p => p.n && p.n === sel.o.n || p === sel.o).forEach(p => p.m.uniforms.uSel.value = 0);
-    if (sel && sel.k === 'i') sel.o.mLinea.color.copy(sel.o.stato === 'funziona' || sel.o.stato === 'incerto' ? VIOLA : C('#8b8b98'));
     sel = s;
-    if (!s) { ui.scheda.hidden = true; richiedi(); return; }
-    let centro;
-    if (s.k === 'p') { const pp = piste.filter(p => (p.n && p.n === s.o.n) || p === s.o); pp.forEach(p => p.m.uniforms.uSel.value = 1); const m = s.o.pts[Math.floor(s.o.pts.length / 2)]; centro = new T.Vector3(m[0], quota(m[0], m[1]), m[1]); }
-    else { s.o.mLinea.color.set(0xffffff); centro = s.o.centro.clone(); }
-    mostraScheda(s);
-    if (vola) { volo = { da: controls.target.clone(), a: centro, t: 0 }; ui.pannello.hidden = true; ui.btnElenco.setAttribute('aria-expanded', 'false'); }
+    ui.cassetto(false);
+    ui.conSel(!!s);
+    try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + encodeURIComponent(s.o.n) : '#3d') : '#3d-impianto-' + encodeURIComponent(s.o)) : '#3d')); } catch (e) { /* niente */ }
+    if (!s) { ui.scheda.hidden = true; liberaAlberi(null); applicaAspetto(); sposta(); return; }
+    let pts, alto, basso;
+    if (s.k === 'p') { pts = s.o.pts; alto = s.o.prof.alto; basso = s.o.prof.basso; liberaAlberi(pts, 40); }
+    else { const tr = tronchi(s.o); pts = tr.flatMap(im => im.pts.map(p => [p.x, p.z])); alto = tr.reduce((a, x) => x.alto[2] > a[2] ? x.alto : a, tr[0].alto); basso = tr.reduce((a, x) => x.basso[2] < a[2] ? x.basso : a, tr[0].basso); liberaAlberi(null); }
+    applicaAspetto(); mostraScheda(s); sposta();
+    if (vola) inquadra(pts, alto, basso);
     richiedi();
+  }
+  // inquadra dal basso e di lato: si vede come curva e quanto è ripida
+  function inquadra(pts, alto, basso) {
+    let mnx = Infinity, mxx = -Infinity, mnz = Infinity, mxz = -Infinity;
+    for (const v of pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
+    const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2, dim = Math.max(mxx - mnx, mxz - mnz, 300);
+    let dx = alto[0] - basso[0], dz = alto[1] - basso[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    let px = -dz, pz = dx; if (pz > 0) { px = -px; pz = -pz; }
+    const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth;
+    const d = dim * (ritratto ? 1.35 : 1.05) + 300, hm_ = (alto[2] + basso[2]) / 2;
+    const dirx = -dx * 0.75 + px * 0.55, dirz = -dz * 0.75 + pz * 0.55, dl = Math.hypot(dirx, dirz) || 1;
+    vola({ cam: new T.Vector3(cx + dirx / dl * d, hm_ + d * 0.42, cz + dirz / dl * d), tgt: new T.Vector3(cx, hm_, cz) });
   }
   function mostraScheda(s) {
     const S_ = ui.scheda; S_.textContent = ''; S_.hidden = false;
-    const h = document.createElement('h3'); const righe = [];
+    const x = el('button', 'p3d-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Chiudi scheda'); x.addEventListener('click', () => seleziona(null));
+    const hd = el('div', 'p3d-hd'); const dl = el('dl');
+    const stat = (k, v) => { const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); dl.append(d); };
+    let righe = [];
     if (s.k === 'p') {
-      const p = s.o; h.textContent = (p.n ? p.n + ' · ' : '') + p.nome;
-      righe.push(p.racc ? 'Collegamento tra piste (stato non indicato dalla fonte)' : 'Pista ' + p.colore);
-      righe.push('Adesso: ' + etStato[p.stato]);
-      if (!p.racc && imp) righe.push('Per la fonte (' + imp.fonte + ', ' + imp.quando + '): ' + (imp.pisteChiuse.has(p.nome) ? 'chiusa' : 'aperta'));
-      if (p.fin) righe.push('Orario (ricavato da pila.it): ' + testoFin(p.fin));
+      const g = s.o, pr = g.prof;
+      const bd = el('span', 'p3d-bd', g.n || '↔'); bd.style.background = COLORI[g.colore] || '#888';
+      const tt = el('div'); tt.append(el('h3', null, g.nome), el('div', 'p3d-mt', NOMECOL[g.colore] || ''));
+      hd.append(bd, tt);
+      S_.append(x, hd);
+      const st = el('div', 'p3d-st'); if (!g.racc) st.append(pillola(g.stato, g.src, true)); if (g.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(g.fin)));
+      S_.append(st);
+      stat('Lunghezza', km(pr.lun)); stat('Dislivello', mt(pr.alto[2] - pr.basso[2])); stat('Pendenza max', '~' + Math.round(pr.pmax * 100) + '%');
+      stat('Partenza', mt(pr.alto[2])); stat('Arrivo', mt(pr.basso[2])); stat('Per salire', g.salita || '—');
+      S_.append(dl);
+      if (pr.cat.length > 2) S_.append(disegnaProfilo(pr, COLORI[g.colore] || '#ccc'));
+      if (g.fonteOr) righe.push('Orario: ' + g.fonteOr + '.');
+      righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo EU-DEM: approssimate.');
     } else {
-      const im = s.o; h.textContent = im.nome;
-      righe.push(im.tipo.charAt(0).toUpperCase() + im.tipo.slice(1) + (im.posti ? ' · ' + im.posti + ' posti' : ''));
-      righe.push('Adesso: ' + etStato[im.stato]);
-      righe.push('Per la fonte (' + (imp ? imp.fonte + ', ' + imp.quando : 'n.d.') + '): ' + (im.src || 'non indicato'));
-      righe.push(im.fin ? 'Orario pila.it: ' + testoFin(im.fin) + (im.orario.ipotesi ? ' (ipotesi)' : '') : 'Orario non disponibile');
+      const tr = tronchi(s.o), im = tr[0];
+      const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
+      const bd = el('span', 'p3d-bd', im.tipo[0].toUpperCase()); bd.style.background = '#6d3fe0';
+      const tt = el('div'); tt.append(el('h3', null, im.nome), el('div', 'p3d-mt', im.tipo.charAt(0).toUpperCase() + im.tipo.slice(1) + (im.posti ? ' · ' + im.posti + ' posti' : '') + (tr.length > 1 ? ' · ' + tr.length + ' tronchi' : '')));
+      hd.append(bd, tt); S_.append(x, hd);
+      const st = el('div', 'p3d-st'); st.append(pillola(im.stato, im.src, false)); if (im.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(im.fin)));
+      S_.append(st);
+      stat('Lunghezza', km(tr.reduce((s2, x2) => s2 + x2.lungh, 0))); stat('Dislivello', mt(a[2] - b[2])); stat('Partenza', mt(b[2])); stat('Arrivo', mt(a[2]));
+      S_.append(dl);
       if (im.orario && typeof im.orario.nota === 'string') righe.push(im.orario.nota.slice(0, 200));
+      if (im.orario && im.orario.ipotesi) righe.push('Orario: ipotesi, non pubblicato da pila.it.');
     }
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'p3d-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Chiudi scheda'); x.addEventListener('click', () => seleziona(null));
-    S_.append(x, h); righe.forEach(r => { const p = document.createElement('p'); p.textContent = r; S_.append(p); });
+    const cond = el('button', 'p3d-btn p3d-cond', 'Condividi'); cond.type = 'button';
+    cond.addEventListener('click', async () => {
+      const url = location.href, titolo = 'Pila 3D · ' + (s.k === 'p' ? s.o.nome : s.o);
+      try { if (navigator.share) { await navigator.share({ title: titolo, url }); return; } await navigator.clipboard.writeText(url); cond.textContent = 'Link copiato'; }
+      catch (e) { if (!(e && e.name === 'AbortError')) cond.textContent = 'Copia il link dalla barra'; }
+    });
+    S_.append(cond);
+    righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
+    S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
-  // tocco: cerca la pista o l'impianto più vicino sullo schermo
-  const v3 = new T.Vector3();
-  function tocca(cx, cy) {
+
+  // --- camera: volo morbido ---
+  let volo = null;
+  function vola(v) { const rid = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; volo = { c0: camera.position.clone(), t0: controls.target.clone(), c1: v.cam, t1: v.tgt, k: rid ? 1 : 0 }; richiedi(); }
+
+  // --- tocchi: tocco = pista o impianto più vicino; doppio tocco = centra lì ---
+  const v3 = new T.Vector3(), ray = new T.Raycaster(), mv = new T.Vector2();
+  function cerca(cx, cy) {
     const r = canvas.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
     const scr = (X, Y, Z) => { v3.set(X, Y, Z).project(camera); if (v3.z > 1) return Infinity; return Math.hypot((v3.x + 1) / 2 * r.width - x, (1 - v3.y) / 2 * r.height - y); };
-    let best = null, bd = 26;
-    for (const im of impianti) for (let k = 0; k < im.pts.length - 1; k++) for (let f = 0; f <= 1; f += 0.125) {
-      const a = im.pts[k], b = im.pts[k + 1]; const d = scr(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f) - 6;
-      if (d < bd) { bd = d; best = { k: 'i', o: im }; }
-    }
-    for (const p of piste) for (let k = 0; k < p.pts.length; k += 2) { const v = p.pts[k]; const d = scr(v[0], quota(v[0], v[1]) + 3, v[1]) + (p.racc ? 6 : 0); if (d < bd) { bd = d; best = { k: 'p', o: p }; } }
-    seleziona(best, false);
+    let best = null, bd = 24;
+    for (const im of impianti) { if (!im.gr.visible) continue; for (let k = 0; k < im.pts.length - 1; k++) for (let f = 0; f <= 1; f += 0.1) { const a = im.pts[k], b = im.pts[k + 1]; const d = scr(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f) - 4; if (d < bd) { bd = d; best = { k: 'i', o: im.nome }; } } }
+    for (const g of piste) { if (!g.gr.visible) continue; for (const v of g.pts) { const d = scr(v[0], quota(v[0], v[1]) + 3, v[1]) + (g.racc ? 8 : 0); if (d < bd) { bd = d; best = { k: 'p', o: g }; } } }
+    return best;
   }
-  let giu = null;
-  canvas.addEventListener('pointerdown', e => { giu = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-  canvas.addEventListener('pointerup', e => { if (giu && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) < 7 && performance.now() - giu.t < 600) tocca(e.clientX, e.clientY); giu = null; });
+  let giu = null, ultimoTocco = 0, timerTocco = 0;
+  canvas.addEventListener('pointerdown', e => { giu = { x: e.clientX, y: e.clientY, t: performance.now() }; ui.meteo.hidden = true; ui.cassetto(false); });
+  canvas.addEventListener('pointerup', e => {
+    if (!giu || Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 8 || performance.now() - giu.t > 600) { giu = null; return; }
+    giu = null; const now = performance.now(), cx = e.clientX, cy = e.clientY;
+    if (now - ultimoTocco < 320) {
+      clearTimeout(timerTocco); ultimoTocco = 0;
+      const r = canvas.getBoundingClientRect(); mv.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, camera);
+      const h = ray.intersectObject(terreno, false);
+      if (h.length) { const p = h[0].point, off = camera.position.clone().sub(controls.target).multiplyScalar(0.65); vola({ cam: p.clone().add(off), tgt: p.clone() }); }
+      return;
+    }
+    ultimoTocco = now;
+    timerTocco = setTimeout(() => { const b = cerca(cx, cy); if (b) { if (b.k === 'p') scheda = 'p'; else scheda = 'i'; seleziona(b, true); } else if (sel) seleziona(null); }, 330);
+  });
 
-  // --- camera iniziale: da Aosta verso le piste (guardando a sud) ---
+  // --- vista iniziale: da valle (Aosta), bassa, per vedere tutta la ramificazione delle piste ---
   let mnx = Infinity, mxx = -Infinity, mnz = Infinity, mxz = -Infinity;
-  for (const p of piste) for (const v of p.pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
-  const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2;
-  controls.target.set(cx, quota(cx, cz), cz);
-  camera.position.set(cx + 600, quota(cx, cz) + 4200, cz - 6200);
-  controls.update();
-  const limita = () => { const t = controls.target; t.x = Math.max(x0, Math.min(-x0, t.x)); t.z = Math.max(z0, Math.min(-z0, t.z)); };
+  for (const g of piste) if (!g.racc) for (const v of g.pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
+  const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2 + 500;
+  const vista0 = () => { const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth; const d = ritratto ? 1.25 : 1; return { tgt: new T.Vector3(cx, 1950, cz), cam: new T.Vector3(cx + 450 * d, 1950 + 2300 * d, cz - 5600 * d) }; };
+  { const v = vista0(); controls.target.copy(v.tgt); camera.position.copy(v.cam); controls.update(); }
+  ui.vista.addEventListener('click', () => { seleziona(null); vola(vista0()); });
 
-  // --- ciclo di disegno: gira solo se qualcosa si muove, altrimenti un fotogramma per cambio ---
-  let raf = 0, inFrame = false, ultimo = performance.now(), tempo = 0, volo = null, chiuso = false, nascosto = false;
-  const meteoVivo = () => !!(particelle || nuvole.length) && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // --- ciclo di disegno: gira solo se qualcosa si muove ---
+  let raf = 0, inFrame = false, ultimo = performance.now(), tempo = 0, chiuso = false, nascosto = false;
+  const ridotto = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const meteoVivo = () => !!(particelle || nuvole.length) && !ridotto();
   function frame(now) {
     raf = 0; if (chiuso) return; inFrame = true;
     const dt = Math.min(0.1, (now - ultimo) / 1000); ultimo = now; tempo += dt;
     if (volo) {
-      volo.t = Math.min(1, volo.t + dt / 0.9); const f = volo.t * volo.t * (3 - 2 * volo.t);
-      const nuovo = volo.da.clone().lerp(volo.a, f), dlt = nuovo.clone().sub(controls.target);
-      controls.target.copy(nuovo); camera.position.add(dlt);
-      if (volo.t >= 1) { volo = null; const dist = camera.position.distanceTo(controls.target); if (dist > 4500) camera.position.lerp(controls.target, 1 - 4500 / dist); }
+      volo.k = Math.min(1, volo.k + dt / 1.2); const k = volo.k, e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      camera.position.lerpVectors(volo.c0, volo.c1, e); controls.target.lerpVectors(volo.t0, volo.t1, e);
+      if (volo.k >= 1) volo = null;
     }
     const mosso = controls.update();
-    limita();
+    const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(-z0, t.z));
+    if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
+    cielo.position.copy(camera.position);
+    const flusso = sel && sel.k === 'p' && !ridotto();
+    if (flusso) sel.o.m.uniforms.uT.value = tempo;
     if (movimento) for (const im of impianti) if (im.stato === 'funziona') posiziona(im, tempo);
     if (meteoVivo()) animaMeteo(dt);
     renderer.render(scene, camera);
     inFrame = false;
-    if (!nascosto && (movimento || meteoVivo() || volo || mosso)) raf = requestAnimationFrame(frame);
+    if (!nascosto && (movimento || meteoVivo() || volo || mosso || flusso)) raf = requestAnimationFrame(frame);
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);
-  function misura() { const r = canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); richiedi(); }
+  function sposta() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    if (sel && r.height > r.width) camera.setViewOffset(r.width, r.height, 0, r.height * 0.2, r.width, r.height); else camera.clearViewOffset();
+    camera.updateProjectionMatrix(); richiedi();
+  }
+  function misura() { const r = canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.fov = r.width < r.height ? 58 : 45; sposta(); }
   const ro = new ResizeObserver(misura); ro.observe(canvas.parentElement);
   const vis = () => { nascosto = document.hidden; if (!nascosto) richiedi(); };
   document.addEventListener('visibilitychange', vis);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); chiuso = true; dlg.close(); ripiego('La grafica 3D si è interrotta (memoria del telefono): sotto trovi la piantina 2D e l\'elenco.'); });
-  ui.btnElenco.addEventListener('click', () => { const ap = ui.pannello.hidden; ui.pannello.hidden = !ap; ui.btnElenco.setAttribute('aria-expanded', String(ap)); });
-  ui.btnVista.addEventListener('click', () => { seleziona(null); volo = null; controls.target.set(cx, quota(cx, cz), cz); camera.position.set(cx + 600, quota(cx, cz) + 4200, cz - 6200); controls.update(); richiedi(); });
   const timer = setInterval(aggiornaStato, 30000);
   misura(); aggiornaStato();
-  ui.carico.hidden = true;
+  ui.pronto();
+  {
+    const m = /^#3d-(pista|impianto)-(.{1,80})$/.exec(hashIniziale); let v = null;
+    if (m) { try { v = decodeURIComponent(m[2]); } catch (e) { v = null; } }
+    if (v && m[1] === 'pista') { const g = piste.find(x => x.n === v); if (g) seleziona({ k: 'p', o: g }, true); }
+    if (v && m[1] === 'impianto' && nomiImp.includes(v)) { scheda = 'i'; seleziona({ k: 'i', o: v }, true); }
+  }
 
   return {
     chiudi() {
-      chiuso = true; if (raf) cancelAnimationFrame(raf); clearInterval(timer); ro.disconnect();
+      chiuso = true; if (raf) cancelAnimationFrame(raf); clearInterval(timer); clearTimeout(timerTocco); ro.disconnect();
       document.removeEventListener('visibilitychange', vis);
       controls.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
-      [texNuvola, texSole].forEach(t => t.dispose());
+      [texNuvola, texSole, texSat].forEach(t => t.dispose());
       renderer.dispose();
       ui.svuota();
-    },
-    // per i test: congela l'animazione e disegna un fotogramma a un tempo dato
-    _foto(t) { tempo = t; for (const im of impianti) if (im.stato === 'funziona') posiziona(im, t); renderer.render(scene, camera); }
+    }
   };
+}
+
+// Profilo altimetrico della pista (canvas: nessuna immagine esterna), in scala reale se ci sta
+function disegnaProfilo(pr, colore) {
+  const c = document.createElement('canvas'), W = 300, H = 80, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  c.width = W * dpr; c.height = H * dpr; c.className = 'p3d-prof'; c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', 'Profilo della pista: quota lungo il percorso');
+  const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const P = 6, L = pr.dist[pr.dist.length - 1] || 1, zs = pr.cat.map(v => v[2]), zmin = Math.min(...zs), zmax = Math.max(...zs);
+  const sx = (W - 2 * P) / L, sz = Math.min(sx, (H - 20) / Math.max(zmax - zmin, 1));
+  const px = d => P + d * sx, py = z => H - P - (z - zmin) * sz;
+  x.fillStyle = 'rgba(169,112,255,0.2)'; x.beginPath(); x.moveTo(px(0), H - P);
+  pr.cat.forEach((v, k) => x.lineTo(px(pr.dist[k]), py(v[2]))); x.lineTo(px(L), H - P); x.fill();
+  x.strokeStyle = colore === '#17171c' ? '#ffffff' : colore; x.lineWidth = 2.5; x.beginPath();
+  pr.cat.forEach((v, k) => k ? x.lineTo(px(pr.dist[k]), py(v[2])) : x.moveTo(px(0), py(v[2]))); x.stroke();
+  x.fillStyle = '#a6a6b0'; x.font = '11px system-ui,-apple-system,sans-serif';
+  x.fillText('Profilo' + (sz < sx * 0.99 ? ' (altezze ridotte per stare nel riquadro)' : ' in scala reale'), P, 12);
+  return c;
 }
 
 function costruisciUI(dlg) {
   const area = dlg.querySelector('.p3d-area');
   area.textContent = '';
-  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
-  const canvas = el('canvas', 'p3d-canvas'); canvas.setAttribute('aria-label', 'Piantina 3D di piste e impianti. Trascina per ruotare, pizzica per ingrandire, tocca una pista o un impianto per i dettagli.');
-  const hud = el('div', 'p3d-hud');
-  const ora = el('b', 'p3d-ora'), riga = el('div'), meteo = el('div'), fonte = el('div', 'p3d-fonte');
-  hud.append(ora, riga, meteo, fonte);
-  const bar = el('div', 'p3d-bar');
-  const btnElenco = el('button', 'p3d-btn', 'Aperti e chiusi'); btnElenco.type = 'button'; btnElenco.setAttribute('aria-expanded', 'false');
-  const btnVista = el('button', 'p3d-btn', 'Vista iniziale'); btnVista.type = 'button';
-  bar.append(btnElenco, btnVista);
-  const pannello = el('div', 'p3d-pannello'); pannello.hidden = true;
-  const elenco = el('div'); pannello.append(elenco);
-  const scheda = el('div', 'p3d-scheda'); scheda.hidden = true; scheda.setAttribute('aria-live', 'polite');
-  const leg = el('div', 'p3d-leg');
-  leg.textContent = 'Nitide = aperte/in funzione · sbiadite = chiuse o fuori orario · © OpenStreetMap contributors (ODbL) · Rilievo: Copernicus EU-DEM (AWS Terrain Tiles) · Tracciati approssimativi, seggiole ingrandite.';
-  const carico = el('div', 'p3d-carico', 'Caricamento della piantina 3D…');
-  area.append(canvas, hud, bar, pannello, scheda, leg, carico);
-  return { canvas, ora, riga, meteo, fonte, btnElenco, btnVista, pannello, elenco, scheda, carico, svuota() { area.textContent = ''; } };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const canvas = el('canvas', 'p3d-canvas'); canvas.setAttribute('aria-label', 'Piantina 3D di piste e impianti. Un dito ruota e inclina, due dita spostano e ingrandiscono, doppio tocco centra. Tocca una pista o un impianto per i dettagli.');
+  const testa = el('div', 'p3d-testa');
+  const tit = el('div'); const h = el('b', 'p3d-titolo', 'PILA 3D'); const ora = el('div', 'p3d-ora'); const riga = el('div', 'p3d-riga');
+  tit.append(h, ora, riga);
+  const meteoApri = el('button', 'p3d-btn p3d-wx', '…'); meteoApri.type = 'button'; meteoApri.setAttribute('aria-expanded', 'false');
+  testa.append(tit, meteoApri);
+  const meteo = el('section', 'p3d-pop'); meteo.hidden = true; meteo.setAttribute('aria-label', 'Meteo');
+  const scheda = el('section', 'p3d-scheda'); scheda.hidden = true; scheda.setAttribute('aria-live', 'polite');
+  const aiuto = el('div', 'p3d-aiuto', 'Un dito: ruota e inclina · Due dita: sposta e zoom · Doppio tocco: centra');
+  const cass = el('nav', 'p3d-cass'); cass.setAttribute('aria-label', 'Piste e impianti');
+  const maniglia = el('button', 'p3d-man'); maniglia.type = 'button'; maniglia.setAttribute('aria-label', 'Apri o chiudi l\'elenco');
+  const barra = el('div', 'p3d-barra');
+  const tabs = el('div', 'p3d-seg'); tabs.setAttribute('role', 'tablist');
+  const tabP = el('button', null, 'Piste'), tabI = el('button', null, 'Impianti'); [tabP, tabI].forEach(b => { b.type = 'button'; b.setAttribute('role', 'tab'); });
+  tabs.append(tabP, tabI);
+  const solo = el('button', 'p3d-btn', 'Solo aperte'); solo.type = 'button';
+  const apri = el('button', 'p3d-btn', 'Elenco ▴'); apri.type = 'button'; apri.setAttribute('aria-expanded', 'false');
+  barra.append(tabs, solo, apri);
+  const lista = el('div', 'p3d-lista');
+  const piede = el('div', 'p3d-barra p3d-piede'); const somma = el('span', 'p3d-somma'); const vista = el('button', 'p3d-btn', 'Vista da valle'); vista.type = 'button';
+  piede.append(somma, vista);
+  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto EOxCloudless 2023 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023), CC BY-NC-SA 4.0 · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite.');
+  cass.append(maniglia, barra, lista, piede, crediti);
+  const carico = el('div', 'p3d-carico', 'Caricamento di Pila…');
+  const mini = el('div', 'p3d-mini', '© OpenStreetMap · EU-DEM · EOxCloudless 2023 (EOX, Copernicus) CC BY-NC-SA');
+  area.append(canvas, testa, meteo, scheda, aiuto, mini, cass, carico);
+  const cassetto = aperto => { cass.classList.toggle('aperto', aperto); apri.textContent = aperto ? 'Chiudi ▾' : 'Elenco ▴'; apri.setAttribute('aria-expanded', String(aperto)); };
+  apri.addEventListener('click', () => cassetto(!cass.classList.contains('aperto')));
+  maniglia.addEventListener('click', () => cassetto(!cass.classList.contains('aperto')));
+  const ICONA = { sereno: '☀', poco: '⛅', coperto: '☁', nebbia: '🌫', pioggia: '🌧', neve: '❄' };
+  return {
+    canvas, ora, riga, meteo, meteoApri, scheda, lista, tabP, tabI, solo, somma, vista,
+    cassetto,
+    conSel: on => { area.classList.toggle('consel', on); },
+    stato: t => { carico.textContent = t; },
+    pronto: () => { carico.hidden = true; setTimeout(() => { aiuto.classList.add('via'); }, 5000); },
+    meteoBtn: (met, giorno) => { meteoApri.textContent = (met.tipo ? (ICONA[met.tipo] || '') : '–') + (met.t != null ? ' ' + Math.round(met.t) + '°' : '') + (giorno ? '' : ' · notte'); meteoApri.setAttribute('aria-label', 'Meteo: ' + (met.testo || 'non disponibile')); },
+    svuota() { area.textContent = ''; const c = document.createElement('div'); c.className = 'p3d-carico'; c.textContent = 'Caricamento di Pila…'; area.append(c); }
+  };
 }

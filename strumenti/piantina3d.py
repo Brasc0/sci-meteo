@@ -88,10 +88,12 @@ for w in ways:
     imp.append({'nome': nome, 'osm': t.get('name'), 'tipo': TIPO[a], 'posti': int(t['aerialway:occupancy']) if t.get('aerialway:occupancy', '').isdigit() else None,
                 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
 # località
-LUOGHI = [('Aosta', 45.7372, 7.3185), ('Pila', 45.7345 - 0.0643, 7.3108), ('Gorraz', 45.664, 7.299), ('Couis', 45.6434, 7.2902), ('Platta de Grevon', 45.6355, 7.2793), ('Grand Grimod', 45.653, 7.276)]
+LUOGHI = [('Aosta 579 m', 45.7350, 7.3190), ('Pila 1.800 m', 45.6735, 7.3115), ('Couis 2.700 m', 45.6449, 7.2914), ('Platta de Grevon', 45.6330, 7.2775)]
 scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro.',
          'terreno': {'file': 'terreno.bin', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1},
-         'piste': piste, 'impianti': imp}
+         'piste': piste, 'impianti': imp,
+         'ufficiali': [{'n': k, 'nome': v[0], 'colore': COLORE[v[1]]} for k, v in UFF.items()],
+         'luoghi': [{'nome': n, 'x': round((lo - LON0) * KX), 'z': round(-(la - LAT0) * KY)} for n, la, lo in LUOGHI]}
 json.dump(scena, open(OUT + '/scena.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(piste), 'tratti di pista', len(imp), 'impianti')
 from collections import Counter
