@@ -142,7 +142,7 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   // Avvisi sulla freschezza: solo cosa è vecchio, incompleto o stimato.
   avvisi=k=>{const a=[],f=fonti[k],g=giorniDi(f.lista);
     a.push(`${NOMI[k]}: ${k==='cf'?'bollettino emesso '+esc(d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'):'previsione letta il '+esc({om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k]||'n.d.')}.`);
-    if(f.err)a.push(esc(f.err)+'.');
+    if(f.err)a.push(NOMI[k]+': '+esc(f.err.charAt(0).toLowerCase()+f.err.slice(1))+'.');
     if(g[0]&&g[0].oggiDaAdesso)a.push(`Oggi conta solo ${esc(g[0].finestra)}.`);
     const inc=g.filter(x=>(x.fasce||[]).some(y=>y.stato==='incompleta'||y.stato==='mancante'));
     if(inc.length)a.push(`Dati incompleti per ${inc.map(x=>esc(corto(x.giorno))).join(', ')}: la fonte non arriva a coprire tutte le ore.`);
@@ -151,8 +151,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     if(k!=='cf'&&g.length&&g.length<7)a.push(`${NOMI[k]} arriva solo a ${g.length} giorni.`);
     if(i){if(!i.aggiornatoFonteIso)a.push(`Impianti (${esc(i.fonte)}): la fonte non indica l'ora del dato.`);
       else if(i.lettoIso&&new Date(i.lettoIso)-new Date(i.aggiornatoFonteIso)>2*3600e3)a.push(`Impianti (${esc(i.fonte)}): ultimo dato disponibile del ${esc(i.aggiornatoFonte)}.`);}
-    if(d.impiantiErrore)a.push(esc(d.impiantiErrore)+'.');
-    if(d.valangheErrore)a.push(esc(d.valangheErrore)+'.');
+    if(d.impiantiErrore)a.push('Impianti: '+esc(d.impiantiErrore.charAt(0).toLowerCase()+d.impiantiErrore.slice(1))+'.');
+    if(d.valangheErrore)a.push('Valanghe: '+esc(d.valangheErrore.charAt(0).toLowerCase()+d.valangheErrore.slice(1))+'.');
     if(v.length&&v[v.length-1].data<=oggi)a.push('Il bollettino valanghe di domani non è ancora uscito (di solito arriva nel pomeriggio).');
     return a.map(x=>`<li>${x}</li>`).join('')};
   $('avvisi').innerHTML=avvisi(kAtt);
