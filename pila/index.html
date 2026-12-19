@@ -179,6 +179,44 @@ footer{margin-top:28px;font-size:12px}
 <details class="piega"><summary>Come leggere i numeri</summary><p class="mute" id="mInfo"></p></details>
 
 <h2>Piantina delle piste</h2>
+<style>
+.p3dbox{border:1px solid var(--vi);border-radius:12px;padding:14px;margin:10px 0 16px;background:linear-gradient(180deg,#120b20,#000)}
+.p3dbox .p3dbtn{font:inherit;font-weight:700;font-size:17px;color:#000;background:var(--vi);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.p3dbox .p3dbtn:disabled{opacity:.6}
+dialog.p3d{padding:0;border:0;margin:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#000;color:var(--ink)}
+dialog.p3d::backdrop{background:#000}
+.p3d-area{position:relative;width:100%;height:100%;overflow:hidden}
+.p3d-canvas{display:block;width:100%;height:100%;touch-action:none}
+.p3d-top{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;z-index:5}
+.p3d-top button,.p3d-btn{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:rgba(20,10,40,.85);border:1px solid var(--vi);border-radius:999px;padding:6px 12px;cursor:pointer}
+.p3d-hud{position:absolute;top:max(8px,env(safe-area-inset-top));left:8px;right:110px;font-size:12.5px;line-height:1.35;background:rgba(0,0,0,.6);border-radius:10px;padding:7px 9px;pointer-events:none}
+.p3d-hud .p3d-ora{font-size:15px}.p3d-fonte{color:var(--mute);font-size:11px}
+.p3d-bar{position:absolute;left:8px;bottom:calc(46px + env(safe-area-inset-bottom));display:flex;gap:6px}
+.p3d-pannello{position:absolute;left:8px;right:8px;bottom:calc(86px + env(safe-area-inset-bottom));max-height:58%;overflow:auto;background:rgba(8,6,14,.94);border:1px solid var(--line);border-radius:12px;padding:6px 12px 10px;font-size:14px}
+@media (min-width:700px){.p3d-pannello{right:auto;width:360px;top:120px;bottom:auto;max-height:calc(100% - 210px)}}
+.p3d-pannello h4{margin:10px 0 4px;font-size:14px;color:var(--vi)}
+.p3d-pannello ul{list-style:none;margin:0;padding:0}
+.p3d-pannello button{font:inherit;color:var(--ink);background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;width:100%}
+.p3d-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:#666}
+.p3d-funziona,.p3d-aperta{background:var(--vi)}.p3d-incerto{background:#e0c050}.p3d-raccordo{background:#ccc}
+.p3d-scheda{position:absolute;right:8px;bottom:calc(86px + env(safe-area-inset-bottom));width:min(330px,calc(100% - 16px));background:rgba(8,6,14,.95);border:1px solid var(--vi);border-radius:12px;padding:8px 12px;font-size:14px}
+.p3d-scheda h3{margin:0 24px 4px 0;font-size:17px}.p3d-scheda p{margin:2px 0}
+.p3d-x{position:absolute;top:4px;right:6px;font:inherit;font-size:20px;color:var(--ink);background:none;border:0;cursor:pointer}
+.p3d-leg{position:absolute;left:0;right:0;bottom:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));font-size:10.5px;color:var(--mute);background:rgba(0,0,0,.7)}
+.p3d-carico{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+dialog.p3d [hidden]{display:none!important}
+</style>
+<div class="p3dbox" id="p3d" data-dir="3d/">
+<p><button type="button" class="p3dbtn" id="p3dApri">Apri la piantina 3D</button></p>
+<p class="mute" id="p3dMsg">Piste e impianti in 3D con lo stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa 0,8 MB.</p>
+<p class="mute" style="font-size:12px">Piste e impianti © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Rilievo: AWS Terrain Tiles; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Orari: pila.it. Stato: Skilife. Meteo: previsione Open-Meteo.</p>
+</div>
+<dialog id="p3dDlg" class="p3d" aria-label="Piantina 3D delle piste">
+<div class="p3d-top"><button type="button" id="p3dX">Chiudi (Esc)</button></div>
+<div class="p3d-area"><div class="p3d-carico">Caricamento della piantina 3D…</div></div>
+</dialog>
+<script type="module" src="../comune/piantina3d.js"></script>
+<h3 class="sez">Piantina 2D</h3>
 <p class="mute">Tocca la piantina per aprirla a schermo intero.</p>
 <a href="piantina.svg" class="mappa"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Pila" loading="lazy"></a>
 <p class="mute">Disegnata da dati © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Disegnate 30 piste su 32: Fun Park Chacard e Fun Slope non sono su OpenStreetMap. Numeri e colori dall&#x27;elenco piste Skilife. Tracciati approssimativi. Per i dettagli vale la <a href="https://pila.it/en/ski-area/ski-map/" rel="noopener noreferrer">mappa ufficiale di Pila</a>.</p>
@@ -188,7 +226,7 @@ footer{margin-top:28px;font-size:12px}
 <div class="dlgimg"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Pila"></div>
 </dialog>
 
-<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
+<details class="piega" id="elencoPiega" hidden><summary>Elenco impianti aperti e chiusi</summary>
 <p class="err" id="iErr"></p>
 <div class="cols">
   <div><div class="mute">Aperti</div><ul id="ap"></ul></div>

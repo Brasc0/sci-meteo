@@ -8,6 +8,7 @@ Pagine con meteo, impianti e valanghe per alcuni comprensori (Pila, Cervinia, Sa
 - `genera_pagine.py`: crea le `index.html` dei comprensori da `modello.html`. Va lanciato a mano solo quando cambiano il modello o la configurazione.
 - `comune/app.js`: script comune delle pagine dei comprensori. `home.js`: script della home.
 - Piantine: disegnate da dati © OpenStreetMap contributors (ODbL).
+- Piantina 3D (per ora solo Pila): `comune/piantina3d.js` + `pila/3d/` (`scena.json` e `terreno.bin` derivati da OpenStreetMap, ODbL, e da AWS Terrain Tiles: "Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers"; `orari.json` = orari ufficiali pila.it, tabella statica da ricontrollare a inizio stagione). Si attiva con `"piantina3d": "3d/"` in `comprensori.json`. three.js è in `vendor/` (vedi `vendor/LEGGIMI.md`). I dati 3D si rifanno a mano con `strumenti/piantina3d.py`, mai nel workflow.
 - `.github/workflows/aggiorna.yml`: esegue `aggiorna.py` alle 0:13, 6:20, 8:37, 9:17, 11:43, 14:13, 17:20 e 20:13 ora italiana (orari UTC nel file; in estate slittano di un'ora). Si può avviare anche a mano da Actions, "Run workflow".
 
 Se una fonte non risponde la pagina mostra il dato precedente e lo segnala. Se tutte le fonti di tutti i comprensori falliscono il run risulta fallito e GitHub manda un'email.

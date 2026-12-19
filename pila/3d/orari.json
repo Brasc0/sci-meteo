@@ -1,0 +1,29 @@
+{
+  "_nota": "Tabella statica, da ricontrollare a inizio stagione o se pila.it cambia gli orari. Nomi degli impianti come in data.json (Skilife). Tutti gli orari in ora italiana.",
+  "fonte": "pila.it, Orari di apertura",
+  "url": "https://pila.it/comprensorio-sciistico/orari-di-apertura/",
+  "verificato": "19/12/2026",
+  "stagione": {"dal": "2026-12-04", "al": "2027-05-02"},
+  "impianti": [
+    {"nome": "Aosta - Pila", "orari": [["08:15", "17:30"]]},
+    {"nome": "Pila - Gorraz", "orari": [["08:45", "16:45"]], "nota": "pila.it indica l'orario della «Telecabina Pila-Couis»: qui vale per i due tronchi Pila-Gorraz e Gorraz-Couis."},
+    {"nome": "Gorraz - Couis", "orari": [["08:45", "16:45"]], "nota": "pila.it indica l'orario della «Telecabina Pila-Couis»: qui vale per i due tronchi Pila-Gorraz e Gorraz-Couis."},
+    {"nome": "Couis - Platta de Grevon", "orari": [["08:45", "16:45"]], "ipotesi": true, "nota": "Orario non pubblicato da pila.it: uso quello della telecabina Pila-Couis che la serve (ipotesi)."},
+    {"nome": "Gorraz Gran Grimod", "orari": [["08:45", "16:45"]]},
+    {"nome": "Chamolé", "orari": [["08:45", "16:45"]]},
+    {"nome": "La Nouva", "orari": [["08:45", "16:45"]]},
+    {"nome": "Leissé", "orari": [["08:45", "16:45"]]},
+    {"nome": "Grimondet", "orari": [["09:00", "16:30"]]},
+    {"nome": "Grimod", "orari": [["09:00", "16:30"]]},
+    {"nome": "Couis 2", "orari": [["09:00", "16:30"]]},
+    {"nome": "Baby Gorraz", "orari": [["08:30", "17:00"]]},
+    {"nome": "Baby Pila 1", "orari": [["08:30", "17:00"]], "orariMarVen": [["08:30", "12:30"], ["13:00", "17:00"]]},
+    {"nome": "Baby Pila 2", "orari": [["08:30", "17:00"]], "orariMarVen": [["08:30", "12:30"], ["13:00", "17:00"]]},
+    {"nome": "Fun Park Chacard", "orari": [["09:30", "16:45"]]}
+  ],
+  "piste": {
+    "orari": [["08:45", "17:00"]],
+    "eccezioni": {"26": [["08:15", "17:45"]], "29": [["08:15", "17:45"]], "20": [["08:30", "17:15"]]},
+    "nota": "pila.it: le piste aprono con gli impianti che le servono e chiudono 15 minuti dopo la loro chiusura. Qui semplificato: 8:45-17:00 (impianti in quota 8:45-16:45); Plan Praz e Rientro villaggio, servite dalla telecabina Aosta-Pila, 8:15-17:45; Baby Pila 8:30-17:15."
+  }
+}
