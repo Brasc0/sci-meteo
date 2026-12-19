@@ -129,16 +129,24 @@ def link(nome, url, nota="", id_nota=""):
 
 
 def piantina(c):
-    p = c["piantina"]
+    """Piantina senza didascalia sotto: attribuzione OSM e note vanno nella sezione Fonti (fonte_piantina)."""
     alt = f"Piantina delle piste e degli impianti di {c['nome']}"
     out = PIANTINA.replace("Piantina delle piste e degli impianti di Pila, con le piste numerate", e(alt))
-    i = out.index("Numeri e colori")
-    j = out.index("</p>", i)
+    i = out.index('<p class="mute">Disegnata da dati')
+    j = out.index("</p>", i) + len("</p>\n")
+    return out[:i] + out[j:]
+
+
+def fonte_piantina(c):
+    p = c["piantina"]
     if p.get("mappaUfficiale"):
-        fine = f' Per i dettagli vale la <a href="{e(p["mappaUfficiale"])}" rel="noopener noreferrer">{e(p["mappaUfficialeNome"])}</a>.'
+        uff = link(p["mappaUfficialeNome"][:1].upper() + p["mappaUfficialeNome"][1:], p["mappaUfficiale"], "Per i dettagli vale la cartina ufficiale")
     else:
-        fine = f' Per i dettagli vale la cartina ufficiale del <a href="{e(c["ufficiale"]["url"])}" rel="noopener noreferrer">comprensorio</a>.'
-    return out[:i] + e(p["nota"]) + fine + out[j:]
+        uff = ""
+    return ('  <div><h3>Piantina</h3><ul>\n'
+            + link("OpenStreetMap contributors (ODbL)", "https://www.openstreetmap.org/copyright",
+                   "Piantina disegnata da questi dati. " + p["nota"])
+            + uff + '  </ul></div>\n')
 
 
 def piantina3d(c):
@@ -206,7 +214,8 @@ def pagina(c):
     val = link(f"Bollettino valanghe, {v['ente']}", v["link"], "", "srcVal")
     fonti = ('<div class="cols src">\n  <div><h3>Meteo</h3><ul>\n' + meteo + '  </ul></div>\n'
              '  <div><h3>Impianti</h3><ul>\n' + imp + '  </ul></div>\n'
-             '  <div><h3>Neve e valanghe</h3><ul>\n' + val + '  </ul></div>\n</div>')
+             '  <div><h3>Neve e valanghe</h3><ul>\n' + val + '  </ul></div>\n'
+             + (fonte_piantina(c) if c.get("piantina") and os.path.exists(c["cartella"] + "/piantina.svg") else "") + '</div>')
     nome = c["nome"]
     sotto = f'<p class="sub">{e(c["sottotitolo"])}</p>' if c.get("sottotitolo") else ""
     sost = {
