@@ -2,7 +2,7 @@
 Uso: python3 strumenti/piantina3d.py osm-pila.json elenco-piste.json pila/3d
 (osm-pila.json: vie piste + impianti da api.openstreetmap.org; elenco-piste.json: numero -> [nome, colore] da Skilife).
 Ingressi: OSM (api.openstreetmap.org, ODbL) e rilievo AWS Terrain Tiles (Terrarium, z14).
-Uscite: pila/3d/terreno.bin (Uint16, quota in dm, righe nord->sud, colonne ovest->est) e pila/3d/scena.json."""
+Uscite: pila/3d/terreno.json (Uint16 in base64, quota in dm, righe nord->sud, colonne ovest->est) e pila/3d/scena.json."""
 import json, math, re, sys, unicodedata
 import numpy as np
 import dem  # strumenti/dem.py
@@ -20,7 +20,8 @@ xs = x0 + np.arange(nx) * CELL; zs = z0 + np.arange(nz) * CELL
 LO, LA = np.meshgrid(LON0 + xs / KX, LAT0 - zs / KY)
 H = dem.sample(LA, LO)
 print('griglia', nx, nz, 'quote', H.min(), H.max())
-np.clip(np.round(H * 10), 0, 65535).astype('<u2').tofile(OUT + '/terreno.bin')
+import base64
+json.dump({'_nota': 'Uint16 little-endian in base64 (vedi strumenti/).', 'dati': base64.b64encode(np.clip(np.round(H * 10), 0, 65535).astype('<u2').tobytes()).decode()}, open(OUT + '/terreno.json', 'w'))
 
 def xz(n):
     return ((n['lon'] - LON0) * KX, -(n['lat'] - LAT0) * KY)
@@ -90,7 +91,7 @@ for w in ways:
 # località
 LUOGHI = [('Aosta 579 m', 45.7350, 7.3190), ('Pila 1.800 m', 45.6735, 7.3115), ('Couis 2.700 m', 45.6449, 7.2914), ('Platta de Grevon', 45.6330, 7.2775)]
 scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro.',
-         'terreno': {'file': 'terreno.bin', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1},
+         'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1},
          'piste': piste, 'impianti': imp,
          'ufficiali': [{'n': k, 'nome': v[0], 'colore': COLORE[v[1]]} for k, v in UFF.items()],
          'luoghi': [{'nome': n, 'x': round((lo - LON0) * KX), 'z': round(-(la - LAT0) * KY)} for n, la, lo in LUOGHI]}

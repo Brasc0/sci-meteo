@@ -4,7 +4,8 @@ from PIL import Image
 D = sys.argv[1]
 sc = json.load(open(D + '/scena.json'))['terreno']
 nx, nz, cell = sc['nx'], sc['nz'], sc['cella']
-H = np.fromfile(D + '/terreno.bin', '<u2').reshape(nz, nx) / 10.0
+import base64
+H = np.frombuffer(base64.b64decode(json.load(open(D + '/terreno.json'))['dati']), '<u2').reshape(nz, nx) / 10.0
 img = np.asarray(Image.open(D + '/satellite.jpg').convert('RGB')).astype(np.float32)
 TH, TW = img.shape[:2]
 W, L = (nx - 1) * cell, (nz - 1) * cell
@@ -35,4 +36,4 @@ if len(px) > 18000:
 print('alberi', len(px))
 s = rng.uniform(0.8, 1.3, len(px))
 out = np.stack([np.round(px * 10), np.round(pz * 10), np.round(s * 100)], 1).astype('<u2')
-out.tofile(D + '/alberi.bin')
+json.dump({'_nota': 'Uint16 x, z (dm), scala x100, in base64', 'dati': base64.b64encode(out.tobytes()).decode()}, open(D + '/alberi.json', 'w'))

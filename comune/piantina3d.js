@@ -1,5 +1,5 @@
 // Piantina 3D delle piste: si carica solo quando si preme "Apri la piantina 3D".
-// Dati: 3d/scena.json e 3d/terreno.bin (OpenStreetMap + rilievo EU-DEM, precalcolati), 3d/orari.json (pila.it),
+// Dati: 3d/scena.json e 3d/terreno.json (OpenStreetMap + rilievo EU-DEM, precalcolati), 3d/orari.json (pila.it),
 // data.json (stato impianti e piste, meteo). Nessuna richiesta verso altri siti.
 // Regola: un impianto si muove solo se è aperto per la fonte, se è dentro l'orario e se il dato è di oggi.
 'use strict';
@@ -33,7 +33,7 @@ function avvia() {
   });
   dlg.addEventListener('close', () => { if (vista) { vista.chiudi(); vista = null; } if (/^#3d/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
   // link condivisibile (#3d, #3d-pista-13, #3d-impianto-Leiss%C3%A9): apre subito la piantina
-  if (/^#3d/.test(location.hash)) btn.click();
+  if (/^#3d/.test(location.hash) || box.dataset.auto === '1') btn.click();
   $('p3dX').addEventListener('click', () => dlg.close());
 }
 
@@ -118,9 +118,19 @@ function sole(date, lat, lon) {
 // ---------- vista ----------
 const COLORI = { blu: '#2f7bff', rossa: '#ff2d46', nera: '#17171c', raccordo: '#c9ccd8' };
 const NOMECOL = { blu: 'Blu · facile', rossa: 'Rossa · media', nera: 'Nera · difficile', raccordo: 'Collegamento tra piste' };
+// nome -> parte del link (solo lettere, cifre e trattini)
+const slug = n => String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 const km = m => (m / 1000).toFixed(1).replace('.', ',') + ' km';
 const mt = m => Math.round(m).toLocaleString('it') + ' m';
 const hmTesto = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+
+// file binari salvati come base64 dentro un JSON (servibili ovunque)
+function dabase64(j) {
+  if (!j || typeof j.dati !== 'string' || j.dati.length > 4e6 || !/^[A-Za-z0-9+/=]*$/.test(j.dati)) throw new Error('dati non validi');
+  const s = atob(j.dati), u = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  return u.buffer;
+}
 
 async function creaVista(dlg, dir) {
   const ok = r => { if (!r.ok) throw new Error('file mancante: ' + r.url.split('/').pop().split('?')[0]); return r; };
@@ -131,8 +141,8 @@ async function creaVista(dlg, dir) {
     fetch(dir + 'scena.json').then(ok).then(r => r.json()),
     fetch(dir + 'orari.json').then(ok).then(r => r.json()),
     fetch('data.json?' + Date.now(), { cache: 'no-store' }).then(ok).then(r => r.json()).catch(() => null),
-    fetch(dir + 'terreno.bin').then(ok).then(r => r.arrayBuffer()),
-    fetch(dir + 'alberi.bin').then(ok).then(r => r.arrayBuffer()).catch(() => new ArrayBuffer(0))
+    fetch(dir + 'terreno.json').then(ok).then(r => r.json()).then(dabase64),
+    fetch(dir + 'alberi.json').then(ok).then(r => r.json()).then(dabase64).catch(() => new ArrayBuffer(0))
   ]);
   const ter = scena && scena.terreno;
   if (!ter || !Number.isInteger(ter.nx) || !Number.isInteger(ter.nz) || buf.byteLength !== ter.nx * ter.nz * 2) throw new Error('rilievo non valido');
@@ -719,7 +729,7 @@ async function creaVista(dlg, dir) {
     sel = s;
     ui.cassetto(false);
     ui.conSel(!!s);
-    try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + encodeURIComponent(s.o.n) : '#3d') : '#3d-impianto-' + encodeURIComponent(s.o)) : '#3d')); } catch (e) { /* niente */ }
+    try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + slug(s.o.n) : '#3d') : '#3d-impianto-' + slug(s.o)) : '#3d')); } catch (e) { /* niente */ }
     if (!s) { ui.scheda.hidden = true; liberaAlberi(null); applicaAspetto(); sposta(); return; }
     let pts, alto, basso;
     if (s.k === 'p') { pts = s.o.pts; alto = s.o.prof.alto; basso = s.o.prof.basso; liberaAlberi(pts, 40); }
@@ -776,8 +786,8 @@ async function creaVista(dlg, dir) {
     const cond = el('button', 'p3d-btn p3d-cond', 'Condividi'); cond.type = 'button';
     cond.addEventListener('click', async () => {
       const url = location.href, titolo = 'Pila 3D · ' + (s.k === 'p' ? s.o.nome : s.o);
-      try { if (navigator.share) { await navigator.share({ title: titolo, url }); return; } await navigator.clipboard.writeText(url); cond.textContent = 'Link copiato'; }
-      catch (e) { if (!(e && e.name === 'AbortError')) cond.textContent = 'Copia il link dalla barra'; }
+      if (navigator.share) { try { await navigator.share({ title: titolo, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(url); cond.textContent = 'Link copiato'; } catch (e) { cond.textContent = 'Copia il link dalla barra'; }
     });
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
@@ -862,10 +872,9 @@ async function creaVista(dlg, dir) {
   misura(); aggiornaStato();
   ui.pronto();
   {
-    const m = /^#3d-(pista|impianto)-(.{1,80})$/.exec(hashIniziale); let v = null;
-    if (m) { try { v = decodeURIComponent(m[2]); } catch (e) { v = null; } }
-    if (v && m[1] === 'pista') { const g = piste.find(x => x.n === v); if (g) seleziona({ k: 'p', o: g }, true); }
-    if (v && m[1] === 'impianto' && nomiImp.includes(v)) { scheda = 'i'; seleziona({ k: 'i', o: v }, true); }
+    const m = /^#3d-(pista|impianto)-([a-z0-9-]{1,80})$/.exec(hashIniziale), v = m ? m[2] : null;
+    if (v && m[1] === 'pista') { const g = piste.find(x => x.n && slug(x.n) === v); if (g) seleziona({ k: 'p', o: g }, true); }
+    if (v && m[1] === 'impianto') { const n = nomiImp.find(x => slug(x) === v); if (n) { scheda = 'i'; seleziona({ k: 'i', o: n }, true); } }
   }
 
   return {
