@@ -85,6 +85,49 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 .h{white-space:nowrap}
 .t em{font-style:normal;font-size:.5em;color:var(--ink);margin-inline-start:6px}
 .day.alto{border:3px solid var(--vi)}.day.alto .t{font-size:56px}.day.alto .t em{text-transform:uppercase;font-weight:800}
+/* Impaginazione compatta (19/12) */
+body{font-size:15px;line-height:1.45}
+main{padding-top:max(14px,env(safe-area-inset-top))}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:22px;margin:28px 0 10px;padding-top:10px}
+h3.sez{font-size:16px;margin:16px 0 6px}h3.sez .mute{font-weight:400;font-size:13px}
+.sub{font-size:15px}
+.mute{font-size:13px}
+.pic{font-size:14px;margin:4px 0}
+.hero{gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.big{font-size:clamp(40px,11vw,60px)}
+.bar{height:8px;margin:4px 0 2px}
+.stat{margin-bottom:8px}.stat b{font-size:16px}.stat p{margin:2px 0}
+.ora{font-size:13px;margin:4px 0 0}
+.topbar{margin-bottom:8px}.topbar a{font-size:14px;padding:5px 12px}
+.tabs{gap:5px;margin:4px 0 6px}.tabs button,.tabs a{font-size:14px;padding:5px 11px}.tabs button{min-height:36px}
+.attiva{font-size:14px}
+.vlist{display:flex;flex-wrap:wrap;gap:6px}
+.vg{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+.vg b{font-size:20px;margin-inline-end:4px}
+.vg.alto{border:3px solid var(--vi)}.vg.alto b,.vg.alto span.n{text-transform:uppercase;font-weight:800}
+.piega{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:10px 0}
+.piega summary{cursor:pointer;color:var(--vi);font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.piega ul{font-size:14px}.piega .day{padding:10px;margin:6px 0}
+.g7{display:grid;grid-template-columns:minmax(52px,1.2fr) repeat(3,minmax(0,1fr)) minmax(0,1.05fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
+.g7>div{padding:5px 3px;border-bottom:1px solid var(--line);line-height:1.2;font-size:13px;text-align:center}
+.g7>.gd{text-align:left;font-weight:700;font-size:14px}
+.g7>.hd{color:var(--mute);font-size:12px;font-weight:600;border-bottom-color:#4a4a55}
+.g7 .v{font-size:15px;font-weight:700;display:block}
+.g7 .p{color:var(--mute);font-size:11px;display:block}
+.g7 .r{color:var(--ink);font-size:11px;display:block}
+.g7 .w{background:var(--vi2)}
+.g7 .tot .v{color:var(--vi);font-size:16px}
+.g7 .off{color:#5a5a66}
+.g7>.info{grid-column:1/-1;text-align:left;color:var(--mute);font-size:12px;padding-top:0;border-bottom:1px solid var(--line)}
+.g7>.nobd{border-bottom:0}
+.g7 .tag{display:block;font-size:10px;font-weight:600;color:var(--vi)}
+.g7>div.tend{opacity:.8;border-style:solid;border-width:0 0 1px}
+.leg7{font-size:12px;color:var(--mute);margin:4px 0}
+.avvisi ul{margin:0;padding-inline-start:18px;font-size:13px}.avvisi li{margin:2px 0}
+.fonti{font-size:13px}.fonti .src h3{font-size:14px}.fonti .cols{gap:12px}
+footer{margin-top:28px;font-size:12px}
+#days .day{padding:12px}#days .day p{font-size:14px}
 </style>
 </head>
 <body>
@@ -93,9 +136,9 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <h1>BORMIO</h1>
 <p id="upd" class="mute">Caricamento dei dati…</p>
 <p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
-<p id="sint"></p>
-<p id="sintM"></p>
-
+<section aria-label="Situazione attuale">
+<p id="sint" class="pic"></p>
+<p id="sintM" class="pic"></p>
 <section class="hero">
   <div>
     <div class="mute">Impianti aperti</div>
@@ -109,8 +152,23 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
   </div>
 </section>
 
+<h3 class="sez">Valanghe <span class="mute">(grado più alto tra le zone vicine)</span></h3>
+<p class="err" id="vErr"></p>
+<div id="val" class="vlist"><div class="mute">Caricamento del bollettino…</div></div>
+<details class="piega"><summary>Dettaglio valanghe per zona e quota</summary>
+<p class="mute">Bollettino AINEVA Lombardia (Arpa). Zone che toccano piste e impianti: <span id="zone"></span>. Il grado indicato è il più alto tra queste zone, non per forza quello di ogni pista. Dettagli nel <a href="https://www.aineva.it/" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
+<div id="valDet"></div>
+</details>
+<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:10px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+</details>
+</section>
 
-<h2>Precipitazioni e temperature</h2>
+<h2>Prossimi 7 giorni</h2>
 <div class="tabs" role="tablist" aria-label="Fonte delle previsioni">
   <button type="button" role="tab" data-src="om" aria-selected="true">Open-Meteo</button>
   <button type="button" role="tab" data-src="ec" aria-selected="false">ECMWF</button>
@@ -119,17 +177,13 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
   <a href="https://www.3bmeteo.com/meteo/bormio+2000" rel="noopener noreferrer" target="_blank">3B Meteo ↗</a>
 </div>
 <p class="attiva" id="attiva" aria-live="polite"></p>
-<p class="mute" id="mInfo"></p>
 <p class="err" id="mErr"></p>
-<div class="days" id="days"><div class="day mute">Caricamento delle previsioni…</div></div>
-
-<h2>Valanghe</h2>
-<p class="mute">Bollettino AINEVA Lombardia (Arpa). Zone che toccano piste e impianti: <span id="zone"></span>. Il numero grande è il grado più alto tra queste zone, non per forza quello di ogni pista: i dettagli per zona e quota sono sotto e nel <a href="https://www.aineva.it/" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
-<p class="err" id="vErr"></p>
-<div class="days" id="val"><div class="day mute">Caricamento del bollettino…</div></div>
+<div id="days"><div class="mute">Caricamento delle previsioni…</div></div>
+<div class="avvisi"><h3 class="sez">Quanto sono aggiornati questi dati</h3><ul id="avvisi"><li class="mute">Caricamento…</li></ul></div>
+<details class="piega"><summary>Come leggere i numeri</summary><p class="mute" id="mInfo"></p></details>
 
 <h2>Piantina delle piste</h2>
-<p class="mute">Tocca la piantina per aprirla a schermo intero (Esc o "Chiudi" per uscire). Sul telefono puoi ingrandirla con due dita.</p>
+<p class="mute">Tocca la piantina per aprirla a schermo intero.</p>
 <a href="piantina.svg" class="mappa"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Bormio" loading="lazy"></a>
 <p class="mute">Disegnata da dati © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Sud in alto, come vista dal paese. Disegnate 25 piste su 30, con sigle e colori dell&#x27;elenco ufficiale bormioski.eu. Tracciati approssimativi. Per i dettagli vale la cartina ufficiale del <a href="https://www.bormioski.eu/info-impianti-e-piste/" rel="noopener noreferrer">comprensorio</a>.</p>
 
@@ -138,15 +192,8 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 <div class="dlgimg"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Bormio"></div>
 </dialog>
 
-<h2>Impianti nel dettaglio</h2>
-<p class="err" id="iErr"></p>
-<div class="cols">
-  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
-  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:12px">Piste chiuse</div><p id="pc"></p></div>
-</div>
-
 <h2 id="fonti">Fonti</h2>
-<div class="cols src">
+<div class="fonti"><div class="cols src">
   <div><h3>Meteo</h3><ul>
     <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>
     <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, CC BY 4.0</span></li>
@@ -158,7 +205,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
   <div><h3>Neve e valanghe</h3><ul>
     <li><a href="https://www.aineva.it/" rel="noopener noreferrer">Bollettino valanghe, AINEVA Lombardia (Arpa)</a><span class="mute" id="srcVal"></span></li>
   </ul></div>
-</div>
+</div></div>
 <footer class="mute">
 <p>Pagina aggiornata in automatico otto volte al giorno (circa 0:13, 6:20, 8:37, 9:17, 11:43, 14:13, 17:20 e 20:13; GitHub può ritardare di qualche decina di minuti). I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre bormioski.eu e il bollettino valanghe.</p>
 </footer>

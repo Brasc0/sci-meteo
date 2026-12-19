@@ -19,7 +19,7 @@ const oraImpianti=(i)=>{
   return (rif-t>2*3600e3?`<b>Ultimo dato disponibile: ${diOggi?'ore '+ora(i.aggiornatoFonteIso):esc(i.aggiornatoFonte)}</b>`
     :`<b>Dato ${diOggi?'delle '+ora(i.aggiornatoFonteIso):'del '+esc(i.aggiornatoFonte)}</b>`)+` · ${letto}`;
 };
-const nonCaricato=()=>{for(const id of ['days','val'])if($(id))$(id).innerHTML='<div class="day mute">Dati non caricati.</div>';};
+const nonCaricato=()=>{for(const id of ['days','val','avvisi'])if($(id))$(id).innerHTML='<div class="day mute">Dati non caricati.</div>';};
 fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   $('upd').textContent='Pagina aggiornata '+d.aggiornato+' · prossimo aggiornamento: '+d.prossimo;
   $('sint').textContent=d.sintesi;
@@ -40,30 +40,29 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   if($('iErr'))$('iErr').textContent=d.impiantiErrore||'';
   const oggi=oggiIso();
   const giorniDi=lista=>(lista||[]).filter(x=>!x.data||x.data>=oggi);
-  const fascia=(f,src)=>{
-    const testa=`<div class="mute">${esc(f.nome)} <span class="h">${esc(f.ore)}</span></div>`;
-    if(f.stato==='passata')return `<div class="fa off">${testa}<div class="fp">già passata</div></div>`;
-    if(f.stato==='mancante')return `<div class="fa off">${testa}<div class="fp">n.d.</div></div>`;
+  const GG={Lunedì:'Lun',Martedì:'Mar',Mercoledì:'Mer',Giovedì:'Gio',Venerdì:'Ven',Sabato:'Sab',Domenica:'Dom'};
+  const corto=g=>g.replace(/^\S+/,w=>GG[w]||w);
+  // Una cella per fascia: cm di neve, sotto la probabilità (o la pioggia); passata e mancante senza numeri.
+  const cella=(f,src)=>{
+    if(f.stato==='passata')return '<div class="off">passata</div>';
+    if(f.stato==='mancante')return '<div class="off">n.d.</div>';
     const n=f.neveCm||0,r=f.pioggiaMm||0;
-    const nota=f.stato==='parziale'?`<div class="fr">solo dalle ${esc(f.dalle)}</div>`:f.stato==='incompleta'?`<div class="fr">dati solo per ${esc(f.oreConDati)} ore su ${esc(f.oreAttese)}</div>`:'';
-    const prob=src==='yr'?'prob. non fornita':f.probabilita!=null?'prob. prec. '+esc(f.probabilita)+'%':'prob. n.d.';
-    return `<div class="fa${n>=0.5||r>=0.5?' wet':''}">${testa}${nota}
-    <div class="fn">${f.neveTracce?'tracce':dec(n)}<small>${f.neveTracce?'':' cm'}</small></div>
-    ${r>0?`<div class="fr">+ ${dec(r)} mm pioggia</div>`:''}
-    <div class="mute">${prob}</div>
-    <div class="ft">${f.tMedia!=null?esc(f.tMedia)+'°':'n.d.'} <span class="mute">media</span></div></div>`};
-  const zeroTxt=(x,src)=>x.zero?`Zero termico ${esc(x.zero.replace('-','–'))} <span class="h">(${/^dalle/.test(x.zeroOre)?'':'ore '}${esc(x.zeroOre)})</span>`:
-    'Zero termico n.d.'+(src==='ec'?' (ECMWF non lo fornisce)':src==='yr'?' (Yr non lo fornisce)':'');
-  const raffTxt=(x,src)=>x.raffiche!=null?'raffiche fino a '+esc(x.raffiche)+' km/h':src==='yr'?'raffiche non fornite da Yr':'raffiche n.d.';
+    const sotto=(r>0?`<span class="r">+${dec(r)} mm</span>`:'')+(src==='yr'?'':`<span class="p">${f.probabilita!=null?esc(f.probabilita)+'%':'n.d.'}</span>`);
+    const nota=f.stato==='parziale'?`<span class="tag">dalle ${esc(f.dalle)}</span>`:f.stato==='incompleta'?`<span class="tag">${esc(f.oreConDati)} ore su ${esc(f.oreAttese)}</span>`:'';
+    return `<div class="${n>=0.5||r>=0.5?'w':''}">${nota}<span class="v">${f.neveTracce?'tr.':dec(n)}</span>${sotto}</div>`};
+  const zeroTxt=(x,src)=>x.zero?`zero ${esc(x.zero.replace('-','–'))}`:'zero n.d.'+(src==='ec'||src==='yr'?' (non fornito)':'');
+  const raffTxt=(x,src)=>x.raffiche!=null?'raffiche '+esc(x.raffiche)+' km/h':src==='yr'?'':'raffiche n.d.';
   const modello=(lista,src)=>{
     const g=giorniDi(lista);
-    const mx=Math.max(10,...g.map(x=>x.neveCm||0));
-    return g.map(x=>`<div class="day${x.tendenza?' tend':''}"><div class="dh"><h3>${esc(x.giorno)}${x.oggiDaAdesso?' <span class="inc">oggi, da adesso</span>':''}${x.tendenza?' <span class="inc">tendenza</span>':''}</h3>
-    <div class="mute">min ${x.min??'n.d.'}° / max ${x.max??'n.d.'}°</div></div>
-    <div class="snow"><span>${x.neveTracce?'tracce di neve':dec(x.neveCm)+' cm di neve'}${x.pioggiaMm>0?' + '+dec(x.pioggiaMm)+' mm pioggia':''}</span><div class="bar"><i style="width:${pct(x.neveCm,mx)}"></i></div></div>
-    <div class="mute fin">Totale ${esc(x.finestra)}: somma delle tre fasce</div>
-    ${Array.isArray(x.fasce)?`<div class="fasce">${x.fasce.map(f=>fascia(f,src)).join('')}</div>`:''}
-    <p>${esc(x.neve)}</p><p class="mute">${zeroTxt(x,src)} · ${raffTxt(x,src)}</p></div>`).join('')||'<div class="day mute">Nessun giorno disponibile.</div>'};
+    if(!g.length)return '<div class="mute">Nessun giorno disponibile.</div>';
+    const righe=g.map(x=>{const f=Array.isArray(x.fasce)?x.fasce:[];const c=x.tendenza?' tend':'';
+      return `<div class="gd${c}">${esc(corto(x.giorno))}${x.oggiDaAdesso?'<span class="tag">da adesso</span>':''}${x.tendenza?'<span class="tag">tendenza</span>':''}</div>`
+      +f.map(y=>cella(y,src).replace('<div class="','<div class="'+c.trim()+' ')).join('')
+      +`<div class="tot${c}"><span class="v">${x.neveTracce?'tr.':dec(x.neveCm)}</span>${x.pioggiaMm>0?`<span class="r">+${dec(x.pioggiaMm)} mm</span>`:''}</div>`
+      +`<div class="${c.trim()}"><span class="v">${x.min??'n.d.'}/${x.max??'n.d.'}</span></div>`
+      +`<div class="info">${[zeroTxt(x,src),raffTxt(x,src),esc(x.neve.replace(/^Neve soprattutto: [^.]*\. /,'').replace('Fenomeno più intenso: ',''))].filter(Boolean).join(' · ')}</div>`}).join('');
+    return `<p class="leg7">Neve in cm per fascia (mattina 6-12, pomeriggio 12-18, notte 18-6)${src==='yr'?'':' e, sotto, probabilità di precipitazione'}. Tot. = somma delle fasce, dalle 6 alle 6. Temperature minima/massima in °C.</p>
+    <div class="g7"><div class="gd hd">Giorno</div><div class="hd">Matt.</div><div class="hd">Pom.</div><div class="hd">Notte</div><div class="hd">Tot. cm</div><div class="hd">°C</div>${righe}</div>`};
   const box=(t,v)=>v?`<div><span class="mute">${t}</span><b>${esc(v)}</b></div>`:'';
   const mm=(o,nota)=>o?`${o.min}° / ${o.max}°${nota?' *':''}`:'';
   const cfHtml=c=>{
@@ -95,7 +94,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     return `Neve prevista secondo ${NOMI[k]} (${quota}): `+g.map(x=>`${x.oggiDaAdesso?'oggi da adesso':x.giorno.toLowerCase()} ${x.neveTracce?'tracce':dec(x.neveCm)+' cm'}`).join(', ')+' (giorni dalle 6 alle 6).';
   };
   const ha=k=>!!document.querySelector(`.tabs button[data-src="${k}"]`);
-  const mostra=k=>{if(!fonti[k]||!ha(k))k='om';const f=fonti[k];
+  let avvisi=null,kAtt='om';
+  const mostra=k=>{if(!fonti[k]||!ha(k))k='om';const f=fonti[k];kAtt=k;if(avvisi)$('avvisi').innerHTML=avvisi(k);
     document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.src===k)));
     $('attiva').textContent='Scheda attiva: '+NOMI[k];
     $('sintM').textContent=sintMeteo(k);
@@ -109,12 +109,28 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   if($('zNota'))$('zNota').textContent=d.zoneValangheNota||'';
   $('vErr').textContent=d.valangheErrore||'';
   const v=d.valanghe||[];
-  $('val').innerHTML=v.filter(x=>x.data>=oggi).map(x=>`<div class="day${x.max>=4?' alto':''}"><h3>${esc(x.giorno)}</h3>
-    <div class="t">${esc(x.max)}<span> / 5</span> <em>${esc(GR[x.max]||'')}</em></div>
-    <p class="mute">Grado massimo tra le zone vicine, non per forza quello di ogni pista.</p><p>${esc(x.dettaglio)}</p>
-    <p class="mute">Pubblicato ${esc(x.pubblicato)} · ${x.validoFino?'valido fino a '+esc(x.validoFino):'periodo di validità non indicato dalla fonte'}</p></div>`).join('')||'<div class="day mute">Nessun bollettino per oggi o i prossimi giorni.</div>';
-  if(v.length&&v[v.length-1].data<=oggi)$('val').insertAdjacentHTML('beforeend','<div class="day mute">Il bollettino del giorno dopo non è ancora uscito (di solito arriva nel pomeriggio).</div>');
-  $('srcVal').textContent=v.length?'Ultimo bollettino pubblicato '+v[v.length-1].pubblicato:'';
+  const vf=v.filter(x=>x.data>=oggi);
+  $('val').innerHTML=vf.map(x=>`<div class="vg${x.max>=4?' alto':''}"><b>${esc(x.max)}</b><span class="n">${esc(GR[x.max]||'')}</span> <span class="mute">${esc(corto(x.giorno))}</span></div>`).join('')||'<div class="mute">Nessun bollettino per oggi o i prossimi giorni.</div>';
+  $('valDet').innerHTML=vf.map(x=>`<div class="day"><b>${esc(x.giorno)}: ${esc(x.max)} ${esc(GR[x.max]||'')}</b><p>${esc(x.dettaglio)}</p>
+    <p class="mute">Pubblicato ${esc(x.pubblicato)} · ${x.validoFino?'valido fino a '+esc(x.validoFino):'periodo di validità non indicato dalla fonte'}</p></div>`).join('');
+  if($('srcVal'))$('srcVal').textContent=v.length?'Ultimo bollettino pubblicato '+v[v.length-1].pubblicato:'';
+  // Avvisi sulla freschezza: solo cosa è vecchio, incompleto o stimato.
+  avvisi=k=>{const a=[],f=fonti[k],g=giorniDi(f.lista);
+    a.push(`${NOMI[k]}: ${k==='cf'?'bollettino emesso '+esc(d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'):'previsione letta il '+esc({om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k]||'n.d.')}.`);
+    if(f.err)a.push(esc(f.err)+'.');
+    if(g[0]&&g[0].oggiDaAdesso)a.push(`Oggi conta solo ${esc(g[0].finestra)}.`);
+    const inc=g.filter(x=>(x.fasce||[]).some(y=>y.stato==='incompleta'||y.stato==='mancante'));
+    if(inc.length)a.push(`Dati incompleti per ${inc.map(x=>esc(corto(x.giorno))).join(', ')}: la fonte non arriva a coprire tutte le ore.`);
+    const t=g.find(x=>x.tendenza);if(t)a.push(`Da ${esc(corto(t.giorno))} in poi è una tendenza, meno affidabile.`);
+    if(k==='yr')a.push('Yr: cm di neve stimati dai mm di precipitazione.');
+    if(k!=='cf'&&g.length&&g.length<7)a.push(`${NOMI[k]} arriva solo a ${g.length} giorni.`);
+    if(i){if(!i.aggiornatoFonteIso)a.push(`Impianti (${esc(i.fonte)}): la fonte non indica l'ora del dato.`);
+      else if(i.lettoIso&&new Date(i.lettoIso)-new Date(i.aggiornatoFonteIso)>2*3600e3)a.push(`Impianti (${esc(i.fonte)}): ultimo dato disponibile del ${esc(i.aggiornatoFonte)}.`);}
+    if(d.impiantiErrore)a.push(esc(d.impiantiErrore)+'.');
+    if(d.valangheErrore)a.push(esc(d.valangheErrore)+'.');
+    if(v.length&&v[v.length-1].data<=oggi)a.push('Il bollettino valanghe di domani non è ancora uscito (di solito arriva nel pomeriggio).');
+    return a.map(x=>`<li>${x}</li>`).join('')};
+  $('avvisi').innerHTML=avvisi(kAtt);
 }).catch(()=>{$('err').style.display='block';$('upd').textContent='';nonCaricato()});
 const dlg=$('mappaDlg');
 if(dlg&&dlg.showModal){

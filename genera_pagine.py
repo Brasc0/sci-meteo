@@ -27,7 +27,7 @@ HERO_SKILIFE = """<section class="hero">
 
 """
 PIANTINA = """<h2>Piantina delle piste</h2>
-<p class="mute">Tocca la piantina per aprirla a schermo intero (Esc o "Chiudi" per uscire). Sul telefono puoi ingrandirla con due dita.</p>
+<p class="mute">Tocca la piantina per aprirla a schermo intero.</p>
 <a href="piantina.svg" class="mappa"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Pila, con le piste numerate" loading="lazy"></a>
 <p class="mute">Disegnata da dati © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Numeri e colori dall'elenco piste Skilife. Tracciati approssimativi: per i dettagli vale la <a href="https://pila.it/en/ski-area/ski-map/" rel="noopener noreferrer">mappa ufficiale di Pila</a>.</p>
 
@@ -37,13 +37,13 @@ PIANTINA = """<h2>Piantina delle piste</h2>
 </dialog>
 
 """
-DETTAGLIO = """<h2>Impianti nel dettaglio</h2>
+DETTAGLIO = """<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
 <p class="err" id="iErr"></p>
 <div class="cols">
   <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
-  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:12px">Piste chiuse</div><p id="pc"></p></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:10px">Piste chiuse</div><p id="pc"></p></div>
 </div>
-
+</details>
 """
 
 
