@@ -18,7 +18,7 @@ function avvia() {
       return true;
     } catch (e) { return false; }
   })();
-  if (!gl2 || !dlg || typeof dlg.showModal !== 'function') { ripiego('Il tuo browser non supporta la grafica 3D (WebGL 2): sotto trovi la piantina 2D e l\'elenco di piste e impianti.'); return; }
+  if (!gl2 || !dlg || typeof dlg.showModal !== 'function') { ripiego('Il tuo browser non supporta la grafica 3D (WebGL 2): sotto trovi l\'elenco di piste e impianti.'); return; }
   let vista = null;
   btn.addEventListener('click', async () => {
     const scritta = btn.querySelector('.p3dbtn') || btn;
@@ -28,7 +28,7 @@ function avvia() {
       vista = await creaVista(dlg, dir);
     } catch (e) {
       dlg.close();
-      ripiego('La piantina 3D non si è caricata (' + (e && e.message ? e.message : 'errore') + '). Sotto trovi la piantina 2D e l\'elenco.');
+      ripiego('La piantina 3D non si è caricata (' + (e && e.message ? e.message : 'errore') + '). Sotto trovi l\'elenco di piste e impianti.');
     }
     btn.disabled = false; scritta.textContent = 'Apri la piantina 3D';
   });
@@ -211,12 +211,19 @@ async function creaVista(dlg, dir) {
       void main(){
         vec3 c = texture2D(uMap, vUv).rgb; vec3 n = normalize(vN);
         float lum = dot(c, vec3(0.299,0.587,0.114));
-        float bosco = 1.0 - smoothstep(0.035, 0.075, lum);
-        float ripido = smoothstep(0.62, 0.45, n.y);
-        float neve = uNeve * smoothstep(850.0, 1250.0, vH) * (1.0 - bosco*0.75) * (1.0 - ripido*0.6);
-        vec3 bianco = mix(vec3(0.78,0.84,0.95), vec3(0.97,0.98,1.0), smoothstep(0.55, 0.95, n.y));
-        vec3 base = mix(c * 1.25, bianco, neve);
-        base = mix(base, base * vec3(0.9,0.95,1.0) + vec3(0.0,0.0,0.02), bosco * neve);
+        c = clamp(mix(vec3(lum), c, 1.45), 0.0, 1.0);            // colori della foto più vivi
+        float verde = smoothstep(0.0, 0.025, c.g - max(c.r, c.b * 0.9));
+        float bosco = verde * (1.0 - smoothstep(0.06, 0.14, lum)); // bosco: verde e scuro
+        float ripido = smoothstep(0.66, 0.42, n.y);                // roccia ripida: niente neve
+        // neve: sui prati e sulle piste sopra 1500 m, piena da 1900 m; nel bosco solo una spolverata
+        float neve = uNeve * smoothstep(1450.0, 1900.0, vH) * (1.0 - bosco * 0.8) * (1.0 - ripido * 0.75);
+        neve *= 0.8 + 0.2 * smoothstep(0.02, 0.2, lum);            // conserva un po' di disegno della foto
+        vec3 bianco = mix(vec3(0.74,0.81,0.95), vec3(0.98,0.98,1.0), smoothstep(0.5, 0.95, n.y));
+        vec3 prato = c * vec3(1.15, 1.25, 1.05) * 1.35;              // verdi e marroni caldi
+        vec3 roccia = mix(c * 1.3, vec3(0.42,0.38,0.34), 0.35);
+        vec3 base = mix(prato, roccia, ripido * (1.0 - bosco));
+        base = mix(base, c * vec3(0.8, 1.25, 0.85) * 1.5, bosco);     // bosco verde scuro
+        base = mix(base, bianco, neve);
         vec3 luce = uAmb + uColSole * max(dot(n, uSole), 0.0);
         vec3 col = base * luce;
         col = mix(col, col * vec3(0.55,0.62,0.85), uNotte);
@@ -246,18 +253,20 @@ async function creaVista(dlg, dir) {
   let alberi = null, nAlb = 0; const albM = [];
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
-    nAlb = Math.min(20000, a.length / 3);
+    nAlb = Math.min(45000, a.length / 3);
     if (nAlb) {
       const g = new T.ConeGeometry(4.2, 16, 5); g.translate(0, 8, 0);
       const col = [], p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) { const t = p.getY(i) / 16; const c = C('#1f4a33').lerp(C('#e9eef6'), Math.max(0, t - 0.5) * 1.6); col.push(c.r, c.g, c.b); }
+      for (let i = 0; i < p.count; i++) { const t = p.getY(i) / 16; const c = C('#ffffff').lerp(C('#e9eef6'), Math.max(0, t - 0.7) * 1.2); col.push(c.r, c.g, c.b); }
       g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+      const VERDI = ['#1d4a2c', '#24563a', '#2f5e2a', '#1a3f2e', '#3a6630', '#28502f'].map(h => C(h));
       alberi = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true }), nAlb);
       const d = new T.Object3D();
       for (let k = 0; k < nAlb; k++) {
         const x = x0 + a[k * 3] / 10, z = z0 + a[k * 3 + 1] / 10, s = a[k * 3 + 2] / 100;
         d.position.set(x, quota(x, z) - 1, z); d.rotation.set(0, k, 0); d.scale.set(s, s * (0.9 + (k % 5) * 0.06), s); d.updateMatrix();
         alberi.setMatrixAt(k, d.matrix); albM.push([x, z, d.matrix.clone()]);
+        alberi.setColorAt(k, VERDI[(k * 7919) % VERDI.length]);
       }
       scene.add(alberi);
     }
@@ -280,7 +289,9 @@ async function creaVista(dlg, dir) {
   }
 
   // --- piste: nastri sul terreno orientati in discesa (uv.x = metri dall'inizio) ---
-  const vsNastro = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }';
+  // larghezza che segue lo zoom: uK > 1 da lontano (pista più larga), < 1 da vicino
+  const uZoom = { value: 1 };
+  const vsNastro = 'attribute vec2 lato; uniform float uK; uniform float uW; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position + vec3(lato.x * (uK - 1.0), max(uK - 1.0, 0.0) * uW * 0.35, lato.y * (uK - 1.0)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }';
   const fsNastro = `uniform vec3 uCol; uniform float uOp; uniform float uMorbido; uniform float uBordo; uniform float uFlusso; uniform float uT; uniform float uLum; uniform float uW;
     varying vec2 vUv;
     void main(){
@@ -298,16 +309,16 @@ async function creaVista(dlg, dir) {
     const p = [];
     for (let k = 0; k < pts.length - 1; k++) { const a = pts[k], b = pts[k + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let t = 0; t < n; t++) p.push([a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n]); }
     p.push(pts[pts.length - 1]);
-    const v = [], u = [], ix = []; let dist = 0;
+    const v = [], u = [], la = [], ix = []; let dist = 0;
     for (let k = 0; k < p.length; k++) {
       const a = p[Math.max(0, k - 1)], b = p[Math.min(p.length - 1, k + 1)];
       let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
       if (k) dist += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
       const hc = quota(p[k][0], p[k][1]);
-      for (const s of [-1, 1]) { const x = p[k][0] - tz * w / 2 * s, z = p[k][1] + tx * w / 2 * s; v.push(x, Math.max(quota(x, z), hc) + alza, z); u.push(dist, s < 0 ? 0 : 1); }
+      for (const s of [-1, 1]) { const x = p[k][0] - tz * w / 2 * s, z = p[k][1] + tx * w / 2 * s; v.push(x, Math.max(quota(x, z), hc) + alza, z); u.push(dist, s < 0 ? 0 : 1); la.push(-tz * w / 2 * s, tx * w / 2 * s); }
       if (k) { const o = (k - 1) * 2; ix.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); }
     }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(ix);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setAttribute('lato', new T.Float32BufferAttribute(la, 2)); g.setIndex(ix);
     const m = new T.Mesh(g, mat); m.renderOrder = 2; return m;
   }
   // tratti raggruppati per numero (una pista OSM è fatta di più tratti)
@@ -328,7 +339,7 @@ async function creaVista(dlg, dir) {
     const w = g.racc ? 14 : 28;
     const m = new T.ShaderMaterial({ vertexShader: vsNastro, fragmentShader: fsNastro, transparent: true, depthWrite: false, side: T.DoubleSide,
       polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6,
-      uniforms: { uCol: { value: C(COLORI[g.colore] || COLORI.raccordo) }, uOp: { value: 1 }, uMorbido: { value: 0.12 }, uBordo: { value: 1 }, uFlusso: { value: 0 }, uT: { value: 0 }, uLum: { value: 1 }, uW: { value: w } } });
+      uniforms: { uCol: { value: C(COLORI[g.colore] || COLORI.raccordo) }, uOp: { value: 1 }, uMorbido: { value: 0.12 }, uBordo: { value: 1 }, uFlusso: { value: 0 }, uT: { value: 0 }, uLum: { value: 1 }, uW: { value: w }, uK: uZoom } });
     const gr = new T.Group(); g.tratti.forEach(t => gr.add(nastro(t, w, m, 3.5)));
     scene.add(gr);
     g.m = m; g.gr = gr; g.w = w;
@@ -380,6 +391,9 @@ async function creaVista(dlg, dir) {
   const PASSO = { seggiovia: 55, telecabina: 110, 'tapis roulant': 10 };
   const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
   const ACCEL = 3;
+  // le seggiole seguono lo zoom: zVei = fattore rispetto a S (più grandi da lontano, più piccole da vicino)
+  let zVei = 1;
+  const CALO = { seggiovia: 3.2 * S, telecabina: 5.2 * S, funivia: 7 * S, 'tapis roulant': 0 };
   const box_ = (w, h, d, x, y, z) => { const g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
   const asta = box_(0.12, 3, 0.12, 0, -1.5, 0);
   const GEO = {
@@ -417,7 +431,8 @@ async function creaVista(dlg, dir) {
     const segs = []; for (let k = 1; k < giro.length; k++) if (k !== su.length) segs.push([giro[k - 1], giro[k]]);
     const cavi = new T.InstancedMesh(geoCavo, mCavo, segs.length);
     const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'funivia' ? 2.2 : 1.6;
-    segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc, rc, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); });
+    const cavoZoom = z => { segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc * z, rc * z, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); }); cavi.instanceMatrix.needsUpdate = true; };
+    cavoZoom(1);
     gr.add(cavi);
     const mVei = new T.MeshLambertMaterial({ color: tipo === 'seggiovia' ? C('#3a3550') : GIALLO, transparent: true });
     const n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
@@ -439,7 +454,7 @@ async function creaVista(dlg, dir) {
     }
     const a = pts[0], b = pts[pts.length - 1];
     let lu = 0; for (let k = 1; k < pts.length; k++) lu += Math.hypot(pts[k].x - pts[k - 1].x, pts[k].z - pts[k - 1].z, quota(pts[k].x, pts[k].z) - quota(pts[k - 1].x, pts[k - 1].z));
-    const rec = { nome: String(im.nome).slice(0, 80), tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mCavo, mStr, gr, pts,
+    const rec = { cavoZoom, nome: String(im.nome).slice(0, 80), tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mCavo, mStr, gr, pts,
       orario: orariMap.get(im.nome) || null, fase: (impianti.length * 97) % lun, centro: pts[Math.floor(pts.length / 2)].clone(),
       basso: [a.x, a.z, quota(a.x, a.z)], alto: [b.x, b.z, quota(b.x, b.z)], lungh: lu };
     rec.targa = etichetta(rec.nome, '#6d3fe0', false); rec.targa.position.set(b.x, b.y + 45, b.z); rec.targa.center.set(0.5, 0); rec.targa.visible = false;
@@ -455,13 +470,15 @@ async function creaVista(dlg, dir) {
     return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f, r: Math.atan2(b.x - a.x, b.z - a.z) };
   };
   const posiziona = (im, t) => {
+    im.tUlt = t;
+    const su = Math.max(0, zVei - 1) * CALO[im.tipo]; // da lontano la seggiola ingrandita non deve finire sotto terra
     if (im.tipo === 'funivia') {
       const mezzo = im.cum[im.nSu - 1], T_ = mezzo / VEL.funivia / ACCEL;
       const ph = (t / T_) % 2, f = 0.5 - 0.5 * Math.cos(Math.PI * (ph < 1 ? ph : 2 - ph));
-      [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
+      [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, p.y + su, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
     } else {
       const v = VEL[im.tipo] * ACCEL;
-      for (let k = 0; k < im.n; k++) { const p = puntoA(im, im.fase + k * im.lun / im.n + v * t); dummy.position.set(p.x, p.y, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); }
+      for (let k = 0; k < im.n; k++) { const p = puntoA(im, im.fase + k * im.lun / im.n + v * t); dummy.position.set(p.x, p.y + su, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); }
     }
     im.vei.instanceMatrix.needsUpdate = true;
   };
@@ -849,6 +866,7 @@ async function creaVista(dlg, dir) {
     const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(-z0, t.z));
     if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
     cielo.position.copy(camera.position);
+    zoomScala();
     const flusso = sel && sel.k === 'p' && !ridotto();
     if (flusso) sel.o.m.uniforms.uT.value = tempo;
     if (movimento) for (const im of impianti) if (im.stato === 'funziona') posiziona(im, tempo);
@@ -856,6 +874,16 @@ async function creaVista(dlg, dir) {
     renderer.render(scene, camera);
     inFrame = false;
     if (!nascosto && (movimento || meteoVivo() || volo || mosso || flusso)) raf = requestAnimationFrame(frame);
+  }
+  // spessore di piste, cavi e seggiole in base alla distanza della camera
+  let zUlt = 0;
+  function zoomScala(forza) {
+    const d = camera.position.distanceTo(controls.target);
+    if (!forza && zUlt && Math.abs(d / zUlt - 1) < 0.06) return;
+    zUlt = d;
+    uZoom.value = Math.min(1.8, Math.max(0.35, d / 2800));
+    zVei = Math.min(2.6, Math.max(0.3, d / 1700));
+    for (const im of impianti) { im.cavoZoom(Math.min(3, Math.max(0.5, d / 2000))); posiziona(im, im.tUlt || 0); }
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);

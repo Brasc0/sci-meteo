@@ -150,10 +150,10 @@ def piantina3d(c):
 
 
 def piantina2d(c):
-    out = piantina(c)
+    # con la 3D la piantina 2D non c'è più (richiesta di Riccardo, 19/12): resta solo dove la 3D manca
     if piantina3d(c):
-        out = out.replace("<h2>Piantina delle piste</h2>", '<h3 class="sez">Piantina 2D</h3>', 1)
-    return out
+        return ""
+    return piantina(c)
 
 
 def pagina(c):
