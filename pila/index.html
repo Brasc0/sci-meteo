@@ -183,6 +183,10 @@ footer{margin-top:28px;font-size:12px}
 .p3dbox{border:1px solid var(--vi);border-radius:12px;padding:14px;margin:10px 0 16px;background:linear-gradient(180deg,#120b20,#000)}
 .p3dbox .p3dbtn{font:inherit;font-weight:700;font-size:17px;color:#000;background:var(--vi);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
 .p3dbox .p3dbtn:disabled{opacity:.6}
+.p3dbox .p3dprev{display:block;position:relative;width:100%;max-width:420px;margin:0 auto 10px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#000;cursor:pointer;font:inherit}
+.p3dbox .p3dprev img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.p3dbox .p3dprev .p3dbtn{font-size:14px;padding:7px 14px;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+.p3dbox .p3dprev:disabled{opacity:.7}
 dialog.p3d{padding:0;border:0;margin:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#000;color:var(--ink)}
 dialog.p3d::backdrop{background:#000}
 dialog.p3d [hidden]{display:none!important}
@@ -239,7 +243,7 @@ dialog.p3d [hidden]{display:none!important}
 .p3d-carico{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:#000}
 </style>
 <div class="p3dbox" id="p3d" data-dir="3d/">
-<p><button type="button" class="p3dbtn" id="p3dApri">Apri la piantina 3D</button></p>
+<button type="button" class="p3dprev" id="p3dApri" aria-label="Apri la piantina 3D"><img src="3d/anteprima.jpg" alt="Anteprima della piantina 3D vista da valle" width="640" height="360" loading="lazy"><span class="p3dbtn">Apri la piantina 3D</span></button>
 <p class="mute" id="p3dMsg">Piste e impianti in 3D: si ruota, si inclina e si ingrandisce con le dita; tocca una pista o un impianto per vederla da sola, con nome, quote e pendenza. Stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa 1,5 MB.</p>
 <p class="mute" style="font-size:12px">Piste e impianti © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Rilievo: AWS Terrain Tiles; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Foto: <a href="https://cloudless.eox.at" rel="noopener noreferrer">EOxCloudless 2023</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Orari: pila.it. Stato: Skilife. Meteo: previsione Open-Meteo.</p>
 </div>

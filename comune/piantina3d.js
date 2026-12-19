@@ -21,7 +21,8 @@ function avvia() {
   if (!gl2 || !dlg || typeof dlg.showModal !== 'function') { ripiego('Il tuo browser non supporta la grafica 3D (WebGL 2): sotto trovi la piantina 2D e l\'elenco di piste e impianti.'); return; }
   let vista = null;
   btn.addEventListener('click', async () => {
-    btn.disabled = true; btn.textContent = 'Caricamento…';
+    const scritta = btn.querySelector('.p3dbtn') || btn;
+    btn.disabled = true; scritta.textContent = 'Caricamento…';
     dlg.showModal();
     try {
       vista = await creaVista(dlg, dir);
@@ -29,7 +30,7 @@ function avvia() {
       dlg.close();
       ripiego('La piantina 3D non si è caricata (' + (e && e.message ? e.message : 'errore') + '). Sotto trovi la piantina 2D e l\'elenco.');
     }
-    btn.disabled = false; btn.textContent = 'Apri la piantina 3D';
+    btn.disabled = false; scritta.textContent = 'Apri la piantina 3D';
   });
   dlg.addEventListener('close', () => { if (vista) { vista.chiudi(); vista = null; } if (/^#3d/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
   // link condivisibile (#3d, #3d-pista-13, #3d-impianto-Leiss%C3%A9): apre subito la piantina
