@@ -253,7 +253,7 @@ async function creaVista(dlg, dir) {
   let alberi = null, nAlb = 0; const albM = [];
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
-    nAlb = Math.min(45000, a.length / 3);
+    nAlb = Math.min(70000, a.length / 3);
     if (nAlb) {
       const g = new T.ConeGeometry(4.2, 16, 5); g.translate(0, 8, 0);
       const col = [], p = g.attributes.position;
@@ -386,7 +386,7 @@ async function creaVista(dlg, dir) {
   }
 
   // --- impianti ---
-  const S = 5; // seggiole e cabine ingrandite 5 volte
+  const S = 6.5; // seggiole e cabine ingrandite 6,5 volte (+30% su richiesta)
   const ALT = { seggiovia: 4.2 * S, telecabina: 5.5 * S, funivia: 7 * S + 15, 'tapis roulant': 0.8 };
   const PASSO = { seggiovia: 55, telecabina: 110, 'tapis roulant': 10 };
   const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
@@ -430,7 +430,7 @@ async function creaVista(dlg, dir) {
     const mCavo = new T.MeshBasicMaterial({ color: VIOLA, transparent: true });
     const segs = []; for (let k = 1; k < giro.length; k++) if (k !== su.length) segs.push([giro[k - 1], giro[k]]);
     const cavi = new T.InstancedMesh(geoCavo, mCavo, segs.length);
-    const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'funivia' ? 2.2 : 1.6;
+    const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'funivia' ? 2.2 : 1.6; // il fattore 1.3 è in zoomScala
     const cavoZoom = z => { segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc * z, rc * z, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); }); cavi.instanceMatrix.needsUpdate = true; };
     cavoZoom(1);
     gr.add(cavi);
@@ -750,7 +750,7 @@ async function creaVista(dlg, dir) {
     try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + slug(s.o.n) : '#3d') : '#3d-impianto-' + slug(s.o)) : '#3d')); } catch (e) { /* niente */ }
     if (!s) { ui.scheda.hidden = true; liberaAlberi(null); applicaAspetto(); sposta(); return; }
     let pts, alto, basso;
-    if (s.k === 'p') { pts = s.o.pts; alto = s.o.prof.alto; basso = s.o.prof.basso; liberaAlberi(pts, 40); }
+    if (s.k === 'p') { pts = s.o.pts; alto = s.o.prof.alto; basso = s.o.prof.basso; liberaAlberi(pts, 25); }
     else { const tr = tronchi(s.o); pts = tr.flatMap(im => im.pts.map(p => [p.x, p.z])); alto = tr.reduce((a, x) => x.alto[2] > a[2] ? x.alto : a, tr[0].alto); basso = tr.reduce((a, x) => x.basso[2] < a[2] ? x.basso : a, tr[0].basso); liberaAlberi(null); }
     applicaAspetto(); mostraScheda(s); sposta();
     if (vola) inquadra(pts, alto, basso);
@@ -883,7 +883,7 @@ async function creaVista(dlg, dir) {
     zUlt = d;
     uZoom.value = Math.min(1.8, Math.max(0.35, d / 2800));
     zVei = Math.min(2.6, Math.max(0.3, d / 1700));
-    for (const im of impianti) { im.cavoZoom(Math.min(3, Math.max(0.5, d / 2000))); posiziona(im, im.tUlt || 0); }
+    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.5, d / 2000))); posiziona(im, im.tUlt || 0); }
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);
