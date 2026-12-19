@@ -180,6 +180,8 @@ def aggrega_giorno(day, periodi, istanti, adesso, indice=0):
             "pioggiaMm": round(f["pioggia"], 1) if dati else None,
             "probabilita": max(f["prob"]) if dati and f["prob"] else None,
             "tMedia": round(sum(f["temp"]) / len(f["temp"])) if dati and f["temp"] else None,
+            # Fenomeno più intenso nella fascia (codice WMO; per Yr convertito dal simbolo): serve per l'icona
+            "codice": max(f["codici"]) if dati and f["codici"] else None,
         })
     # Il totale del giorno è la somma delle fasce già arrotondate: così coincide con quello che si legge.
     neve = sum(f["neveCm"] or 0 for f in out_fasce)

@@ -113,6 +113,7 @@ h3.sez{font-size:16px;margin:16px 0 6px}h3.sez .mute{font-weight:400;font-size:1
 .g7>div{padding:5px 3px;border-bottom:1px solid var(--line);line-height:1.2;font-size:13px;text-align:center}
 .g7>.gd{text-align:left;font-weight:700;font-size:14px}
 .g7>.hd{color:var(--mute);font-size:12px;font-weight:600;border-bottom-color:#4a4a55}
+.g7 .ic{display:block;width:26px;height:26px;margin:0 auto 1px}.g7 .off .ic{opacity:.5}
 .g7 .v{font-size:15px;font-weight:700;display:block}
 .g7 .p{color:var(--mute);font-size:11px;display:block}
 .g7 .r{color:var(--ink);font-size:11px;display:block}
@@ -146,7 +147,7 @@ footer{margin-top:28px;font-size:12px}
 <p class="mute">Bollettino {{VAL_ENTE}}. Zone che toccano piste e impianti: <span id="zone"></span>{{VAL_IPOTESI}}. Il grado indicato è il più alto tra queste zone, non per forza quello di ogni pista. Dettagli nel <a href="{{VAL_LINK}}" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
 <div id="valDet"></div>
 </details>
-{{DETTAGLIO}}</section>
+</section>
 
 <h2>Prossimi 7 giorni</h2>
 {{TABS}}
@@ -156,7 +157,7 @@ footer{margin-top:28px;font-size:12px}
 <div class="avvisi"><h3 class="sez">Quanto sono aggiornati questi dati</h3><ul id="avvisi"><li class="mute">Caricamento…</li></ul></div>
 <details class="piega"><summary>Come leggere i numeri</summary><p class="mute" id="mInfo"></p></details>
 
-{{PIANTINA}}<h2 id="fonti">Fonti</h2>
+{{PIANTINA}}{{DETTAGLIO}}<h2 id="fonti">Fonti</h2>
 <div class="fonti">{{FONTI}}</div>
 <footer class="mute">
 <p>Pagina aggiornata in automatico otto volte al giorno (circa 0:13, 6:20, 8:37, 9:17, 11:43, 14:13, 17:20 e 20:13; GitHub può ritardare di qualche decina di minuti). I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre {{UFF_NOME}} e il bollettino valanghe.</p>

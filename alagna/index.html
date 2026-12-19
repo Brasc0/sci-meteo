@@ -113,6 +113,7 @@ h3.sez{font-size:16px;margin:16px 0 6px}h3.sez .mute{font-weight:400;font-size:1
 .g7>div{padding:5px 3px;border-bottom:1px solid var(--line);line-height:1.2;font-size:13px;text-align:center}
 .g7>.gd{text-align:left;font-weight:700;font-size:14px}
 .g7>.hd{color:var(--mute);font-size:12px;font-weight:600;border-bottom-color:#4a4a55}
+.g7 .ic{display:block;width:26px;height:26px;margin:0 auto 1px}.g7 .off .ic{opacity:.5}
 .g7 .v{font-size:15px;font-weight:700;display:block}
 .g7 .p{color:var(--mute);font-size:11px;display:block}
 .g7 .r{color:var(--ink);font-size:11px;display:block}
@@ -159,13 +160,6 @@ footer{margin-top:28px;font-size:12px}
 <p class="mute">Bollettino AINEVA Piemonte e Valle d&#x27;Aosta. Zone che toccano piste e impianti: <span id="zone"></span>. Il grado indicato è il più alto tra queste zone, non per forza quello di ogni pista. Dettagli nel <a href="https://www.aineva.it/" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
 <div id="valDet"></div>
 </details>
-<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
-<p class="err" id="iErr"></p>
-<div class="cols">
-  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
-  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:10px">Piste chiuse</div><p id="pc"></p></div>
-</div>
-</details>
 </section>
 
 <h2>Prossimi 7 giorni</h2>
@@ -193,6 +187,13 @@ footer{margin-top:28px;font-size:12px}
 <div class="dlgimg"><img src="piantina.svg" alt="Piantina delle piste e degli impianti di Alagna"></div>
 </dialog>
 
+<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:10px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+</details>
 <h2 id="fonti">Fonti</h2>
 <div class="fonti"><div class="cols src">
   <div><h3>Meteo</h3><ul>

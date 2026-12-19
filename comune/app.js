@@ -19,6 +19,31 @@ const oraImpianti=(i)=>{
   return (rif-t>2*3600e3?`<b>Ultimo dato disponibile: ${diOggi?'ore '+ora(i.aggiornatoFonteIso):esc(i.aggiornatoFonte)}</b>`
     :`<b>Dato ${diOggi?'delle '+ora(i.aggiornatoFonteIso):'del '+esc(i.aggiornatoFonte)}</b>`)+` · ${letto}`;
 };
+// Icone meteo disegnate qui (SVG originali, nessuna immagine esterna), dal codice WMO della fascia.
+const CIELO={0:'Sereno',1:'Poco nuvoloso',2:'Parzialmente nuvoloso',3:'Coperto',45:'Nebbia',48:'Nebbia con brina',51:'Pioviggine debole',53:'Pioviggine',55:'Pioviggine intensa',56:'Pioviggine gelata',57:'Pioviggine gelata',61:'Pioggia debole',63:'Pioggia',65:'Pioggia forte',66:'Pioggia mista a neve o gelata',67:'Pioggia mista a neve o gelata',71:'Neve debole',73:'Neve moderata',75:'Neve forte',77:'Granelli di neve',80:'Rovesci deboli',81:'Rovesci',82:'Rovesci forti',85:'Rovesci di neve deboli',86:'Rovesci di neve forti',95:'Temporale',96:'Temporale con grandine',99:'Temporale con grandine'};
+const IC={
+  sole:(x,y,r)=>`<g stroke="#FFC940" stroke-width="2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return `<line x1="${(x+c*(r+2.5)).toFixed(1)}" y1="${(y+s*(r+2.5)).toFixed(1)}" x2="${(x+c*(r+5)).toFixed(1)}" y2="${(y+s*(r+5)).toFixed(1)}"/>`}).join('')}</g><circle cx="${x}" cy="${y}" r="${r}" fill="#FFC940"/>`,
+  luna:(x,y,r)=>`<path d="M${x+r*.3} ${y-r}a${r} ${r} 0 1 0 ${r*.7} ${r*1.55}a${r*.8} ${r*.8} 0 0 1-${r*.7}-${r*1.55}z" fill="#E9E3C4"/>`,
+  nuvola:(dy=0,col='#D3D3DE')=>`<path transform="translate(0 ${dy})" d="M9.5 25h14a5 5 0 0 0 .6-10 7.2 7.2 0 0 0-13.8-1.7A5.9 5.9 0 0 0 9.5 25z" fill="${col}"/>`,
+  gocce:n=>`<g stroke="#5AA0FF" stroke-width="2" stroke-linecap="round">${[11,16,21].slice(0,n).map(x=>`<line x1="${x}" y1="24" x2="${x-1.5}" y2="29"/>`).join('')}</g>`,
+  fiocchi:n=>`<g fill="#FFFFFF">${[11,16,21].slice(0,n).map((x,i)=>`<circle cx="${x}" cy="${i%2?28:25.5}" r="2.2"/>`).join('')}</g>`,
+};
+const icona=(c,notte)=>{
+  if(c==null)return '';
+  const astro=(x,y,r)=>notte?IC.luna(x,y,r):IC.sole(x,y,r);let g;
+  if(c===0)g=astro(16,16,notte?9:7);
+  else if(c===1)g=astro(13,13,notte?7:5.5)+`<g transform="translate(6 7) scale(.65)">${IC.nuvola()}</g>`;
+  else if(c===2)g=astro(12,11,notte?6.5:5)+IC.nuvola(1);
+  else if(c===3)g=IC.nuvola(-2);
+  else if(c===45||c===48)g=IC.nuvola(-5,'#A9A9B6')+'<g stroke="#C9C9D4" stroke-width="2" stroke-linecap="round"><line x1="6" y1="24" x2="26" y2="24"/><line x1="9" y1="28" x2="23" y2="28"/></g>';
+  else if(c>=95)g=IC.nuvola(-5,'#9C9CAB')+'<path d="M17 19l-4 6h3l-2 6 6-8h-3l2-4z" fill="#FFC940"/>';
+  else if(c===66||c===67)g=IC.nuvola(-5)+IC.gocce(1)+'<circle cx="21" cy="26.5" r="2.2" fill="#fff"/>';
+  else if(c>=71&&c<=77||c===85||c===86)g=IC.nuvola(-5)+IC.fiocchi(c===71||c===85?2:3);
+  else if(c>=51)g=IC.nuvola(-5)+IC.gocce(c===51||c===61||c===80?2:3);
+  else return '';
+  const t=esc(CIELO[c]||'');
+  return `<svg class="ic" viewBox="0 0 32 32" role="img" aria-label="${t}"><title>${t}</title>${g}</svg>`;
+};
 const nonCaricato=()=>{for(const id of ['days','val','avvisi'])if($(id))$(id).innerHTML='<div class="day mute">Dati non caricati.</div>';};
 fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   $('upd').textContent='Pagina aggiornata '+d.aggiornato+' · prossimo aggiornamento: '+d.prossimo;
@@ -44,12 +69,12 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   const corto=g=>g.replace(/^\S+/,w=>GG[w]||w);
   // Una cella per fascia: cm di neve, sotto la probabilità (o la pioggia); passata e mancante senza numeri.
   const cella=(f,src)=>{
-    if(f.stato==='passata')return '<div class="off">passata</div>';
+    if(f.stato==='passata')return '<div class="off"><span class="p">passata</span></div>';
     if(f.stato==='mancante')return '<div class="off">n.d.</div>';
     const n=f.neveCm||0,r=f.pioggiaMm||0;
     const sotto=(r>0?`<span class="r">+${dec(r)} mm</span>`:'')+(src==='yr'?'':`<span class="p">${f.probabilita!=null?esc(f.probabilita)+'%':'n.d.'}</span>`);
     const nota=f.stato==='parziale'?`<span class="tag">dalle ${esc(f.dalle)}</span>`:f.stato==='incompleta'?`<span class="tag">${esc(f.oreConDati)} ore su ${esc(f.oreAttese)}</span>`:'';
-    return `<div class="${n>=0.5||r>=0.5?'w':''}">${nota}<span class="v">${f.neveTracce?'tr.':dec(n)}</span>${sotto}</div>`};
+    return `<div class="${n>=0.5||r>=0.5?'w':''}">${nota}${icona(f.codice,f.nome==='Notte')}<span class="v">${f.neveTracce?'tr.':dec(n)}</span>${sotto}</div>`};
   const zeroTxt=(x,src)=>x.zero?`zero ${esc(x.zero.replace('-','–'))}`:'zero n.d.'+(src==='ec'||src==='yr'?' (non fornito)':'');
   const raffTxt=(x,src)=>x.raffiche!=null?'raffiche '+esc(x.raffiche)+' km/h':src==='yr'?'':'raffiche n.d.';
   const modello=(lista,src)=>{

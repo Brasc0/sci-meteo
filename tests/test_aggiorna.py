@@ -102,6 +102,13 @@ class FinestreOpenMeteo(unittest.TestCase):
         per, ist = A.periodi_openmeteo(hourly_openmeteo(G0, 10, neve=lambda h: None))
         self.assertIsNone(A.aggrega_giorno("2026-12-25", per, ist, ora(G0, 0)))
 
+    def test_codice_per_fascia(self):
+        per, ist = A.periodi_openmeteo(hourly_openmeteo(G0, 54, neve=lambda h: 1.0 if h == 15 else 0.0))
+        g = A.aggrega_giorno(G0, per, ist, ora(G0, 0))
+        self.assertEqual([f["codice"] for f in g["fasce"]], [3, 71, 3])
+        g = A.aggrega_giorno(G0, per, ist, ora(G0, 20))
+        self.assertIsNone(g["fasce"][0]["codice"])  # fascia passata: niente icona
+
     def test_tracce(self):
         per, ist = A.periodi_openmeteo(hourly_openmeteo(G0, 54, neve=lambda h: 0.01 if h == 9 else 0.0))
         g = A.aggrega_giorno(G0, per, ist, ora(G0, 0))
