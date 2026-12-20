@@ -1,7 +1,7 @@
 {
- "aggiornato": "domenica 20/12, ore 12:04",
- "aggiornatoIso": "2026-12-20T12:04:21+01:00",
- "prossimo": "domenica 20/12, ore 14:13",
+ "aggiornato": "domenica 20/12, ore 14:56",
+ "aggiornatoIso": "2026-12-20T14:56:59+01:00",
+ "prossimo": "domenica 20/12, ore 17:20",
  "impianto": {
   "id": "san-domenico",
   "nome": "San Domenico",
@@ -11,23 +11,23 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di San Domenico"
  },
- "sintesi": "Impianti aperti 3 su 6, piste 2 su 18 (san-domenico.com, letto il domenica 20/12, ore 12:04, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: domenica 20 4 forte.",
+ "sintesi": "Impianti aperti 3 su 6, piste 2 su 18 (san-domenico.com, letto il domenica 20/12, ore 14:56, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: domenica 20 4 forte.",
  "meteo": [
   {
    "giorno": "Domenica 20",
    "data": "2026-12-20",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -3,
    "max": -2,
-   "neveCm": 2.0,
+   "neveCm": 4.1,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1700 m",
-   "zeroOre": "12-18",
-   "raffiche": 34,
+   "zeroOre": "14-18",
+   "raffiche": 28,
    "tendenza": false,
    "fasce": [
     {
@@ -47,14 +47,14 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.0,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 0.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 85,
+     "probabilita": 48,
      "tMedia": -2,
      "codice": 85
     },
@@ -65,12 +65,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 2.0,
+     "neveCm": 3.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 63,
-     "tMedia": -2,
-     "codice": 85
+     "tMedia": -3,
+     "codice": 73
     }
    ]
   },
@@ -88,7 +88,7 @@
    "neve": "Fenomeno più intenso: coperto",
    "zero": "1600-1700 m",
    "zeroOre": "6-18",
-   "raffiche": 33,
+   "raffiche": 32,
    "tendenza": false,
    "fasce": [
     {
@@ -117,7 +117,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -2,
-     "codice": 1
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -441,20 +441,20 @@
    ]
   }
  ],
- "meteoOra": "domenica 20/12, ore 12:04",
+ "meteoOra": "domenica 20/12, ore 14:56",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Domenica 20",
    "data": "2026-12-20",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 86,
    "min": -9,
    "max": -2,
-   "neveCm": 5.5,
+   "neveCm": 5.1,
    "neveTracce": false,
-   "pioggiaMm": 5.3,
+   "pioggiaMm": 5.1,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve forti",
    "zero": null,
    "zeroOre": null,
@@ -478,14 +478,14 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 1.0,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 0.6,
      "neveTracce": false,
-     "pioggiaMm": 0.8,
-     "probabilita": 98,
+     "pioggiaMm": 0.6,
+     "probabilita": 84,
      "tMedia": -2,
      "codice": 85
     },
@@ -872,13 +872,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "domenica 20/12, ore 12:04",
+ "meteoEcmwfOra": "domenica 20/12, ore 14:56",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Domenica 20",
    "data": "2026-12-20",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 73,
    "min": -3,
@@ -888,7 +888,7 @@
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": "1700-1800 m",
-   "zeroOre": "12-18",
+   "zeroOre": "14-18",
    "raffiche": 56,
    "tendenza": false,
    "fasce": [
@@ -909,10 +909,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1242,21 +1242,21 @@
    ]
   }
  ],
- "meteoCh2Ora": "domenica 20/12, ore 12:04",
+ "meteoCh2Ora": "domenica 20/12, ore 14:56",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Domenica 20",
    "data": "2026-12-20",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 75,
-   "min": -9,
-   "max": -1,
-   "neveCm": 5.4,
+   "codice": 73,
+   "min": -11,
+   "max": -2,
+   "neveCm": 3.0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
+   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1279,11 +1279,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 1.1,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 0.8,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1297,12 +1297,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 4.3,
+     "neveCm": 2.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
-     "codice": 75
+     "tMedia": -7,
+     "codice": 73
     }
    ]
   },
@@ -1312,7 +1312,7 @@
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 45,
-   "min": -18,
+   "min": -17,
    "max": -4,
    "neveCm": 0,
    "neveTracce": false,
@@ -1334,7 +1334,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -8,
+     "tMedia": -9,
      "codice": 2
     },
     {
@@ -1362,7 +1362,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -12,
+     "tMedia": -13,
      "codice": 45
     }
    ]
@@ -1395,7 +1395,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -11,
+     "tMedia": -10,
      "codice": 45
     },
     {
@@ -1409,7 +1409,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
+     "tMedia": -4,
      "codice": 3
     },
     {
@@ -1423,8 +1423,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -13,
-     "codice": 2
+     "tMedia": -12,
+     "codice": 45
     }
    ]
   },
@@ -1433,13 +1433,13 @@
    "data": "2026-12-23",
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
+   "codice": 85,
    "min": -15,
    "max": -3,
-   "neveCm": 0.5,
+   "neveCm": 0.3,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1457,7 +1457,7 @@
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -15,
-     "codice": 3
+     "codice": 45
     },
     {
      "nome": "Pomeriggio",
@@ -1480,12 +1480,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.5,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -10,
-     "codice": 71
+     "tMedia": -11,
+     "codice": 85
     }
    ]
   },
@@ -1494,13 +1494,13 @@
    "data": "2026-12-24",
    "finestra": "dalle 6 di giovedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
+   "codice": 85,
    "min": -6,
    "max": 3,
-   "neveCm": 1.4,
+   "neveCm": 6.4,
    "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve debole",
+   "pioggiaMm": 0.1,
+   "neve": "Neve soprattutto: mattina, notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1513,12 +1513,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.0,
+     "neveCm": 0.7,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
-     "codice": 71
+     "tMedia": -6,
+     "codice": 85
     },
     {
      "nome": "Pomeriggio",
@@ -1527,9 +1527,9 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.2,
+     "neveCm": 0.1,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": 0.1,
      "probabilita": null,
      "tMedia": 3,
      "codice": 71
@@ -1541,12 +1541,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.2,
+     "neveCm": 5.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -4,
-     "codice": 3
+     "tMedia": 0,
+     "codice": 75
     }
    ]
   },
@@ -1555,13 +1555,13 @@
    "data": "2026-12-25",
    "finestra": "dalle 6 di venerdì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
-   "min": -6,
-   "max": 3,
-   "neveCm": 0.1,
+   "codice": 75,
+   "min": -2,
+   "max": 2,
+   "neveCm": 3.6,
    "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "pioggiaMm": 4.0,
+   "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: neve forte",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1574,12 +1574,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 3.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
-     "codice": 3
+     "tMedia": -2,
+     "codice": 75
     },
     {
      "nome": "Pomeriggio",
@@ -1588,12 +1588,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.0,
-     "neveTracce": true,
-     "pioggiaMm": 0.0,
+     "neveCm": 0.5,
+     "neveTracce": false,
+     "pioggiaMm": 2.9,
      "probabilita": null,
-     "tMedia": 3,
-     "codice": 3
+     "tMedia": 2,
+     "codice": 73
     },
     {
      "nome": "Notte",
@@ -1604,10 +1604,10 @@
      "oreAttese": 12,
      "neveCm": 0.0,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": 1.1,
      "probabilita": null,
-     "tMedia": -2,
-     "codice": 3
+     "tMedia": 2,
+     "codice": 66
     }
    ]
   },
@@ -1616,13 +1616,13 @@
    "data": "2026-12-26",
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
-   "min": -9,
-   "max": 6,
-   "neveCm": 0.1,
+   "codice": 85,
+   "min": -7,
+   "max": 5,
+   "neveCm": 0.5,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1639,7 +1639,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
+     "tMedia": -6,
      "codice": 3
     },
     {
@@ -1653,8 +1653,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": 6,
-     "codice": 1
+     "tMedia": 5,
+     "codice": 3
     },
     {
      "nome": "Notte",
@@ -1663,17 +1663,17 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -5,
-     "codice": 2
+     "tMedia": -4,
+     "codice": 85
     }
    ]
   }
  ],
- "meteoYrOra": "domenica 20/12, ore 12:04",
+ "meteoYrOra": "domenica 20/12, ore 14:56",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1689,7 +1689,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-20/2026-12-20-IT-21.json"
   }
  ],
- "valangheOra": "domenica 20/12, ore 12:04",
+ "valangheOra": "domenica 20/12, ore 14:56",
  "valangheErrore": null,
  "impianti": {
   "fonte": "san-domenico.com",
@@ -1731,11 +1731,11 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "domenica 20/12, ore 12:04",
-  "lettoIso": "2026-12-20T12:04+01:00",
+  "letto": "domenica 20/12, ore 14:56",
+  "lettoIso": "2026-12-20T14:56+01:00",
   "vecchio": false
  },
- "impiantiOra": "domenica 20/12, ore 12:04",
+ "impiantiOra": "domenica 20/12, ore 14:56",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Lepontine Nord"
