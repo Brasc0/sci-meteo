@@ -137,14 +137,16 @@ async function creaVista(dlg, dir) {
   const ok = r => { if (!r.ok) throw new Error('file mancante: ' + r.url.split('/').pop().split('?')[0]); return r; };
   const ui = costruisciUI(dlg);
   const hashIniziale = location.hash;
-  const [T, ogg, scena, orari, dati, buf, bufAlb] = await Promise.all([
+  const [T, ogg, mdet, scena, orari, dati, buf, bufAlb, grezzo] = await Promise.all([
     import('../vendor/three-0.187.0.js'),
     import('./oggetti3d.js'),
+    import('./dettagli3d.js'),
     fetch(dir + 'scena.json').then(ok).then(r => r.json()),
     fetch(dir + 'orari.json').then(ok).then(r => r.json()),
     fetch('data.json?' + Date.now(), { cache: 'no-store' }).then(ok).then(r => r.json()).catch(() => null),
     fetch(dir + 'terreno.json').then(ok).then(r => r.json()).then(dabase64),
-    fetch(dir + 'alberi.json').then(ok).then(r => r.json()).then(dabase64).catch(() => new ArrayBuffer(0))
+    fetch(dir + 'alberi.json').then(ok).then(r => r.json()).then(dabase64).catch(() => new ArrayBuffer(0)),
+    fetch(dir + 'dettagli.json').then(ok).then(r => r.json()).catch(() => null)
   ]);
   const ter = scena && scena.terreno;
   if (!ter || !Number.isInteger(ter.nx) || !Number.isInteger(ter.nz) || buf.byteLength !== ter.nx * ter.nz * 2) throw new Error('rilievo non valido');
@@ -264,8 +266,9 @@ async function creaVista(dlg, dir) {
   const mAlb = FORME.materialeAlberi(), albVicino = FORME.abete(3, 8), albMedio = FORME.abete(2, 5), albLontano = FORME.abete(1, 4);
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
-    const nAlb = Math.min(80000, a.length / 3), celle = new Map();
+    const nAlb = Math.min(80000, a.length / 3), celle = new Map(), occ = mdet.occupato(grezzo);
     for (let k = 0; k < nAlb; k++) {
+      if (occ(x0 + a[k * 3] / 4, z0 + a[k * 3 + 1] / 4)) continue;
       const c = Math.floor(a[k * 3] / 4 / RIQ) + ',' + Math.floor(a[k * 3 + 1] / 4 / RIQ); // posizioni in quarti di metro
       if (!celle.has(c)) celle.set(c, []); celle.get(c).push(k);
     }
@@ -525,6 +528,10 @@ async function creaVista(dlg, dir) {
   const luoghi = [];
   luogo('Aosta', 'Aosta - Pila', 'basso'); luogo('Pila', 'Pila - Gorraz', 'basso'); luogo('Couis', 'Gorraz - Couis', 'alto'); luogo('Platta de Grevon', 'Couis - Platta de Grevon', 'alto'); luogo('Grand Grimod', 'Gorraz Gran Grimod', 'alto');
 
+  // --- rifugi, edifici, laghi, cannoni, paletti, sciatori e gatti (dettagli3d.js) ---
+  const det = mdet.creaDettagli({ T, C, scene, quota, piste, FORME, etichetta, colori: COLORI, grezzo });
+  try { if (localStorage.getItem('p3d-sciatori') === 'no') det.accendi(false); } catch (e) { /* niente */ }
+
   // --- luci (per alberi, impianti) e meteo ---
   const hemi = new T.HemisphereLight(0xeef3ff, 0x506070, 1.4); scene.add(hemi);
   const luce = new T.DirectionalLight(0xffffff, 1.6); scene.add(luce); scene.add(luce.target);
@@ -587,6 +594,7 @@ async function creaVista(dlg, dir) {
     const o = orariMap.get(nome); if (!o) return null;
     return finestreOk(o.orariMarVen) && t.gs >= 2 && t.gs <= 5 ? o.orariMarVen : o.orari;
   };
+  let chiCe = null;
   function aggiornaStato() {
     const t = adesso(); statoT = t;
     const inStagione = !stag || (t.data >= stag.dal && t.data <= stag.al);
@@ -634,6 +642,8 @@ async function creaVista(dlg, dir) {
       Object.assign(g, { stato, src, fin, fonteOr, lum });
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) movimento = false;
+    chiCe = { minuti: t.min, stagione: inStagione, notte: !giorno };
+    det.aggiorna({ ...chiCe, sel });
     applicaAspetto();
     // intestazione
     const nImp = nomiImp.filter(n => tronchi(n)[0].stato === 'funziona').length, nPis = piste.filter(g => g.stato === 'aperta').length, nNum = piste.filter(g => g.n).length;
@@ -648,8 +658,9 @@ async function creaVista(dlg, dir) {
   }
   function applicaAspetto() {
     const pSel = sel && sel.k === 'p' ? sel.o : null, iSel = sel && sel.k === 'i' ? sel.o : null;
-    uTer.uSpento.value = sel ? 1 : 0;
-    luoghi.forEach(s => { s.material.opacity = sel ? 0.35 : 1; });
+    const altro = pSel || iSel;
+    uTer.uSpento.value = altro ? 1 : 0;
+    luoghi.forEach(s => { s.material.opacity = altro ? 0.35 : 1; });
     for (const g of piste) {
       const u = g.m.uniforms, mia = pSel === g;
       const aperta = g.stato === 'aperta' || g.stato === 'raccordo';
@@ -676,7 +687,7 @@ async function creaVista(dlg, dir) {
       if (im.gr.userData.mStaz) im.gr.userData.mStaz.opacity = Math.min(1, op + 0.3);
       im.targa.visible = !!mio && im === tronchi(im.nome).sort((a, b) => b.alto[2] - a.alto[2])[0];
     }
-    mAlb.color.set(sel ? 0x8a8a8a : 0xffffff);
+    mAlb.color.set(altro ? 0x8a8a8a : 0xffffff);
   }
 
   // --- elenco (cassetto in basso) ---
@@ -702,7 +713,8 @@ async function creaVista(dlg, dir) {
   }
   function riempiElenco() {
     const L = ui.lista; L.textContent = '';
-    ui.tabP.setAttribute('aria-selected', String(scheda === 'p')); ui.tabI.setAttribute('aria-selected', String(scheda === 'i'));
+    ui.tabP.setAttribute('aria-selected', String(scheda === 'p')); ui.tabI.setAttribute('aria-selected', String(scheda === 'i')); ui.tabR.setAttribute('aria-selected', String(scheda === 'r')); ui.tabR.hidden = !det.rifugi.length; ui.solo.hidden = scheda === 'r';
+    ui.sciatori.setAttribute('aria-pressed', String(det.accesi()));
     ui.solo.textContent = scheda === 'p' ? 'Solo aperte' : 'Solo aperti'; ui.solo.setAttribute('aria-pressed', String(soloAperte));
     const ap = g => g.src === 'aperta';
     if (scheda === 'p') {
@@ -723,6 +735,10 @@ async function creaVista(dlg, dir) {
         righeM.forEach(u => { const ch = imp ? imp.pisteChiuse.has(String(u.nome)) : null; const pl = el('span', 'p3d-pill' + (ch === false ? ' oggi' : ch ? ' off' : ''), ch === null ? 'n.d.' : ch ? 'Chiusa oggi' : 'Aperta oggi'); L.append(voce(u.n, COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, ch)); });
       }
       if (!L.children.length) L.append(el('p', 'p3d-vuoto', 'Nessuna pista aperta oggi.'));
+    } else if (scheda === 'r') {
+      L.append(el('div', 'p3d-grp', 'Rifugi, bar e ristoranti'));
+      det.rifugi.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'it')).forEach(r => L.append(voce(r.tipo[0], '#b4530f', r.nome, `${r.tipo} · ${mt(r.y)}`, null, () => seleziona({ k: 'r', o: r }, true))));
+      L.append(el('p', 'p3d-fonte', 'Posizioni da OpenStreetMap. Non sappiamo se oggi sono aperti: tocca un nome per i dettagli.'));
     } else {
       for (const [tipi, tit] of [[['telecabina', 'funivia'], 'Telecabine e funivia'], [['seggiovia'], 'Seggiovie'], [['tapis roulant'], 'Tapis roulant']]) {
         const nomi = nomiImp.filter(n => tipi.includes(tronchi(n)[0].tipo) && (!soloAperte || tronchi(n)[0].src === 'aperto'));
@@ -742,6 +758,8 @@ async function creaVista(dlg, dir) {
   }
   ui.tabP.addEventListener('click', () => { scheda = 'p'; riempiElenco(); });
   ui.tabI.addEventListener('click', () => { scheda = 'i'; riempiElenco(); });
+  ui.tabR.addEventListener('click', () => { scheda = 'r'; riempiElenco(); });
+  ui.sciatori.addEventListener('click', () => { det.accendi(!det.accesi()); try { localStorage.setItem('p3d-sciatori', det.accesi() ? 'si' : 'no'); } catch (e) { /* niente */ } aggiornaStato(); });
   ui.solo.addEventListener('click', () => { soloAperte = !soloAperte; riempiElenco(); });
 
   // --- pannello meteo ---
@@ -774,17 +792,23 @@ async function creaVista(dlg, dir) {
 
   // --- selezione ---
   let sel = null;
-  function seleziona(s, vola) {
+  function seleziona(s, vaiLi) {
     sel = s;
     ui.cassetto(false);
     ui.conSel(!!s);
-    try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + slug(s.o.n) : '#3d') : '#3d-impianto-' + slug(s.o)) : '#3d')); } catch (e) { /* niente */ }
+    try { history.replaceState(null, '', location.pathname + location.search + (s ? (s.k === 'p' ? (s.o.n ? '#3d-pista-' + slug(s.o.n) : '#3d') : s.k === 'r' ? '#3d-rifugio-' + slug(s.o.nome) : '#3d-impianto-' + slug(s.o)) : '#3d')); } catch (e) { /* niente */ }
+    if (chiCe) det.aggiorna({ ...chiCe, sel });
     if (!s) { ui.scheda.hidden = true; liberaAlberi(null); applicaAspetto(); sposta(); return; }
+    if (s.k === 'r') {
+      const r = s.o; liberaAlberi([[r.x, r.z]], 22); applicaAspetto(); mostraScheda(s); sposta();
+      if (vaiLi) { const dx = camera.position.x - r.x, dz = camera.position.z - r.z, l = Math.hypot(dx, dz) || 1; vola({ cam: new T.Vector3(r.x + dx / l * 230, r.y + 120, r.z + dz / l * 230), tgt: new T.Vector3(r.x, r.y + 5, r.z) }); }
+      richiedi(); return;
+    }
     let pts, alto, basso;
     if (s.k === 'p') { pts = s.o.pts; alto = s.o.prof.alto; basso = s.o.prof.basso; liberaAlberi(pts, 25); }
     else { const tr = tronchi(s.o); pts = tr.flatMap(im => im.pts.map(p => [p.x, p.z])); alto = tr.reduce((a, x) => x.alto[2] > a[2] ? x.alto : a, tr[0].alto); basso = tr.reduce((a, x) => x.basso[2] < a[2] ? x.basso : a, tr[0].basso); liberaAlberi(null); }
     applicaAspetto(); mostraScheda(s); sposta();
-    if (vola) inquadra(pts, alto, basso);
+    if (vaiLi) inquadra(pts, alto, basso);
     richiedi();
   }
   // inquadra dal basso e di lato: si vede come curva e quanto è ripida
@@ -819,6 +843,12 @@ async function creaVista(dlg, dir) {
       if (pr.cat.length > 2) S_.append(disegnaProfilo(pr, COLORI[g.colore] || '#ccc'));
       if (g.fonteOr) righe.push('Orario: ' + g.fonteOr + '.');
       righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo EU-DEM: approssimate.');
+    } else if (s.k === 'r') {
+      const r = s.o, bd = el('span', 'p3d-bd', r.tipo[0]); bd.style.background = '#b4530f';
+      const tt = el('div'); tt.append(el('h3', null, r.nome), el('div', 'p3d-mt', r.tipo)); hd.append(bd, tt); S_.append(x, hd);
+      stat('Quota', mt(r.y)); if (r.pista) { stat('Pista più vicina', `${r.pista.n} ${r.pista.nome}`); stat('Distanza', '~' + Math.max(10, Math.round(r.dist / 10) * 10) + ' m'); }
+      S_.append(dl); if (r.orari) righe.push('Orari secondo pila.it (letti il ' + det.data + '): ' + r.orari + '.');
+      righe.push('Posizione da OpenStreetMap. ' + (r.orari ? 'Potrebbero cambiare: conferma con il locale.' : 'Orari non pubblicati: chiedi al locale.'));
     } else {
       const tr = tronchi(s.o), im = tr[0];
       const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
@@ -834,13 +864,14 @@ async function creaVista(dlg, dir) {
     }
     const cond = el('button', 'p3d-btn p3d-cond', 'Condividi'); cond.type = 'button';
     cond.addEventListener('click', async () => {
-      const url = location.href, titolo = 'Pila 3D · ' + (s.k === 'p' ? s.o.nome : s.o);
+      const url = location.href, titolo = 'Pila 3D · ' + (s.k === 'i' ? s.o : s.o.nome);
       if (navigator.share) { try { await navigator.share({ title: titolo, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(url); cond.textContent = 'Link copiato'; } catch (e) { cond.textContent = 'Copia il link dalla barra'; }
     });
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
-    S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
+    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-fonte'), l = el('a', null, 'Pagina su pila.it'); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.style.color = 'var(--vi)'; f.append(l); S_.append(f); }
+    if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 
   // --- camera: volo morbido ---
@@ -853,6 +884,8 @@ async function creaVista(dlg, dir) {
     const r = canvas.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
     const scr = (X, Y, Z) => { v3.set(X, Y, Z).project(camera); if (v3.z > 1) return Infinity; return Math.hypot((v3.x + 1) / 2 * r.width - x, (1 - v3.y) / 2 * r.height - y); };
     let best = null, bd = 24;
+    for (const r of det.rifugi) { if (!r.targa.visible) continue; const d = Math.min(scr(r.x, r.y + 6, r.z), scr(r.x, r.y + 20, r.z) - 14) - 8; if (d < bd) { bd = d; best = { k: 'r', o: r }; } }
+    if (best) return best;
     for (const im of impianti) { if (!im.gr.visible) continue; for (let k = 0; k < im.pts.length - 1; k++) for (let f = 0; f <= 1; f += 0.1) { const a = im.pts[k], b = im.pts[k + 1]; const d = scr(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f) - 4; if (d < bd) { bd = d; best = { k: 'i', o: im.nome }; } } }
     for (const g of piste) { if (!g.gr.visible) continue; for (const v of g.pts) { const d = scr(v[0], quota(v[0], v[1]) + 3, v[1]) + (g.racc ? 8 : 0); if (d < bd) { bd = d; best = { k: 'p', o: g }; } } }
     return best;
@@ -870,7 +903,7 @@ async function creaVista(dlg, dir) {
       return;
     }
     ultimoTocco = now;
-    timerTocco = setTimeout(() => { const b = cerca(cx, cy); if (b) { if (b.k === 'p') scheda = 'p'; else scheda = 'i'; seleziona(b, true); } else if (sel) seleziona(null); }, 330);
+    timerTocco = setTimeout(() => { const b = cerca(cx, cy); if (b) { scheda = b.k; seleziona(b, true); } else if (sel) seleziona(null); }, 330);
   });
 
   // --- vista iniziale: da valle (Aosta), bassa, per vedere tutta la ramificazione delle piste ---
@@ -882,7 +915,7 @@ async function creaVista(dlg, dir) {
   ui.vista.addEventListener('click', () => { seleziona(null); vola(vista0()); });
 
   // --- ciclo di disegno: gira solo se qualcosa si muove ---
-  let raf = 0, inFrame = false, ultimo = performance.now(), tempo = 0, chiuso = false, nascosto = false;
+  let raf = 0, inFrame = false, ultimo = performance.now(), tempo = 0, chiuso = false, nascosto = false, lenti = 0;
   const ridotto = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const meteoVivo = () => !!(particelle || nuvole.length) && !ridotto();
   function frame(now) {
@@ -897,14 +930,17 @@ async function creaVista(dlg, dir) {
     const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(z0 + (nz - 1) * cella, t.z));
     if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
     cielo.position.copy(camera.position);
-    zoomScala(); dettaglioAlberi();
+    zoomScala(); dettaglioAlberi(); det.distanza(camera.position.distanceTo(controls.target)); det.targhe(camera, sel);
     const flusso = sel && sel.k === 'p' && !ridotto();
     if (flusso) sel.o.m.uniforms.uT.value = tempo;
     if (movimento) for (const im of impianti) if (im.stato === 'funziona') posiziona(im, tempo);
     if (meteoVivo()) animaMeteo(dt);
+    if (!ridotto()) det.muovi(tempo);
+    // se il telefono fatica (sotto 22 immagini al secondo per circa 4 secondi) gli sciatori si dimezzano da soli
+    if (det.vivo() && dt > 0.045) { if (++lenti > 80) { lenti = 0; if (det.dimezza() && chiCe) det.aggiorna({ ...chiCe, sel }); } } else if (lenti) lenti--;
     renderer.render(scene, camera);
     inFrame = false;
-    if (!nascosto && (movimento || meteoVivo() || volo || mosso || flusso)) raf = requestAnimationFrame(frame);
+    if (!nascosto && (movimento || meteoVivo() || volo || mosso || flusso || (det.vivo() && !ridotto()))) raf = requestAnimationFrame(frame);
   }
   // spessore di piste, cavi e seggiole in base alla distanza della camera
   let zUlt = 0;
@@ -927,13 +963,14 @@ async function creaVista(dlg, dir) {
   const ro = new ResizeObserver(misura); ro.observe(canvas.parentElement);
   const vis = () => { nascosto = document.hidden; if (!nascosto) richiedi(); };
   document.addEventListener('visibilitychange', vis);
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); chiuso = true; dlg.close(); ripiego('La grafica 3D si è interrotta (memoria del telefono): sotto trovi la piantina 2D e l\'elenco.'); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); chiuso = true; dlg.close(); ripiego('La grafica 3D si è interrotta (memoria del telefono): sotto trovi l\'elenco.'); });
   const timer = setInterval(aggiornaStato, 30000);
   misura(); aggiornaStato();
   ui.pronto();
   {
-    const m = /^#3d-(pista|impianto)-([a-z0-9-]{1,80})$/.exec(hashIniziale), v = m ? m[2] : null;
+    const m = /^#3d-(pista|impianto|rifugio)-([a-z0-9-]{1,80})$/.exec(hashIniziale), v = m ? m[2] : null;
     if (v && m[1] === 'pista') { const g = piste.find(x => x.n && slug(x.n) === v); if (g) seleziona({ k: 'p', o: g }, true); }
+    if (v && m[1] === 'rifugio') { const r = det.rifugi.find(x => slug(x.nome) === v); if (r) { scheda = 'r'; seleziona({ k: 'r', o: r }, true); } }
     if (v && m[1] === 'impianto') { const n = nomiImp.find(x => slug(x) === v); if (n) { scheda = 'i'; seleziona({ k: 'i', o: n }, true); } }
   }
 
@@ -985,16 +1022,17 @@ function costruisciUI(dlg) {
   const maniglia = el('button', 'p3d-man'); maniglia.type = 'button'; maniglia.setAttribute('aria-label', 'Apri o chiudi l\'elenco');
   const barra = el('div', 'p3d-barra');
   const tabs = el('div', 'p3d-seg'); tabs.setAttribute('role', 'tablist');
-  const tabP = el('button', null, 'Piste'), tabI = el('button', null, 'Impianti'); [tabP, tabI].forEach(b => { b.type = 'button'; b.setAttribute('role', 'tab'); });
-  tabs.append(tabP, tabI);
+  const tabP = el('button', null, 'Piste'), tabI = el('button', null, 'Impianti'), tabR = el('button', null, 'Rifugi'); tabR.hidden = true; [tabP, tabI, tabR].forEach(b => { b.type = 'button'; b.setAttribute('role', 'tab'); });
+  tabs.append(tabP, tabI, tabR);
   const solo = el('button', 'p3d-btn', 'Solo aperte'); solo.type = 'button';
   const apri = el('button', 'p3d-btn', 'Elenco ▴'); apri.type = 'button'; apri.setAttribute('aria-expanded', 'false');
-  barra.append(tabs, solo, apri);
+  barra.append(tabs, apri);
   const lista = el('div', 'p3d-lista');
   const piede = el('div', 'p3d-barra p3d-piede'); const somma = el('span', 'p3d-somma'); const vista = el('button', 'p3d-btn', 'Vista da valle'); vista.type = 'button';
-  piede.append(somma, vista);
-  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta, CC BY 4.0 (ridotta, ritagliata, con neve aggiunta) · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite.');
-  cass.append(maniglia, barra, lista, piede, crediti);
+  const sciatori = el('button', 'p3d-btn', 'Sciatori'); sciatori.type = 'button'; sciatori.title = 'Mostra o nascondi sciatori e gatti delle nevi (decorativi)';
+  piede.append(solo, sciatori, vista);
+  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta, CC BY 4.0 (ridotta, ritagliata, con neve aggiunta) · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite. Sciatori, gatti delle nevi e auto sono decorativi.');
+  cass.append(maniglia, barra, lista, somma, piede, crediti);
   const carico = el('div', 'p3d-carico', 'Caricamento di Pila…');
   const mini = el('div', 'p3d-mini', '© OpenStreetMap · EU-DEM · Ortofoto 2024 Regione autonoma Valle d\'Aosta CC BY 4.0');
   area.append(canvas, testa, meteo, scheda, aiuto, mini, cass, carico);
@@ -1003,7 +1041,7 @@ function costruisciUI(dlg) {
   maniglia.addEventListener('click', () => cassetto(!cass.classList.contains('aperto')));
   const ICONA = { sereno: '☀', poco: '⛅', coperto: '☁', nebbia: '🌫', pioggia: '🌧', neve: '❄' };
   return {
-    canvas, ora, riga, meteo, meteoApri, scheda, lista, tabP, tabI, solo, somma, vista,
+    canvas, ora, riga, meteo, meteoApri, scheda, lista, tabP, tabI, tabR, solo, sciatori, somma, vista,
     cassetto,
     conSel: on => { area.classList.toggle('consel', on); },
     stato: t => { carico.textContent = t; },
