@@ -137,8 +137,9 @@ async function creaVista(dlg, dir) {
   const ok = r => { if (!r.ok) throw new Error('file mancante: ' + r.url.split('/').pop().split('?')[0]); return r; };
   const ui = costruisciUI(dlg);
   const hashIniziale = location.hash;
-  const [T, scena, orari, dati, buf, bufAlb] = await Promise.all([
+  const [T, ogg, scena, orari, dati, buf, bufAlb] = await Promise.all([
     import('../vendor/three-0.187.0.js'),
+    import('./oggetti3d.js'),
     fetch(dir + 'scena.json').then(ok).then(r => r.json()),
     fetch(dir + 'orari.json').then(ok).then(r => r.json()),
     fetch('data.json?' + Date.now(), { cache: 'no-store' }).then(ok).then(r => r.json()).catch(() => null),
@@ -257,43 +258,51 @@ async function creaVista(dlg, dir) {
     scene.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: C('#1b1426'), side: T.DoubleSide })));
   }
 
-  // --- alberi (punti precalcolati dove la foto mostra bosco) ---
-  let alberi = null, nAlb = 0; const albM = [];
+  // --- alberi (punti precalcolati dove l'ortofoto mostra bosco), a riquadri: fuori vista non si disegnano, da lontano hanno forma semplice ---
+  const FORME = ogg.creaOggetti(T, C);
+  const RIQ = 600, riquadri = [], albM = [];
+  const mAlb = FORME.materialeAlberi(), albVicino = FORME.abete(3, 8), albMedio = FORME.abete(2, 5), albLontano = FORME.abete(1, 4);
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
-    nAlb = Math.min(80000, a.length / 3);
-    if (nAlb) {
-      const g = new T.ConeGeometry(4.2, 16, 5); g.translate(0, 8, 0);
-      const col = [], p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) { const t = p.getY(i) / 16; const c = C('#ffffff').lerp(C('#e9eef6'), Math.max(0, t - 0.7) * 1.2); col.push(c.r, c.g, c.b); }
-      g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-      const VERDI = ['#1d4a2c', '#24563a', '#2f5e2a', '#1a3f2e', '#3a6630', '#28502f'].map(h => C(h));
-      alberi = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true }), nAlb);
-      const d = new T.Object3D();
-      for (let k = 0; k < nAlb; k++) {
-        const x = x0 + a[k * 3] / 4, z = z0 + a[k * 3 + 1] / 4, s = a[k * 3 + 2] / 100; // posizioni in quarti di metro
-        d.position.set(x, quota(x, z) - 1, z); d.rotation.set(0, k, 0); d.scale.set(s, s * (0.9 + (k % 5) * 0.06), s); d.updateMatrix();
-        alberi.setMatrixAt(k, d.matrix); albM.push([x, z, d.matrix.clone()]);
-        alberi.setColorAt(k, VERDI[(k * 7919) % VERDI.length]);
-      }
-      scene.add(alberi);
+    const nAlb = Math.min(80000, a.length / 3), celle = new Map();
+    for (let k = 0; k < nAlb; k++) {
+      const c = Math.floor(a[k * 3] / 4 / RIQ) + ',' + Math.floor(a[k * 3 + 1] / 4 / RIQ); // posizioni in quarti di metro
+      if (!celle.has(c)) celle.set(c, []); celle.get(c).push(k);
     }
+    const ABETI = ['#1d4a2c', '#24563a', '#2b5a2c', '#1a3f2e', '#34602f', '#28502f'].map(h => C(h)), LARICI = ['#6e5a34', '#64532f', '#7a6236'].map(h => C(h)); // d'inverno i larici sono spogli e bruni
+    const d = new T.Object3D();
+    for (const l of celle.values()) {
+      const m = new T.InstancedMesh(albLontano, mAlb, l.length); let mx = 0, my = 0, mz = 0;
+      l.forEach((k, i) => {
+        const x = x0 + a[k * 3] / 4, z = z0 + a[k * 3 + 1] / 4, s = a[k * 3 + 2] / 100, y = quota(x, z), caso = ((k * 7919) % 1000) / 1000, caso2 = ((k * 104729) % 997) / 997;
+        const larice = caso < Math.min(0.25, Math.max(0.03, (y - 1500) / 2400)); // più larici verso il limite del bosco (stima, non un rilievo)
+        const largo = s * (larice ? 0.68 : 0.82 + caso2 * 0.35);
+        d.position.set(x, y - 0.8, z); d.rotation.set((caso - 0.5) * 0.08, k, (caso2 - 0.5) * 0.08); d.scale.set(largo, s * (0.78 + caso2 * 0.5), largo); d.updateMatrix();
+        m.setMatrixAt(i, d.matrix); m.setColorAt(i, larice ? LARICI[k % 3] : ABETI[k % 6]); albM.push([x, z, d.matrix.clone(), m, i]);
+        mx += x; my += y; mz += z;
+      });
+      m.userData.c = new T.Vector3(mx / l.length, my / l.length, mz / l.length); m.computeBoundingSphere();
+      scene.add(m); riquadri.push(m);
+    }
+  }
+  function dettaglioAlberi() {
+    for (const m of riquadri) { const d = camera.position.distanceTo(m.userData.c), g = d < 800 ? albVicino : d < 2400 ? albMedio : albLontano; if (m.geometry !== g) m.geometry = g; }
   }
   const ZERO = new T.Matrix4().makeScale(0, 0, 0);
   let albNascosti = [];
   function liberaAlberi(punti, r) {
-    if (!alberi) return;
-    albNascosti.forEach(k => alberi.setMatrixAt(k, albM[k][2])); albNascosti = [];
+    const toccati = new Set();
+    albNascosti.forEach(k => { const [, , mat, m, i] = albM[k]; m.setMatrixAt(i, mat); toccati.add(m); }); albNascosti = [];
     if (punti) {
       const cs = 100, griglia = new Map();
       for (const p of punti) { const key = Math.floor(p[0] / cs) + ',' + Math.floor(p[1] / cs); if (!griglia.has(key)) griglia.set(key, []); griglia.get(key).push(p); }
       for (let k = 0; k < albM.length; k++) {
-        const [x, z] = albM[k], gx = Math.floor(x / cs), gz = Math.floor(z / cs); let vicino = false;
+        const [x, z, , m, i] = albM[k], gx = Math.floor(x / cs), gz = Math.floor(z / cs); let vicino = false;
         for (let a = -1; a <= 1 && !vicino; a++) for (let b = -1; b <= 1 && !vicino; b++) { const L = griglia.get((gx + a) + ',' + (gz + b)); if (L) for (const p of L) if ((p[0] - x) ** 2 + (p[1] - z) ** 2 < r * r) { vicino = true; break; } }
-        if (vicino) { alberi.setMatrixAt(k, ZERO); albNascosti.push(k); }
+        if (vicino) { m.setMatrixAt(i, ZERO); albNascosti.push(k); toccati.add(m); }
       }
     }
-    alberi.instanceMatrix.needsUpdate = true;
+    toccati.forEach(m => { m.instanceMatrix.needsUpdate = true; });
   }
 
   // --- piste: nastri sul terreno orientati in discesa (uv.x = metri dall'inizio) ---
@@ -395,94 +404,46 @@ async function creaVista(dlg, dir) {
 
   // --- impianti ---
   const S = 6.5; // seggiole e cabine ingrandite 6,5 volte (+30% su richiesta)
-  const ALT = { seggiovia: 4.2 * S, telecabina: 5.5 * S, funivia: 7 * S + 15, 'tapis roulant': 0.8 };
+  const ALT = { seggiovia: 2.9 * S, telecabina: 3.6 * S, funivia: 7 * S, 'tapis roulant': 0.8 }; // altezza del cavo ai piloni
+  const ALTS = { seggiovia: 13, telecabina: 17, funivia: 24, 'tapis roulant': 0.8 };              // altezza del cavo nelle stazioni
   const PASSO = { seggiovia: 55, telecabina: 110, 'tapis roulant': 10 };
   const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
   const ACCEL = 3;
   // le seggiole seguono lo zoom: zVei = fattore rispetto a S (più grandi da lontano, più piccole da vicino)
   let zVei = 1;
-  const CALO = { seggiovia: 3.2 * S, telecabina: 5.2 * S, funivia: 7 * S, 'tapis roulant': 0 };
-  // geometrie con colori per vertice (un solo materiale per impianto, così lo stato aperto/chiuso cambia solo l'opacità)
-  const tinta = (g, hex) => { const c = C(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; };
-  const box_ = (w, h, d, x, y, z, col = '#ffffff') => { const g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return tinta(g, col); };
-  const cil = (r1, r2, h, seg, x, y, z, col, rx = 0, rz = 0) => { const g = new T.CylinderGeometry(r1, r2, h, seg); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z); return tinta(g, col); };
-  const unisci = l => T.mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g));
-  // seggiola a 4-6 posti: morsa sul cavo, braccio, seduta imbottita con schienale, barra di sicurezza e poggiapiedi
-  const FERRO = '#3b3946', SEDILE = '#5b4bd6', VETRO = '#1d2a3f', CABINA = '#f2c230', TETTO = '#e9e9ef';
-  const seggiola = unisci([
-    box_(0.35, 0.3, 0.5, 0, 0, 0, FERRO),                 // morsa
-    box_(0.1, 2.6, 0.1, 0, -1.4, 0, FERRO),               // braccio
-    box_(2.6, 0.1, 0.1, 0, -2.7, -0.05, FERRO),           // traversa
-    box_(2.6, 0.22, 0.85, 0, -3.1, 0.05, SEDILE),         // seduta
-    box_(2.6, 0.95, 0.14, 0, -2.6, -0.42, SEDILE),        // schienale
-    box_(0.08, 0.08, 0.9, -1.25, -3.0, 0.1, FERRO), box_(0.08, 0.08, 0.9, 1.25, -3.0, 0.1, FERRO), // braccioli
-    box_(2.4, 0.07, 0.07, 0, -2.25, 0.55, FERRO),         // barra di sicurezza
-    box_(0.07, 0.8, 0.07, -1.2, -2.6, 0.55, FERRO), box_(0.07, 0.8, 0.07, 1.2, -2.6, 0.55, FERRO),
-    box_(2.2, 0.07, 0.35, 0, -3.75, 0.55, FERRO)          // poggiapiedi
-  ]);
-  // cabina della telecabina (ovovia): morsa e carrello, braccio, tetto bombato, fascia di vetri, porte, fondo
-  const cabina = unisci([
-    box_(0.45, 0.35, 0.9, 0, 0, 0, FERRO),                // morsa e carrello
-    cil(0.12, 0.12, 0.6, 6, 0, 0.1, 0, FERRO, Math.PI / 2), // rulli
-    box_(0.12, 1.7, 0.12, 0, -0.95, -0.55, FERRO),        // braccio a "C"
-    box_(0.12, 0.12, 0.7, 0, -1.8, -0.25, FERRO),
-    box_(1.7, 0.12, 1.9, 0, -1.92, 0, TETTO),             // tetto
-    box_(1.95, 0.3, 2.05, 0, -2.15, 0, CABINA),           // cornice alta
-    box_(2.0, 1.15, 2.1, 0, -2.85, 0, VETRO),             // vetri tutto intorno
-    box_(0.08, 1.15, 2.12, 0, -2.85, 0, CABINA),          // montante centrale
-    box_(2.02, 1.15, 0.12, 0, -2.85, 0, CABINA),
-    box_(2.05, 0.75, 2.15, 0, -3.8, 0, CABINA),           // parte bassa
-    box_(1.7, 0.12, 1.8, 0, -4.22, 0, FERRO),             // fondo
-    box_(2.07, 0.06, 2.17, 0, -3.45, 0, '#c43d2f')        // riga colorata
-  ]);
-  const GEO = {
-    seggiovia: seggiola.scale(S, S, S),
-    telecabina: cabina.scale(S, S, S),
-    funivia: unisci([box_(0.2, 4, 0.2, 0, -2, 0, FERRO), box_(3.5, 3, 6.5, 0, -5.5, 0, CABINA)]).scale(S, S, S),
-    'tapis roulant': box_(1.2, 0.5, 1.2, 0, 0.25, 0, '#8a8f99')
-  };
-  // pilone: fusto rastremato (altezza 1, scalato) + testa con traversa e rulliere (non scalata)
-  const geoPilone = cil(0.55 * S / 2, 0.8 * S / 2, 1, 8, 0, 0.5, 0, '#cfd2da');
-  const testaPilone = (off, tipo) => unisci([
-    box_(off * 2 + 2.5, 0.9, 1.0, 0, -1.6, 0, '#cfd2da'),           // traversa
-    box_(1.2, 1.2, 1.2, 0, -1.0, 0, '#cfd2da'),
-    box_(1.0, 0.7, tipo === 'telecabina' ? 7 : 5, -off, -0.35, 0, '#4a4855'), box_(1.0, 0.7, tipo === 'telecabina' ? 7 : 5, off, -0.35, 0, '#4a4855'), // rulliere
-    box_(off * 2 + 2.5, 0.12, 0.6, 0, -0.95, 0.7, '#f2c230'),         // passerella
-  ]);
-  // stazione: basamento, vetrate, tetto a falde, puleggia (bullwheel) sotto la tettoia
-  const geoStazione = (tipo, hp, off) => {
-    const big = tipo === 'telecabina', L = big ? 34 : 22, Wd = off * 2 + (big ? 16 : 10), Hb = big ? 13 : 9, R = off + 1.6;
-    const falda = (sgn) => { const g = new T.BoxGeometry(Wd / 2 + 2, 0.8, L * 0.6 + 2); g.rotateZ(sgn * 0.32); g.translate(sgn * Wd / 4, Hb + 2.6, -L * 0.2); return tinta(g, '#9a3b2c'); };
-    const col = (x, z) => box_(1.2, hp - Hb + 1, 1.2, x, Hb + (hp - Hb) / 2, z, '#a9adb8');
-    return unisci([
-      box_(Wd, 3, L, 0, 1.5, 0, '#b8b3a7'),                                    // basamento in pietra
-      box_(Wd - 1, Hb - 3, L * 0.6, 0, 3 + (Hb - 3) / 2, -L * 0.2, '#e8e2d4'),  // edificio (biglietteria, motori)
-      box_(Wd - 0.6, 2.2, L * 0.5, 0, Hb - 2.4, -L * 0.2, VETRO),               // vetrate
-      falda(1), falda(-1),
-      box_(Wd, 1.0, 12, 0, 3.4, L * 0.25, '#8c8f99'),                          // banchina d'imbarco
-      col(-R - 1, -R), col(R + 1, -R), col(-R - 1, R), col(R + 1, R),           // portale della puleggia
-      box_(2 * R + 4, 1.4, 2 * R + 3, 0, hp + 1.8, 0, '#cfd2da'),              // copertura della puleggia
-      cil(R, R, 1.0, 24, 0, hp, 0, '#5c5a66'),                                  // puleggia
-      box_(2 * R + 2, 0.5, 1.0, 0, hp - 1.2, -R, '#f2c230'), box_(2 * R + 2, 0.5, 1.0, 0, hp - 1.2, R, '#f2c230') // guide
-    ]);
-  };
+  const SF = 0.5 * S; // la cabina della funivia è già grande di suo
+  const CALO = { seggiovia: 3.9 * S, telecabina: 4.4 * S, funivia: 9.3 * SF, 'tapis roulant': 0 }; // quanto scende la vettura sotto il cavo
+  // forme in oggetti3d.js: colori per vertice, un solo materiale per impianto, così lo stato aperto/chiuso cambia solo l'opacità
+  const vettura = im => im.tipo === 'seggiovia' ? FORME.seggiola(im.posti, im.bolla === true).scale(S, S, S) : im.tipo === 'telecabina' ? FORME.cabina(im.posti).scale(S, S, S)
+    : im.tipo === 'funivia' ? FORME.funivia().scale(SF, SF, SF) : FORME.tappeto();
   const VIOLA = C('#b98cff'), GRIGIO = C('#8b8b98'), GIALLO = C('#ffd84a');
   const orariMap = new Map();
   const stag = orari && orari.stagione;
   for (const o of (Array.isArray(orari && orari.impianti) ? orari.impianti : [])) if (o && typeof o.nome === 'string' && finestreOk(o.orari)) orariMap.set(o.nome, o);
-  const impianti = [];
+  const impianti = [], stazioni = [];
   const dummy = new T.Object3D();
   const geoCavo = new T.CylinderGeometry(1, 1, 1, 5, 1, true); geoCavo.translate(0, 0.5, 0); geoCavo.rotateX(Math.PI / 2);
   for (const im of scena.impianti) {
     if (!im || !Array.isArray(im.p) || im.p.length < 2 || !ALT[im.tipo]) continue;
     const tipo = im.tipo, hp = ALT[tipo];
-    const pts = im.p.map(v => new T.Vector3(v[0], quota(v[0], v[1]) + hp, v[1]));
+    // base di una stazione: quota media tra il centro e il punto più alto dell'edificio, così non finisce nel pendio
+    const base = (v, w) => { const l = Math.hypot(w[0] - v[0], w[1] - v[1]) || 1, dx = (w[0] - v[0]) / l, dz = (w[1] - v[1]) / l, c = quota(v[0], v[1]); let m = c; for (const t of [-25, -12, 12, 20]) m = Math.max(m, quota(v[0] + dx * t, v[1] + dz * t)); return (c + m) / 2; };
+    const ult = im.p.length - 1;
+    const pts = im.p.map((v, k) => new T.Vector3(v[0], k === 0 || k === ult ? (tipo === 'tapis roulant' ? quota(v[0], v[1]) : base(v, im.p[k ? ult - 1 : 1])) + ALTS[tipo] : quota(v[0], v[1]) + hp, v[1]));
     const off = tipo === 'tapis roulant' ? 0.9 : tipo === 'funivia' ? 9 : 6;
-    const linea = seg => pts.map((p, k) => {
-      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
-      const t = new T.Vector3(b.x - a.x, 0, b.z - a.z).normalize();
-      return new T.Vector3(p.x - t.z * off * seg, p.y, p.z + t.x * off * seg);
-    });
+    const piega = (a, b) => { // cavo tra due sostegni: leggera curva verso il basso, mai a meno di 5 m da terra
+      const L = Math.hypot(b.x - a.x, b.z - a.z), n = tipo === 'tapis roulant' || L < 60 ? 1 : Math.min(8, Math.ceil(L / 45)), l = [];
+      for (let q = 0; q < n; q++) { const f = q / n, p = a.clone().lerp(b, f); if (q) p.y = Math.max(p.y - Math.min(12, L * 0.07) * f * (1 - f), Math.min(p.y, quota(p.x, p.z) + 5)); l.push(p); }
+      return l;
+    };
+    const linea = seg => {
+      const l = pts.map((p, k) => {
+        const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
+        const t = new T.Vector3(b.x - a.x, 0, b.z - a.z).normalize();
+        return new T.Vector3(p.x - t.z * off * seg, p.y, p.z + t.x * off * seg);
+      });
+      return l.slice(0, -1).flatMap((p, k) => piega(p, l[k + 1])).concat([l[l.length - 1]]);
+    };
     const su = linea(1), giu = linea(-1).reverse();
     const giro = su.concat(giu);
     const cum = [0]; for (let k = 1; k < giro.length; k++) cum.push(cum[k - 1] + giro[k].distanceTo(giro[k - 1]));
@@ -498,25 +459,29 @@ async function creaVista(dlg, dir) {
     gr.add(cavi);
     const mVei = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
     const n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
-    const vei = new T.InstancedMesh(GEO[tipo], mVei, n); gr.add(vei);
+    const vei = new T.InstancedMesh(vettura(im), mVei, n); gr.add(vei);
     const mStr = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
     const piloni = pts.slice(1, -1);
     if (piloni.length && tipo !== 'tapis roulant') {
-      const pil = new T.InstancedMesh(geoPilone, mStr, piloni.length), testa = new T.InstancedMesh(testaPilone(off, tipo), mStr, piloni.length);
+      const pil = new T.InstancedMesh(FORME.fusto(tipo !== 'seggiovia'), mStr, piloni.length), testa = new T.InstancedMesh(FORME.testa(off, tipo), mStr, piloni.length);
       piloni.forEach((p, k) => {
         const g = quota(p.x, p.z), a = pts[k], b = pts[k + 2], r = Math.atan2(b.x - a.x, b.z - a.z);
-        dummy.position.set(p.x, g, p.z); dummy.rotation.set(0, r, 0); dummy.scale.set(1, p.y - g, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix);
+        dummy.position.set(p.x, g - 3, p.z); dummy.rotation.set(0, r, 0); dummy.scale.set(1, p.y - g + 1.5, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix);
         dummy.position.set(p.x, p.y, p.z); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); testa.setMatrixAt(k, dummy.matrix);
       });
       gr.add(pil, testa);
     }
     if (tipo !== 'tapis roulant') {
-      const staz = new T.InstancedMesh(geoStazione(tipo, hp, off), new T.MeshLambertMaterial({ vertexColors: true, transparent: true }), 2);
-      [pts[0], pts[pts.length - 1]].forEach((p, k) => {
-        const q2 = pts[k ? pts.length - 2 : 1];
-        dummy.position.set(p.x, quota(p.x, p.z) - 2, p.z); dummy.scale.set(1, 1, 1); dummy.rotation.set(0, Math.atan2(q2.x - p.x, q2.z - p.z), 0); dummy.updateMatrix(); staz.setMatrixAt(k, dummy.matrix);
+      const mStaz = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
+      [0, ult].forEach(k => {
+        const p = pts[k], q2 = pts[k ? ult - 1 : 1];
+        // due linee nello stesso punto (Les Fleurs, Plan Praz, Gorraz, Couis): un solo capannone in mezzo
+        let modo = 'fine';
+        if (tipo === 'telecabina') { const doppia = stazioni.some(s => Math.hypot(s[0] - p.x, s[1] - p.z) < 40), altre = scena.impianti.some(o => o !== im && o.tipo === 'telecabina' && [o.p[0], o.p[o.p.length - 1]].some(v => Math.hypot(v[0] - p.x, v[1] - p.z) < 40)); modo = doppia ? 'capsula' : altre ? 'mezzo' : 'fine'; stazioni.push([p.x, p.z]); }
+        const m = new T.Mesh(FORME.stazione(tipo, ALTS[tipo], off, modo), mStaz);
+        m.position.set(p.x, p.y - ALTS[tipo], p.z); m.rotation.y = Math.atan2(q2.x - p.x, q2.z - p.z); gr.add(m);
       });
-      gr.add(staz); gr.userData.staz = staz;
+      gr.userData.mStaz = mStaz;
     }
     const a = pts[0], b = pts[pts.length - 1];
     let lu = 0; for (let k = 1; k < pts.length; k++) lu += Math.hypot(pts[k].x - pts[k - 1].x, pts[k].z - pts[k - 1].z, quota(pts[k].x, pts[k].z) - quota(pts[k - 1].x, pts[k - 1].z));
@@ -531,20 +496,20 @@ async function creaVista(dlg, dir) {
   const tronchi = nome => impianti.filter(im => im.nome === nome);
   const puntoA = (im, s) => {
     s = ((s % im.lun) + im.lun) % im.lun;
-    let k = 1; while (k < im.cum.length - 1 && im.cum[k] < s) k++;
+    let k = 1, fine = im.cum.length - 1; while (k < fine) { const m = (k + fine) >> 1; if (im.cum[m] < s) k = m + 1; else fine = m; }
     const a = im.giro[k - 1], b = im.giro[k], f = (s - im.cum[k - 1]) / ((im.cum[k] - im.cum[k - 1]) || 1);
     return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f, r: Math.atan2(b.x - a.x, b.z - a.z) };
   };
   const posiziona = (im, t) => {
     im.tUlt = t;
-    const su = Math.max(0, zVei - 1) * CALO[im.tipo]; // da lontano la seggiola ingrandita non deve finire sotto terra
+    const giu = CALO[im.tipo] * zVei + 1.5, alza = p => im.tipo === 'tapis roulant' ? p.y : Math.max(p.y, quota(p.x, p.z) + giu); // la vettura ingrandita non deve finire sotto terra
     if (im.tipo === 'funivia') {
       const mezzo = im.cum[im.nSu - 1], T_ = mezzo / VEL.funivia / ACCEL;
       const ph = (t / T_) % 2, f = 0.5 - 0.5 * Math.cos(Math.PI * (ph < 1 ? ph : 2 - ph));
-      [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, p.y + su, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
+      [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, alza(p), p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
     } else {
       const v = VEL[im.tipo] * ACCEL;
-      for (let k = 0; k < im.n; k++) { const p = puntoA(im, im.fase + k * im.lun / im.n + v * t); dummy.position.set(p.x, p.y + su, p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); }
+      for (let k = 0; k < im.n; k++) { const p = puntoA(im, im.fase + k * im.lun / im.n + v * t); dummy.position.set(p.x, alza(p), p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); }
     }
     im.vei.instanceMatrix.needsUpdate = true;
   };
@@ -708,10 +673,10 @@ async function creaVista(dlg, dir) {
       im.mVei.opacity = op; im.mVei.depthWrite = op > 0.5;
       im.mCavo.opacity = mio ? 1 : op; im.mCavo.color.copy(mio ? GIALLO : vivo || im.stato === 'incerto' ? VIOLA : GRIGIO);
       im.mStr.opacity = Math.min(1, op + 0.15); im.mStr.depthWrite = op > 0.5;
-      if (im.gr.userData.staz) { im.gr.userData.staz.material.opacity = Math.min(1, op + 0.3); }
+      if (im.gr.userData.mStaz) im.gr.userData.mStaz.opacity = Math.min(1, op + 0.3);
       im.targa.visible = !!mio && im === tronchi(im.nome).sort((a, b) => b.alto[2] - a.alto[2])[0];
     }
-    if (alberi) alberi.material.color.set(sel ? 0x8a8a8a : 0xffffff);
+    mAlb.color.set(sel ? 0x8a8a8a : 0xffffff);
   }
 
   // --- elenco (cassetto in basso) ---
@@ -932,7 +897,7 @@ async function creaVista(dlg, dir) {
     const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(z0 + (nz - 1) * cella, t.z));
     if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
     cielo.position.copy(camera.position);
-    zoomScala();
+    zoomScala(); dettaglioAlberi();
     const flusso = sel && sel.k === 'p' && !ridotto();
     if (flusso) sel.o.m.uniforms.uT.value = tempo;
     if (movimento) for (const im of impianti) if (im.stato === 'funziona') posiziona(im, tempo);
@@ -949,7 +914,7 @@ async function creaVista(dlg, dir) {
     zUlt = d;
     uZoom.value = Math.min(1.8, Math.max(0.35, d / 2800));
     zVei = Math.min(2.6, Math.max(0.5, d / 1700));
-    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.22, d / 2000))); posiziona(im, im.tUlt || 0); }
+    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.14, d / 2000))); posiziona(im, im.tUlt || 0); }
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);
@@ -978,7 +943,7 @@ async function creaVista(dlg, dir) {
       document.removeEventListener('visibilitychange', vis);
       controls.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
-      [texNuvola, texSole, texSat].forEach(t => t.dispose());
+      [texNuvola, texSole, texSat, texZona].forEach(t => { if (t) t.dispose(); });
       renderer.dispose();
       ui.svuota();
     }
