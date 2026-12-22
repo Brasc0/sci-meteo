@@ -1,0 +1,440 @@
+{
+ "_nota": "Basi 3D dei comprensori oltre a Pila: riquadro (S, O, N, E), cella del terreno, metri per unità di alberi.json, fonti foto, locali. Usato da strumenti/base3d.py. Un locale: [nome, tipo, id OSM, pagina ufficiale o null].",
+ "cervinia": {
+  "riquadro": [
+   45.87,
+   7.585,
+   45.99,
+   7.755
+  ],
+  "cella": 50,
+  "unita": 0.25,
+  "foto": [
+   "vda",
+   "svizzera"
+  ],
+  "semi": {
+   "vda": [
+    45.92,
+    7.65
+   ],
+   "svizzera": [
+    45.975,
+    7.74
+   ]
+  },
+  "soloItalia": true,
+  "limiteBosco": [
+   2150,
+   2350
+  ],
+  "locali": [
+   [
+    "Chalet Etoile",
+    "ristorante",
+    "n361134434",
+    "https://www.cervinia.it/en/ospitalita-servizi/chalet-etoile"
+   ],
+   [
+    "Rifugio Guide del Cervino",
+    "rifugio",
+    "w60356684",
+    "https://www.rifugioguidedelcervino.com/"
+   ],
+   [
+    "Rifugio Teodulo",
+    "rifugio",
+    "w295875967",
+    null
+   ],
+   [
+    "Bontadini",
+    "ristorante",
+    "n361133915",
+    null
+   ],
+   [
+    "Bar Ventina",
+    "bar",
+    "n360487279",
+    null
+   ],
+   [
+    "Pousset",
+    "ristorante",
+    "n361167856",
+    null
+   ],
+   [
+    "Cime Bianche Laghi",
+    "ristorante",
+    "n253349855",
+    null
+   ],
+   [
+    "Plan Maison",
+    "ristorante",
+    "n253349854",
+    null
+   ],
+   [
+    "Rocce Nere",
+    "ristorante",
+    "n14377226105",
+    null
+   ],
+   [
+    "Tuk Tu",
+    "ristorante",
+    "w689367632",
+    null
+   ],
+   [
+    "Love Cervinia",
+    "ristorante",
+    "n253352696",
+    "https://lovecervinia.com/"
+   ],
+   [
+    "Super G",
+    "ristorante",
+    "n11405487051",
+    "https://lovesuperg.com/"
+   ],
+   [
+    "Baita Cretaz",
+    "ristorante",
+    "n1778184935",
+    null
+   ],
+   [
+    "Lo Baracon dou Tene",
+    "ristorante",
+    "n360977757",
+    null
+   ],
+   [
+    "La Motta",
+    "ristorante",
+    "n692973196",
+    null
+   ],
+   [
+    "La Roisette",
+    "ristorante",
+    "n1109870379",
+    null
+   ]
+  ],
+  "zonaSci": [
+   -4258,
+   -3896,
+   4258,
+   6123
+  ]
+ },
+ "alagna": {
+  "riquadro": [
+   45.8,
+   7.69,
+   45.945,
+   7.965
+  ],
+  "cella": 60,
+  "unita": 0.5,
+  "foto": [
+   "vda",
+   "sentinel",
+   "svizzera"
+  ],
+  "semi": {
+   "vda": [
+    45.85,
+    7.8
+   ],
+   "sentinel": [
+    45.85,
+    7.95
+   ],
+   "svizzera": [
+    45.943,
+    7.83
+   ]
+  },
+  "soloItalia": false,
+  "limiteBosco": [
+   2100,
+   2300
+  ],
+  "pagina": "https://monterosaski.eu/en/alpine-huts-same-level-best-restaurants-22555",
+  "locali": [
+   [
+    "Rifugio Vieux Crest",
+    "rifugio",
+    "n353049798",
+    "https://monterosaski.eu/dove-mangiare/ristorante-rifugio-vieux-crest-22764"
+   ],
+   [
+    "L'Aroula",
+    "ristorante",
+    "n1418699990",
+    1
+   ],
+   [
+    "Ostafa",
+    "ristorante",
+    "n376388174",
+    1
+   ],
+   [
+    "Novez",
+    "bar",
+    "n376388338",
+    1
+   ],
+   [
+    "Edelweiss",
+    "ristorante",
+    "n376388632",
+    1
+   ],
+   [
+    "Tavola Calda Crest",
+    "bar",
+    "n1835254584",
+    1
+   ],
+   [
+    "Belvedere",
+    "rifugio",
+    "n1288185322",
+    1
+   ],
+   [
+    "Tavola Calda du Soleil",
+    "bar",
+    "w60445080",
+    1
+   ],
+   [
+    "Lo Retsignon",
+    "ristorante",
+    "n372783737",
+    1
+   ],
+   [
+    "Taconet",
+    "ristorante",
+    "n372783739",
+    1
+   ],
+   [
+    "Campo Base",
+    "ristorante",
+    "n372783744",
+    1
+   ],
+   [
+    "La Mandria",
+    "ristorante",
+    "n1019436017",
+    1
+   ],
+   [
+    "Ristoro Colle Betta",
+    "ristorante",
+    "n1614936373",
+    1
+   ],
+   [
+    "Jutz",
+    "rifugio",
+    "n11084121205",
+    1
+   ],
+   [
+    "Sitten",
+    "ristorante",
+    "w59411898",
+    "https://www.sitten.it/"
+   ],
+   [
+    "Morgenrot",
+    "ristorante",
+    "n12311899101",
+    "https://ristorantemorgenrot.it/"
+   ],
+   [
+    "Bedemie See",
+    "ristorante",
+    "n372782599",
+    1
+   ],
+   [
+    "Rifugio Gabiet",
+    "rifugio",
+    "n353049747",
+    1
+   ],
+   [
+    "Grande Halte Città di Mortara",
+    "rifugio",
+    "n2196135325",
+    null
+   ],
+   [
+    "Alpenstop",
+    "ristorante",
+    "w208193550",
+    "https://www.alpenstopalagna.com"
+   ],
+   [
+    "Der Shoppf Wittine",
+    "rifugio",
+    "w208253581",
+    1
+   ]
+  ],
+  "sentinel": "32/T/MR/2026/7/S2A_32TMR_20260724_1_L2A/",
+  "zonaSci": [
+   -8177,
+   -2282,
+   9340,
+   5622
+  ]
+ },
+ "bormio": {
+  "riquadro": [
+   46.395,
+   10.335,
+   46.485,
+   10.455
+  ],
+  "cella": 36,
+  "unita": 0.25,
+  "foto": [
+   "lombardia"
+  ],
+  "semi": {
+   "lombardia": [
+    46.44,
+    10.39
+   ]
+  },
+  "soloItalia": false,
+  "limiteBosco": [
+   2200,
+   2400
+  ],
+  "pagina": "https://www.bormioski.eu/en/restaurants-on-the-ski-slopes/",
+  "locali": [
+   [
+    "Heaven 3000",
+    "ristorante",
+    "n1145510516",
+    1
+   ],
+   [
+    "Ristoro Rododendri",
+    "ristorante",
+    "w707008337",
+    1
+   ],
+   [
+    "Chalet La Rocca",
+    "ristorante",
+    "n5403638425",
+    1
+   ],
+   [
+    "Bei Laghetti",
+    "ristorante",
+    "w707234996",
+    1
+   ],
+   [
+    "Cedrone",
+    "ristorante",
+    "n13226563502",
+    1
+   ],
+   [
+    "Girasole",
+    "ristorante",
+    "w1361913645",
+    1
+   ],
+   [
+    "Baita de Mario",
+    "ristorante",
+    "n1733410789",
+    1
+   ],
+   [
+    "Vallechiara",
+    "ristorante",
+    "n1733394219",
+    1
+   ],
+   [
+    "Ciuk Après Ski",
+    "bar",
+    "n11489073562",
+    1
+   ]
+  ],
+  "ombraBosco": 55,
+  "zonaSci": [
+   -2301,
+   -3340,
+   2301,
+   2783
+  ]
+ },
+ "san-domenico": {
+  "riquadro": [
+   46.235,
+   8.155,
+   46.29,
+   8.25
+  ],
+  "cella": 30,
+  "unita": 0.25,
+  "foto": [
+   "sentinel",
+   "svizzera"
+  ],
+  "semi": {
+   "sentinel": [
+    46.26,
+    8.2
+   ]
+  },
+  "soloItalia": false,
+  "limiteBosco": [
+   1950,
+   2150
+  ],
+  "locali": [
+   [
+    "Rifugio 2000",
+    "rifugio",
+    "w374978329",
+    "https://www.san-domenico.com/en/accommodation-facilities/refuge-2000/"
+   ],
+   [
+    "Ristoro Dosso",
+    "bar",
+    "w872330617",
+    "https://www.san-domenico.com/en/accommodation-facilities/restoring-the-back/"
+   ]
+  ],
+  "sentinel": "32/T/MS/2025/8/S2B_32TMS_20250808_0_L2A/",
+  "zonaSci": [
+   -1732,
+   -1614,
+   1963,
+   1948
+  ]
+ }
+}
