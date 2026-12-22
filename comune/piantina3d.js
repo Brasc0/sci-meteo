@@ -564,11 +564,28 @@ async function creaVista(dlg, dir) {
   };
   impianti.forEach(im => posiziona(im, 0));
   // impianto per salire: quello con la stazione di monte più vicina all'inizio della pista
-  for (const g of piste) {
-    let best = null, bd = 450;
-    for (const im of impianti) { if (im.alto[2] < g.prof.alto[2] - 15) continue; const d = Math.hypot(im.alto[0] - g.prof.alto[0], im.alto[1] - g.prof.alto[1]); if (d < bd) { bd = d; best = im; } }
-    g.salita = best ? best.nome : null;
+  const daImpianto = (raggio, sotto) => {
+    for (const g of piste) {
+      if (g.salita) continue;
+      let best = null, bd = raggio;
+      for (const im of impianti) { if (im.alto[2] < g.prof.alto[2] - sotto) continue; const d = Math.hypot(im.alto[0] - g.prof.alto[0], im.alto[1] - g.prof.alto[1]); if (d < bd) { bd = d; best = im; } }
+      g.salita = best ? best.nome : null;
+    }
+  };
+  daImpianto(450, 15);
+  // piste che partono a metà di un'altra: stesso impianto della pista da cui si staccano (propagato di pista in pista)
+  for (let giro = 0; giro < 6; giro++) {
+    const nuove = [];
+    for (const g of piste) {
+      if (g.salita) continue;
+      let best = null, bd = 60; const [ax, az] = g.prof.alto;
+      for (const a of piste) if (a.salita && a !== g) for (const v of a.pts) { const d = Math.hypot(v[0] - ax, v[1] - az); if (d < bd) { bd = d; best = a; } }
+      if (best) nuove.push([g, best.salita]);
+    }
+    if (!nuove.length) break;
+    nuove.forEach(([g, n]) => { g.salita = n; });
   }
+  daImpianto(700, 60); // ultime rimaste: stazione un po' più lontana o poco più bassa
   // località: dalle stazioni degli impianti
   const luoghi = [];
   for (const l of (Array.isArray(sito.luoghi) ? sito.luoghi : [])) {
@@ -974,7 +991,17 @@ async function creaVista(dlg, dir) {
   let mnx = Infinity, mxx = -Infinity, mnz = Infinity, mxz = -Infinity;
   for (const g of piste) if (!g.racc) for (const v of g.pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
   const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2 - Math.sign(VISTA[2]) * 500;
-  const vista0 = () => { const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth; const d = ritratto ? 1.25 : 1; return { tgt: new T.Vector3(cx, QV, cz), cam: new T.Vector3(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d) }; };
+  // telefono in verticale: ci si allontana finché le piste stanno nello schermo (entro un limite, altrimenti diventano minuscole)
+  const distanza0 = () => {
+    const a = ui.canvas.clientWidth / Math.max(1, ui.canvas.clientHeight); if (a >= 1) return 1;
+    const prova = new T.PerspectiveCamera(camera.fov, a, 15, 90000), v = new T.Vector3();
+    for (let d = 1.25; d < 2.2; d += 0.05) {
+      prova.position.set(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d); prova.lookAt(cx, QV, cz); prova.updateMatrixWorld();
+      if (piste.every(g => g.racc || g.pts.every((q, k) => k % 8 || Math.abs(v.set(q[0], quota(q[0], q[1]), q[1]).project(prova).x) < 0.94))) return d;
+    }
+    return 2.2;
+  };
+  const vista0 = () => { const d = distanza0(); return { tgt: new T.Vector3(cx, QV, cz), cam: new T.Vector3(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d) }; };
   { const v = vista0(); controls.target.copy(v.tgt); camera.position.copy(v.cam); controls.update(); }
   ui.vista.addEventListener('click', () => { seleziona(null); vola(vista0()); });
 
