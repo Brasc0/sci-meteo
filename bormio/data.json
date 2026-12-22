@@ -1,7 +1,7 @@
 {
- "aggiornato": "martedì 22/12, ore 10:05",
- "aggiornatoIso": "2026-12-22T10:05:12+01:00",
- "prossimo": "martedì 22/12, ore 11:43",
+ "aggiornato": "martedì 22/12, ore 11:42",
+ "aggiornatoIso": "2026-12-22T11:42:50+01:00",
+ "prossimo": "martedì 22/12, ore 12:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -11,7 +11,7 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 9 su 12, piste 16 su 30 (bormioski.eu, letto il martedì 22/12, ore 10:05, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
+ "sintesi": "Impianti aperti 10 su 12, piste 16 su 30 (bormioski.eu, letto il martedì 22/12, ore 11:42, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
@@ -1632,7 +1632,7 @@
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
-  "aperti": 9,
+  "aperti": 10,
   "totale": 12,
   "piste": {
    "aperte": 16,
@@ -1647,11 +1647,11 @@
    "Scoiattoli 1 (sciovia)",
    "Scoiattoli 2 (sciovia)",
    "Gipeto (tappeto)",
+   "Ciuk - Laghetti (seggiovia 4 posti)",
    "Valbella - 3000 (seggiovia 4 posti)"
   ],
   "listaChiusi": [
    "Lepre Bianca (tappeto)",
-   "Ciuk - Laghetti (seggiovia 4 posti)",
    "The Jungle (sciovia)"
   ],
   "pisteChiuse": [
@@ -1674,14 +1674,15 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "martedì 22/12, ore 10:05",
-  "lettoIso": "2026-12-22T10:05+01:00",
+  "letto": "martedì 22/12, ore 11:42",
+  "lettoIso": "2026-12-22T11:42+01:00",
   "vecchio": false
  },
- "impiantiOra": "martedì 22/12, ore 10:05",
+ "impiantiOra": "martedì 22/12, ore 11:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
  ],
- "zoneValangheNota": "Zone verificate il 18/12/2026: confini ufficiali delle microregioni EAWS (gitlab.com/eaws/eaws-regions) incrociati con le piste e gli impianti di OpenStreetMap."
+ "zoneValangheNota": "Zone verificate il 18/12/2026: confini ufficiali delle microregioni EAWS (gitlab.com/eaws/eaws-regions) incrociati con le piste e gli impianti di OpenStreetMap.",
+ "aggiornatoCompleto": "martedì 22/12, ore 10:05"
 }
