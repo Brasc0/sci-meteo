@@ -113,8 +113,8 @@ dialog.p3d [hidden]{display:none!important}
 </style>
 <div class="p3dbox" id="p3d" data-dir="3d/">
 <button type="button" class="p3dprev" id="p3dApri" aria-label="Apri la piantina 3D"><img src="3d/anteprima.jpg" alt="Anteprima della piantina 3D vista da valle" width="640" height="360" loading="lazy"><span class="p3dbtn">Apri la piantina 3D</span></button>
-<p class="mute" id="p3dMsg">Piste e impianti in 3D: si ruota, si inclina e si ingrandisce con le dita; tocca una pista o un impianto per vederla da sola, con nome, quote e pendenza. Stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa 2,5 MB.</p>
-<p class="mute" style="font-size:12px">Piste e impianti © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Rilievo: AWS Terrain Tiles; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Foto: Estratto dall'Ortofoto 2024 di proprietà della Regione autonoma Valle d'Aosta, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a> (foto ridotta, ritagliata e con neve aggiunta). Orari: pila.it. Stato: Skilife. Meteo: previsione Open-Meteo.</p>
+<p class="mute" id="p3dMsg">Piste e impianti in 3D: si ruota, si inclina e si ingrandisce con le dita; tocca una pista o un impianto per vederla da sola, con nome, quote e pendenza. Stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa {{MB}} MB.</p>
+<p class="mute" style="font-size:12px">Piste e impianti © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Rilievo: AWS Terrain Tiles; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. {{CREDITI3D}}</p>
 </div>
 <dialog id="p3dDlg" class="p3d" aria-label="Piantina 3D delle piste">
 <div class="p3d-top"><button type="button" id="p3dX" aria-label="Chiudi la piantina 3D">✕</button></div>
@@ -150,12 +150,30 @@ def fonte_piantina(c):
             + uff + '  </ul></div>\n')
 
 
+def peso3d(c):
+    """MB scaricati aprendo la 3D (file della cartella 3d/ piu' gli script comuni), senza compressione."""
+    d = c["cartella"] + "/" + c["piantina3d"]
+    f = [d + n for n in ("scena.json", "terreno.json", "alberi.json", "dettagli.json", "orari.json", "satellite.jpg", "zona-sci.jpg")]
+    f += ["vendor/three-0.187.0.js", "comune/piantina3d.js", "comune/oggetti3d.js", "comune/dettagli3d.js"]
+    return f"{sum(os.path.getsize(n) for n in f if os.path.exists(n)) / 1e6:.1f}".replace(".", ",")
+
+
+def crediti3d(c):
+    """Fonti di foto, orari e stato: prese dalla scena, diverse per ogni comprensorio."""
+    with open(c["cartella"] + "/" + c["piantina3d"] + "scena.json", encoding="utf-8") as f:
+        sito = json.load(f)["sito"]
+    foto = e(sito["foto"]).replace("CC BY 4.0", '<a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a>')
+    stato = sito["crediti"].split(" · ")[-1]
+    nota = "" if "neve aggiunta" in foto else " (ridotte, ritagliate, con neve aggiunta)"
+    return f"Foto: {foto}{nota}. {e(stato)}. Meteo: previsione Open-Meteo."
+
+
 def piantina3d(c):
     """Pulsante e finestra della piantina 3D (solo se il comprensorio ha i dati in cartella/3d/)."""
     d = c.get("piantina3d")
     if not d or not os.path.exists(c["cartella"] + "/" + d + "scena.json"):
         return ""
-    return PIANTINA3D.replace('data-dir="3d/"', f'data-dir="{e(d)}"').replace('src="3d/anteprima.jpg"', f'src="{e(d)}anteprima.jpg"')
+    return PIANTINA3D.replace("{{MB}}", peso3d(c)).replace("{{CREDITI3D}}", crediti3d(c)).replace('data-dir="3d/"', f'data-dir="{e(d)}"').replace('src="3d/anteprima.jpg"', f'src="{e(d)}anteprima.jpg"')
 
 
 def piantina2d(c):
