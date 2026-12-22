@@ -183,7 +183,7 @@ async function creaVista(dlg, dir) {
   }));
   scene.add(cielo);
 
-  // --- terreno: foto Sentinel-2 con neve in quota, luce calcolata qui ---
+  // --- terreno: Ortofoto VdA 2024 (più dettagliata sulla zona sci) con neve in quota, luce calcolata qui ---
   const pos = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2);
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const k = j * nx + i;
@@ -202,14 +202,22 @@ async function creaVista(dlg, dir) {
   gTer.computeVertexNormals();
   const texSat = await new Promise((res, rej) => new T.TextureLoader().load(dir + 'satellite.jpg', res, undefined, () => rej(new Error('foto satellitare mancante'))));
   texSat.colorSpace = T.SRGBColorSpace; texSat.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  // foto più dettagliata (circa 2 m) solo sulla zona sci; se manca resta la foto di tutto il terreno
+  const zr = scena.terreno && Array.isArray(scena.terreno.zonaSci) && scena.terreno.zonaSci.length === 4 && scena.terreno.zonaSci.every(Number.isFinite) ? scena.terreno.zonaSci : null;
+  const texZona = zr ? await new Promise(res => new T.TextureLoader().load(dir + 'zona-sci.jpg', res, undefined, () => res(null))) : null;
+  if (texZona) { texZona.colorSpace = T.SRGBColorSpace; texZona.anisotropy = texSat.anisotropy; }
   const uTer = { uMap: { value: texSat }, uSole: { value: new T.Vector3(0.3, 0.8, -0.5).normalize() }, uColSole: { value: C('#ffffff') }, uAmb: { value: C('#8090a8') },
-                 uNeve: { value: 1 }, uSpento: { value: 0 }, uNotte: { value: 0 } };
+                 uNeve: { value: 1 }, uSpento: { value: 0 }, uNotte: { value: 0 },
+                 uZona: { value: texZona || texSat }, uZR: { value: (texZona ? zr : [0, 0, 1, 1]).slice() }, uConZona: { value: texZona ? 1 : 0 } };
   const mTer = new T.ShaderMaterial({ uniforms: uTer,
-    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying float vH; void main(){ vUv = uv; vN = normal; vH = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D uMap; uniform vec3 uSole; uniform vec3 uColSole; uniform vec3 uAmb; uniform float uNeve; uniform float uSpento; uniform float uNotte;
-      varying vec2 vUv; varying vec3 vN; varying float vH;
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying float vH; varying vec2 vXZ; void main(){ vUv = uv; vN = normal; vH = position.y; vXZ = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D uMap; uniform sampler2D uZona; uniform vec4 uZR; uniform float uConZona; uniform vec3 uSole; uniform vec3 uColSole; uniform vec3 uAmb; uniform float uNeve; uniform float uSpento; uniform float uNotte;
+      varying vec2 vUv; varying vec3 vN; varying float vH; varying vec2 vXZ;
       void main(){
         vec3 c = texture2D(uMap, vUv).rgb; vec3 n = normalize(vN);
+        vec2 zuv = (vXZ - uZR.xy) / (uZR.zw - uZR.xy);
+        float dentro = uConZona * smoothstep(0.0, 0.03, min(min(zuv.x, 1.0 - zuv.x), min(zuv.y, 1.0 - zuv.y)));
+        if (dentro > 0.0) c = mix(c, texture2D(uZona, vec2(zuv.x, 1.0 - zuv.y)).rgb, dentro);
         float lum = dot(c, vec3(0.299,0.587,0.114));
         c = clamp(mix(vec3(lum), c, 1.45), 0.0, 1.0);            // colori della foto più vivi
         float verde = smoothstep(0.0, 0.025, c.g - max(c.r, c.b * 0.9));
@@ -253,7 +261,7 @@ async function creaVista(dlg, dir) {
   let alberi = null, nAlb = 0; const albM = [];
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
-    nAlb = Math.min(70000, a.length / 3);
+    nAlb = Math.min(80000, a.length / 3);
     if (nAlb) {
       const g = new T.ConeGeometry(4.2, 16, 5); g.translate(0, 8, 0);
       const col = [], p = g.attributes.position;
@@ -263,7 +271,7 @@ async function creaVista(dlg, dir) {
       alberi = new T.InstancedMesh(g, new T.MeshLambertMaterial({ vertexColors: true }), nAlb);
       const d = new T.Object3D();
       for (let k = 0; k < nAlb; k++) {
-        const x = x0 + a[k * 3] / 10, z = z0 + a[k * 3 + 1] / 10, s = a[k * 3 + 2] / 100;
+        const x = x0 + a[k * 3] / 4, z = z0 + a[k * 3 + 1] / 4, s = a[k * 3 + 2] / 100; // posizioni in quarti di metro
         d.position.set(x, quota(x, z) - 1, z); d.rotation.set(0, k, 0); d.scale.set(s, s * (0.9 + (k % 5) * 0.06), s); d.updateMatrix();
         alberi.setMatrixAt(k, d.matrix); albM.push([x, z, d.matrix.clone()]);
         alberi.setColorAt(k, VERDI[(k * 7919) % VERDI.length]);
@@ -394,16 +402,70 @@ async function creaVista(dlg, dir) {
   // le seggiole seguono lo zoom: zVei = fattore rispetto a S (più grandi da lontano, più piccole da vicino)
   let zVei = 1;
   const CALO = { seggiovia: 3.2 * S, telecabina: 5.2 * S, funivia: 7 * S, 'tapis roulant': 0 };
-  const box_ = (w, h, d, x, y, z) => { const g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
-  const asta = box_(0.12, 3, 0.12, 0, -1.5, 0);
+  // geometrie con colori per vertice (un solo materiale per impianto, così lo stato aperto/chiuso cambia solo l'opacità)
+  const tinta = (g, hex) => { const c = C(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; };
+  const box_ = (w, h, d, x, y, z, col = '#ffffff') => { const g = new T.BoxGeometry(w, h, d); g.translate(x, y, z); return tinta(g, col); };
+  const cil = (r1, r2, h, seg, x, y, z, col, rx = 0, rz = 0) => { const g = new T.CylinderGeometry(r1, r2, h, seg); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z); return tinta(g, col); };
+  const unisci = l => T.mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g));
+  // seggiola a 4-6 posti: morsa sul cavo, braccio, seduta imbottita con schienale, barra di sicurezza e poggiapiedi
+  const FERRO = '#3b3946', SEDILE = '#5b4bd6', VETRO = '#1d2a3f', CABINA = '#f2c230', TETTO = '#e9e9ef';
+  const seggiola = unisci([
+    box_(0.35, 0.3, 0.5, 0, 0, 0, FERRO),                 // morsa
+    box_(0.1, 2.6, 0.1, 0, -1.4, 0, FERRO),               // braccio
+    box_(2.6, 0.1, 0.1, 0, -2.7, -0.05, FERRO),           // traversa
+    box_(2.6, 0.22, 0.85, 0, -3.1, 0.05, SEDILE),         // seduta
+    box_(2.6, 0.95, 0.14, 0, -2.6, -0.42, SEDILE),        // schienale
+    box_(0.08, 0.08, 0.9, -1.25, -3.0, 0.1, FERRO), box_(0.08, 0.08, 0.9, 1.25, -3.0, 0.1, FERRO), // braccioli
+    box_(2.4, 0.07, 0.07, 0, -2.25, 0.55, FERRO),         // barra di sicurezza
+    box_(0.07, 0.8, 0.07, -1.2, -2.6, 0.55, FERRO), box_(0.07, 0.8, 0.07, 1.2, -2.6, 0.55, FERRO),
+    box_(2.2, 0.07, 0.35, 0, -3.75, 0.55, FERRO)          // poggiapiedi
+  ]);
+  // cabina della telecabina (ovovia): morsa e carrello, braccio, tetto bombato, fascia di vetri, porte, fondo
+  const cabina = unisci([
+    box_(0.45, 0.35, 0.9, 0, 0, 0, FERRO),                // morsa e carrello
+    cil(0.12, 0.12, 0.6, 6, 0, 0.1, 0, FERRO, Math.PI / 2), // rulli
+    box_(0.12, 1.7, 0.12, 0, -0.95, -0.55, FERRO),        // braccio a "C"
+    box_(0.12, 0.12, 0.7, 0, -1.8, -0.25, FERRO),
+    box_(1.7, 0.12, 1.9, 0, -1.92, 0, TETTO),             // tetto
+    box_(1.95, 0.3, 2.05, 0, -2.15, 0, CABINA),           // cornice alta
+    box_(2.0, 1.15, 2.1, 0, -2.85, 0, VETRO),             // vetri tutto intorno
+    box_(0.08, 1.15, 2.12, 0, -2.85, 0, CABINA),          // montante centrale
+    box_(2.02, 1.15, 0.12, 0, -2.85, 0, CABINA),
+    box_(2.05, 0.75, 2.15, 0, -3.8, 0, CABINA),           // parte bassa
+    box_(1.7, 0.12, 1.8, 0, -4.22, 0, FERRO),             // fondo
+    box_(2.07, 0.06, 2.17, 0, -3.45, 0, '#c43d2f')        // riga colorata
+  ]);
   const GEO = {
-    seggiovia: T.mergeGeometries([asta, box_(2.4, 0.25, 0.9, 0, -3.1, 0), box_(2.4, 1.0, 0.15, 0, -2.6, -0.45)]).scale(S, S, S),
-    telecabina: T.mergeGeometries([asta, box_(2.0, 2.2, 2.0, 0, -4.1, 0)]).scale(S, S, S),
-    funivia: T.mergeGeometries([box_(0.2, 4, 0.2, 0, -2, 0), box_(3.5, 3, 6.5, 0, -5.5, 0)]).scale(S, S, S),
-    'tapis roulant': box_(1.2, 0.5, 1.2, 0, 0.25, 0)
+    seggiovia: seggiola.scale(S, S, S),
+    telecabina: cabina.scale(S, S, S),
+    funivia: unisci([box_(0.2, 4, 0.2, 0, -2, 0, FERRO), box_(3.5, 3, 6.5, 0, -5.5, 0, CABINA)]).scale(S, S, S),
+    'tapis roulant': box_(1.2, 0.5, 1.2, 0, 0.25, 0, '#8a8f99')
   };
-  const geoPilone = new T.BoxGeometry(1.1 * S, 1, 1.1 * S); geoPilone.translate(0, 0.5, 0);
-  const geoStaz = new T.BoxGeometry(7 * S, 4 * S, 11 * S); geoStaz.translate(0, 2 * S, 0);
+  // pilone: fusto rastremato (altezza 1, scalato) + testa con traversa e rulliere (non scalata)
+  const geoPilone = cil(0.55 * S / 2, 0.8 * S / 2, 1, 8, 0, 0.5, 0, '#cfd2da');
+  const testaPilone = (off, tipo) => unisci([
+    box_(off * 2 + 2.5, 0.9, 1.0, 0, -1.6, 0, '#cfd2da'),           // traversa
+    box_(1.2, 1.2, 1.2, 0, -1.0, 0, '#cfd2da'),
+    box_(1.0, 0.7, tipo === 'telecabina' ? 7 : 5, -off, -0.35, 0, '#4a4855'), box_(1.0, 0.7, tipo === 'telecabina' ? 7 : 5, off, -0.35, 0, '#4a4855'), // rulliere
+    box_(off * 2 + 2.5, 0.12, 0.6, 0, -0.95, 0.7, '#f2c230'),         // passerella
+  ]);
+  // stazione: basamento, vetrate, tetto a falde, puleggia (bullwheel) sotto la tettoia
+  const geoStazione = (tipo, hp, off) => {
+    const big = tipo === 'telecabina', L = big ? 34 : 22, Wd = off * 2 + (big ? 16 : 10), Hb = big ? 13 : 9, R = off + 1.6;
+    const falda = (sgn) => { const g = new T.BoxGeometry(Wd / 2 + 2, 0.8, L * 0.6 + 2); g.rotateZ(sgn * 0.32); g.translate(sgn * Wd / 4, Hb + 2.6, -L * 0.2); return tinta(g, '#9a3b2c'); };
+    const col = (x, z) => box_(1.2, hp - Hb + 1, 1.2, x, Hb + (hp - Hb) / 2, z, '#a9adb8');
+    return unisci([
+      box_(Wd, 3, L, 0, 1.5, 0, '#b8b3a7'),                                    // basamento in pietra
+      box_(Wd - 1, Hb - 3, L * 0.6, 0, 3 + (Hb - 3) / 2, -L * 0.2, '#e8e2d4'),  // edificio (biglietteria, motori)
+      box_(Wd - 0.6, 2.2, L * 0.5, 0, Hb - 2.4, -L * 0.2, VETRO),               // vetrate
+      falda(1), falda(-1),
+      box_(Wd, 1.0, 12, 0, 3.4, L * 0.25, '#8c8f99'),                          // banchina d'imbarco
+      col(-R - 1, -R), col(R + 1, -R), col(-R - 1, R), col(R + 1, R),           // portale della puleggia
+      box_(2 * R + 4, 1.4, 2 * R + 3, 0, hp + 1.8, 0, '#cfd2da'),              // copertura della puleggia
+      cil(R, R, 1.0, 24, 0, hp, 0, '#5c5a66'),                                  // puleggia
+      box_(2 * R + 2, 0.5, 1.0, 0, hp - 1.2, -R, '#f2c230'), box_(2 * R + 2, 0.5, 1.0, 0, hp - 1.2, R, '#f2c230') // guide
+    ]);
+  };
   const VIOLA = C('#b98cff'), GRIGIO = C('#8b8b98'), GIALLO = C('#ffd84a');
   const orariMap = new Map();
   const stag = orari && orari.stagione;
@@ -434,18 +496,22 @@ async function creaVista(dlg, dir) {
     const cavoZoom = z => { segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc * z, rc * z, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); }); cavi.instanceMatrix.needsUpdate = true; };
     cavoZoom(1);
     gr.add(cavi);
-    const mVei = new T.MeshLambertMaterial({ color: tipo === 'seggiovia' ? C('#3a3550') : GIALLO, transparent: true });
+    const mVei = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
     const n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
     const vei = new T.InstancedMesh(GEO[tipo], mVei, n); gr.add(vei);
-    const mStr = new T.MeshLambertMaterial({ color: C('#d9d9e3'), transparent: true });
+    const mStr = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
     const piloni = pts.slice(1, -1);
     if (piloni.length && tipo !== 'tapis roulant') {
-      const pil = new T.InstancedMesh(geoPilone, mStr, piloni.length);
-      piloni.forEach((p, k) => { const g = quota(p.x, p.z); dummy.position.set(p.x, g, p.z); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, p.y - g, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix); });
-      gr.add(pil);
+      const pil = new T.InstancedMesh(geoPilone, mStr, piloni.length), testa = new T.InstancedMesh(testaPilone(off, tipo), mStr, piloni.length);
+      piloni.forEach((p, k) => {
+        const g = quota(p.x, p.z), a = pts[k], b = pts[k + 2], r = Math.atan2(b.x - a.x, b.z - a.z);
+        dummy.position.set(p.x, g, p.z); dummy.rotation.set(0, r, 0); dummy.scale.set(1, p.y - g, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix);
+        dummy.position.set(p.x, p.y, p.z); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); testa.setMatrixAt(k, dummy.matrix);
+      });
+      gr.add(pil, testa);
     }
     if (tipo !== 'tapis roulant') {
-      const staz = new T.InstancedMesh(geoStaz, new T.MeshLambertMaterial({ color: C('#ece4d4'), transparent: true }), 2);
+      const staz = new T.InstancedMesh(geoStazione(tipo, hp, off), new T.MeshLambertMaterial({ vertexColors: true, transparent: true }), 2);
       [pts[0], pts[pts.length - 1]].forEach((p, k) => {
         const q2 = pts[k ? pts.length - 2 : 1];
         dummy.position.set(p.x, quota(p.x, p.z) - 2, p.z); dummy.scale.set(1, 1, 1); dummy.rotation.set(0, Math.atan2(q2.x - p.x, q2.z - p.z), 0); dummy.updateMatrix(); staz.setMatrixAt(k, dummy.matrix);
@@ -882,8 +948,8 @@ async function creaVista(dlg, dir) {
     if (!forza && zUlt && Math.abs(d / zUlt - 1) < 0.06) return;
     zUlt = d;
     uZoom.value = Math.min(1.8, Math.max(0.35, d / 2800));
-    zVei = Math.min(2.6, Math.max(0.3, d / 1700));
-    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.5, d / 2000))); posiziona(im, im.tUlt || 0); }
+    zVei = Math.min(2.6, Math.max(0.5, d / 1700));
+    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.22, d / 2000))); posiziona(im, im.tUlt || 0); }
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);
@@ -962,10 +1028,10 @@ function costruisciUI(dlg) {
   const lista = el('div', 'p3d-lista');
   const piede = el('div', 'p3d-barra p3d-piede'); const somma = el('span', 'p3d-somma'); const vista = el('button', 'p3d-btn', 'Vista da valle'); vista.type = 'button';
   piede.append(somma, vista);
-  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto EOxCloudless 2023 by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2023), CC BY-NC-SA 4.0 · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite.');
+  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta, CC BY 4.0 (ridotta, ritagliata, con neve aggiunta) · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite.');
   cass.append(maniglia, barra, lista, piede, crediti);
   const carico = el('div', 'p3d-carico', 'Caricamento di Pila…');
-  const mini = el('div', 'p3d-mini', '© OpenStreetMap · EU-DEM · EOxCloudless 2023 (EOX, Copernicus) CC BY-NC-SA');
+  const mini = el('div', 'p3d-mini', '© OpenStreetMap · EU-DEM · Ortofoto 2024 Regione autonoma Valle d\'Aosta CC BY 4.0');
   area.append(canvas, testa, meteo, scheda, aiuto, mini, cass, carico);
   const cassetto = aperto => { cass.classList.toggle('aperto', aperto); apri.textContent = aperto ? 'Chiudi ▾' : 'Elenco ▴'; apri.setAttribute('aria-expanded', String(aperto)); };
   apri.addEventListener('click', () => cassetto(!cass.classList.contains('aperto')));

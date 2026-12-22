@@ -91,7 +91,7 @@ for w in ways:
 # località
 LUOGHI = [('Aosta 579 m', 45.7350, 7.3190), ('Pila 1.800 m', 45.6735, 7.3115), ('Couis 2.700 m', 45.6449, 7.2914), ('Platta de Grevon', 45.6330, 7.2775)]
 scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro.',
-         'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1},
+         'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [-2100, -1200, 2200, 3100]},  # rettangolo di zona-sci.jpg (Ortofoto VdA 2024)
          'piste': piste, 'impianti': imp,
          'ufficiali': [{'n': k, 'nome': v[0], 'colore': COLORE[v[1]]} for k, v in UFF.items()],
          'luoghi': [{'nome': n, 'x': round((lo - LON0) * KX), 'z': round(-(la - LAT0) * KY)} for n, la, lo in LUOGHI]}

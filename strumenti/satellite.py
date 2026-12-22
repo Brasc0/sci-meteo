@@ -1,4 +1,4 @@
-"""Scarica Sentinel-2 cloudless (EOX) e ricampiona sulla griglia del terreno (stessa proiezione locale di piantina3d.py)."""
+"""NON PIÙ USATO dal 22/12/2026: ora satellite.jpg viene dall'Ortofoto VdA 2024 (vedi README). Scaricava Sentinel-2 cloudless (EOX) e ricampiona sulla griglia del terreno (stessa proiezione locale di piantina3d.py)."""
 import math, sys, io, os, urllib.request
 import numpy as np
 from PIL import Image
