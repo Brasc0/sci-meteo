@@ -848,7 +848,7 @@ async function creaVista(dlg, dir) {
       const tt = el('div'); tt.append(el('h3', null, r.nome), el('div', 'p3d-mt', r.tipo)); hd.append(bd, tt); S_.append(x, hd);
       stat('Quota', mt(r.y)); if (r.pista) { stat('Pista più vicina', `${r.pista.n} ${r.pista.nome}`); stat('Distanza', '~' + Math.max(10, Math.round(r.dist / 10) * 10) + ' m'); }
       S_.append(dl); if (r.orari) righe.push('Orari secondo pila.it (letti il ' + det.data + '): ' + r.orari + '.');
-      righe.push('Posizione da OpenStreetMap. ' + (r.orari ? 'Potrebbero cambiare: conferma con il locale.' : 'Orari non pubblicati: chiedi al locale.'));
+      righe.push('Posizione da OpenStreetMap. ' + (r.orari ? 'Potrebbero cambiare: conferma con il locale.' : 'Orari non trovati su pila.it: chiedi al locale.'));
     } else {
       const tr = tronchi(s.o), im = tr[0];
       const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
@@ -884,7 +884,9 @@ async function creaVista(dlg, dir) {
     const r = canvas.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
     const scr = (X, Y, Z) => { v3.set(X, Y, Z).project(camera); if (v3.z > 1) return Infinity; return Math.hypot((v3.x + 1) / 2 * r.width - x, (1 - v3.y) / 2 * r.height - y); };
     let best = null, bd = 24;
-    for (const r of det.rifugi) { if (!r.targa.visible) continue; const d = Math.min(scr(r.x, r.y + 6, r.z), scr(r.x, r.y + 20, r.z) - 14) - 8; if (d < bd) { bd = d; best = { k: 'r', o: r }; } }
+    const nx = x / r.width * 2 - 1, ny = 1 - y / r.height * 2, colto = det.rifugi.find(q => q.riq && nx > q.riq[0] && nx < q.riq[1] && ny > q.riq[2] && ny < q.riq[3]); // tocco sul nome
+    if (colto) return { k: 'r', o: colto };
+    for (const r of det.rifugi) { if (!r.targa.visible) continue; const d = scr(r.x, r.y + 6, r.z) - 8; if (d < bd) { bd = d; best = { k: 'r', o: r }; } }
     if (best) return best;
     for (const im of impianti) { if (!im.gr.visible) continue; for (let k = 0; k < im.pts.length - 1; k++) for (let f = 0; f <= 1; f += 0.1) { const a = im.pts[k], b = im.pts[k + 1]; const d = scr(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f) - 4; if (d < bd) { bd = d; best = { k: 'i', o: im.nome }; } } }
     for (const g of piste) { if (!g.gr.visible) continue; for (const v of g.pts) { const d = scr(v[0], quota(v[0], v[1]) + 3, v[1]) + (g.racc ? 8 : 0); if (d < bd) { bd = d; best = { k: 'p', o: g }; } } }

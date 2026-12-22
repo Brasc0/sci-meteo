@@ -219,7 +219,20 @@ export function creaDettagli({ T, C, scene, quota, piste, FORME, etichetta, colo
     vivo: () => attivi && dist < 5200 && ((gente.length > 0 && sci.visible) || (gattiVivi && mezzi.length > 0)),
     distanza(d_) { dist = d_; larg = Math.min(1.8, Math.max(0.35, d_ / 2800)); // stessa regola di zoomScala
       scala = Math.min(10, Math.max(3, d_ / 300)); vicini.visible = d_ < 1900; },
-    targhe(camera, sel) { for (const r of rifugi) { const mio = sel && sel.k === 'r' && sel.o === r; r.targa.visible = mio || (!sel && camera.position.distanceTo(r.targa.position) < 2600); } },
+    // nomi dei locali: se due si coprono sullo schermo, il più lontano sale di una riga
+    targhe(camera, sel) {
+      const P = camera.projectionMatrix.elements, posti = [];
+      for (const r of rifugi) {
+        const mio = sel && sel.k === 'r' && sel.o === r; r.riq = null; r.lon = camera.position.distanceTo(r.targa.position);
+        r.targa.visible = mio || (!sel && r.lon < 2600); if (r.targa.visible) posti.push(r);
+      }
+      posti.sort((a, b) => a.lon - b.lon);
+      for (const r of posti) {
+        const v = o.position.copy(r.targa.position).project(camera), w = r.targa.scale.x * P[0] / 2, h = r.targa.scale.y * P[5]; let n = 0;
+        if (v.z < 1) while (n < 6) { const b = v.y + n * h * 1.08; if (!posti.some(q => q !== r && q.riq && v.x - w < q.riq[1] && v.x + w > q.riq[0] && b < q.riq[3] && b + h > q.riq[2])) { r.riq = [v.x - w, v.x + w, b, b + h]; break; } n++; }
+        r.targa.center.set(0.5, -n * 1.08);
+      }
+    },
     accendi(v) { attivi = !!v; }, accesi: () => attivi,
     dimezza() { if (quota1 <= 0.25) return false; quota1 /= 2; return true; }
   };
