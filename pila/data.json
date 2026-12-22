@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 17:58",
- "aggiornatoIso": "2026-12-22T17:58:03+01:00",
- "aggiornatoCompleto": "martedì 22/12, ore 17:58",
- "prossimo": "martedì 22/12, ore 18:12",
+ "aggiornato": "martedì 22/12, ore 18:51",
+ "aggiornatoIso": "2026-12-22T18:51:27+01:00",
+ "aggiornatoCompleto": "martedì 22/12, ore 18:51",
+ "prossimo": "martedì 22/12, ore 20:27",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,12 +12,12 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 11 su 15, piste 21 su 37 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 8:30, letto martedì 22/12, ore 17:58). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato; mercoledì 23 2 moderato.",
+ "sintesi": "Impianti aperti 11 su 15, piste 21 su 37 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 8:30, letto martedì 22/12, ore 18:51). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato; mercoledì 23 2 moderato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -6,
@@ -26,8 +26,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1500 m",
-   "zeroOre": "17-18",
+   "zero": "1400-1500 m",
+   "zeroOre": "dalle 18 alle 6",
    "raffiche": 9,
    "tendenza": false,
    "fasce": [
@@ -48,16 +48,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -4,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -326,14 +326,14 @@
    "oggiDaAdesso": false,
    "codice": 3,
    "min": -1,
-   "max": 6,
+   "max": 8,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1900-3000 m",
+   "zero": "2800-3000 m",
    "zeroOre": "6-18",
-   "raffiche": 37,
+   "raffiche": 28,
    "tendenza": true,
    "fasce": [
     {
@@ -347,7 +347,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 4,
-     "tMedia": 5,
+     "tMedia": 6,
      "codice": 1
     },
     {
@@ -361,8 +361,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 8,
-     "tMedia": 2,
-     "codice": 3
+     "tMedia": 7,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -375,7 +375,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": -1,
+     "tMedia": 1,
      "codice": 3
     }
    ]
@@ -386,15 +386,15 @@
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": 0,
-   "max": 5,
+   "min": -1,
+   "max": 4,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2300-2900 m",
+   "zero": "2100-3100 m",
    "zeroOre": "6-18",
-   "raffiche": 19,
+   "raffiche": 24,
    "tendenza": true,
    "fasce": [
     {
@@ -408,7 +408,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 7,
-     "tMedia": 0,
+     "tMedia": -1,
      "codice": 1
     },
     {
@@ -422,8 +422,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 3,
-     "tMedia": 4,
-     "codice": 3
+     "tMedia": 3,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -436,23 +436,23 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 1,
-     "tMedia": 1,
+     "tMedia": 2,
      "codice": 3
     }
    ]
   }
  ],
- "meteoOra": "martedì 22/12, ore 17:58",
+ "meteoOra": "martedì 22/12, ore 18:51",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -13,
-   "max": -5,
+   "max": -6,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -479,16 +479,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 2,
-     "tMedia": -5,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "martedì 22/12, ore 17:58",
+ "meteoEcmwfOra": "martedì 22/12, ore 18:51",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -4,
@@ -888,8 +888,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1600 m",
-   "zeroOre": "17-18",
+   "zero": "1600-1700 m",
+   "zeroOre": "dalle 18 alle 6",
    "raffiche": 23,
    "tendenza": false,
    "fasce": [
@@ -910,16 +910,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -4,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "martedì 22/12, ore 17:58",
+ "meteoCh2Ora": "martedì 22/12, ore 18:51",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -11,
-   "max": -5,
+   "max": -6,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1280,16 +1280,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": null,
      "probabilita": null,
-     "tMedia": -5,
-     "codice": 3
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "martedì 22/12, ore 17:58",
+ "meteoYrOra": "martedì 22/12, ore 18:51",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1706,7 +1706,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-23/2026-12-23-IT-23.json"
   }
  ],
- "valangheOra": "martedì 22/12, ore 17:58",
+ "valangheOra": "martedì 22/12, ore 18:51",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Martedì 22 Dicembre 2026 alle 10:11",
@@ -1793,7 +1793,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "martedì 22/12, ore 17:58",
+ "cfvdaOra": "martedì 22/12, ore 18:51",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1847,8 +1847,8 @@
   "aggiornatoFonte": "martedì 22/12, ore 8:30",
   "aggiornatoFonteIso": "2026-12-22T08:30+01:00",
   "ultimaOraFonteIso": "2026-12-22T08:30+01:00",
-  "letto": "martedì 22/12, ore 17:58",
-  "lettoIso": "2026-12-22T17:58+01:00",
+  "letto": "martedì 22/12, ore 18:51",
+  "lettoIso": "2026-12-22T18:51+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-22",
@@ -1900,12 +1900,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "martedì 22/12, ore 8:30",
    "aggiornatoFonteIso": "2026-12-22T08:30+01:00",
-   "letto": "martedì 22/12, ore 17:58",
-   "lettoIso": "2026-12-22T17:58+01:00"
+   "letto": "martedì 22/12, ore 18:51",
+   "lettoIso": "2026-12-22T18:51+01:00"
   },
   "serale": null
  },
- "impiantiOra": "martedì 22/12, ore 17:58",
+ "impiantiOra": "martedì 22/12, ore 18:51",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
