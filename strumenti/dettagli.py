@@ -26,22 +26,21 @@ def anello(p, tol=1.0):
     q = p.simplify(tol)
     return [[round(x, 1), round(z, 1)] for x, z in list(q.exterior.coords)[:-1]]
 
-# locali: nome attuale su pila.it, punto OSM (da spostare sull'edificio), orari solo se pubblicati su pila.it (la pagina non indica sempre la stagione)
-PILA = 'https://pila.it/en/hotel/'
+# locali: nome attuale su pila.it, punto OSM (da spostare sull'edificio), orari, chi li pubblica, pagina propria del locale (None se non trovata)
 LOCALI = [
-    ('Alpenwood', 'rifugio', 1445, 502, 'tutti i giorni 9:00-16:30', 'alpenwood-pila'),  # in OSM ancora "La Baraka", sostituita a dicembre 2025
-    ('Hermitage', 'rifugio', 284, 467, None, 'hermitage'),
-    ('La Châtelaine', 'rifugio', 728, 978, None, 'la-chatelaine'),
-    ('Lo Baoutson', 'rifugio', -965, 1153, None, 'lo-baoutson'),
-    ('Société Anonyme de Consommation', 'rifugio', 767, 1295, None, 'societe-anonyme-de-consommation'),
-    ('Stella di Pila', 'ristorante', 365, 2925, 'tutti i giorni 9:00-16:00', 'panoramic-bistrot'),
-    ('Trattoria dei Maestri', 'ristorante', 311, -253, None, 'trattoria-dei-maestri'),
-    ('Vecchio Suisse', 'ristorante', 399, -241, None, 'vecchio-suisse'),
+    ('Alpenwood', 'rifugio', 1445, 502, 'tutti i giorni 9:00-16:30; cena mercoledì e sabato, salita in gatto delle nevi', 'pila.it', 'https://www.alpenwoodpila.it/'),  # in OSM ancora "La Baraka", sostituita a dicembre 2025
+    ('Hermitage', 'rifugio', 284, 467, 'in inverno 11:30-16:00, chiuso la sera', 'lovevda.it (stagione non indicata)', 'https://www.facebook.com/p/Hermitage-Pila-100030791426835/'),
+    ('La Châtelaine', 'rifugio', 728, 978, None, None, 'https://www.facebook.com/p/La-Chatelaine-Pila-61554499494111/'),
+    ('Lo Baoutson', 'rifugio', -965, 1153, '12:00-15:00', 'lovevda.it (stagione non indicata)', 'https://www.lobaoutson.com/'),
+    ('Société Anonyme de Consommation', 'rifugio', 767, 1295, 'pranzo 12:00-16:00; cena 19:00-22:00 giovedì e sabato, ogni sera dal 26/12 al 9/1', 'lovevda.it (orari, stagione non indicata) e pila.it (sere)', 'https://www.ristorantesociete.it/'),
+    ('Stella di Pila', 'ristorante', 365, 2925, 'tutti i giorni 9:00-16:00', 'sito del locale', 'https://stelladi.pila.it/'),
+    ('Trattoria dei Maestri', 'ristorante', 311, -253, 'pranzo 12:00-14:30; cena 19:30-21:00', 'lovevda.it (stagione non indicata)', 'https://www.instagram.com/trattoria.dei.maestri/'),
+    ('Vecchio Suisse', 'ristorante', 399, -241, None, None, None),
     # senza punto in OSM: posizione dal numero civico (indirizzo su pila.it, civico in OSM)
-    ('La Maison de Jean', 'ristorante', 379.4, -236.4, None, 'la-maison-de-jean'),  # Fraz. Pila 87, stesso edificio del Vecchio Suisse
-    ('Chalet du Soleil', 'ristorante', 387, -222, 'inverno: tutti i giorni 8:45-17:30', 'chalet-du-soleil'),  # Grand Gorraz 89
-    ('Yeti', 'ristorante', 352, -964, 'pranzo tutti i giorni 11:30-14:30; cena da giovedì a domenica e festivi 19:30-21:00', 'yeti-restaurant'),
-    ('Ristoro Chamolé', 'bar', 326, -1131, None, 'ristoro-chamole'),
+    ('La Maison de Jean', 'ristorante', 379.4, -236.4, 'tutti i giorni 8:00-19:00', 'sito del locale', 'https://www.lamaisondejeancom.com/'),  # Fraz. Pila 87, stesso edificio del Vecchio Suisse
+    ('Chalet du Soleil', 'ristorante', 387, -222, 'in inverno tutti i giorni 8:45-17:30', 'pila.it', 'https://www.facebook.com/chaletdusoleilpila/'),  # Grand Gorraz 89
+    ('Yeti', 'ristorante', 352, -964, 'pranzo tutti i giorni 11:30-14:30; cena da giovedì a domenica 19:30-21:00', 'sito del locale', 'https://yetipila.it/'),
+    ('Ristoro Chamolé', 'bar', 326, -1131, None, None, None),
 ]
 # coperture a livello del terreno, coperte d'erba o ghiaia nell'ortofoto: come edifici alti sarebbero sbagliate
 INTERRATI = {'1549144690', '1549144755'}
@@ -52,11 +51,11 @@ for mem, g in rel.values():
         grezzi += [(poligono(vie[m][0]), g) for m, ruolo in mem if ruolo != 'inner' and m in vie]
 grezzi = [(p, g) for p, g in grezzi if p is not None and ZONA[0] < p.centroid.x < ZONA[2] and ZONA[1] < p.centroid.y < ZONA[3]]
 rifugi, dei_locali = [], set()
-for nome, tipo, x, z, orari, pag in LOCALI:
+for nome, tipo, x, z, orari, fonte_orari, pag in LOCALI:
     k = min(range(len(grezzi)), key=lambda i: grezzi[i][0].distance(Point(x, z))); p = grezzi[k][0]
     dist = p.distance(Point(x, z)); assert dist < 12, (nome, dist)
     q = Point(x, z) if k in dei_locali else p.representative_point(); dei_locali.add(k)  # secondo locale nello stesso edificio: resta sul civico
-    rifugi.append({'nome': nome, 'tipo': tipo, 'x': round(q.x, 1), 'z': round(q.y, 1), 'orari': orari, 'pagina': PILA + pag + '/'})
+    rifugi.append({'nome': nome, 'tipo': tipo, 'x': round(q.x, 1), 'z': round(q.y, 1), 'orari': orari, 'fonteOrari': fonte_orari, 'pagina': pag})
 Image.MAX_IMAGE_PIXELS = None
 foto = Image.open(FOTO).convert('RGB'); M = foto.width / ((t['nx'] - 1) * t['cella'])
 def tetto(p):
@@ -90,7 +89,7 @@ for r, g in vie.values():
         p = poligono(r)
         if p and ZONA[0] < p.centroid.x < ZONA[2] and ZONA[1] < p.centroid.y < ZONA[3]: parcheggi.append({'nome': g.get('name'), 'p': anello(p)})
 cannoni = sorted([round(x, 1), round(z, 1)] for x, z, g in nodi.values() if g.get('man_made') == 'snow_cannon')
-out = {'fonte': 'OpenStreetMap contributors (ODbL); tetti: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta (CC BY 4.0); nomi e orari dei locali: pila.it',
+out = {'fonte': 'OpenStreetMap contributors (ODbL); tetti: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta (CC BY 4.0); nomi dei locali: pila.it; orari: vedi fonteOrari',
        'data': '2026-12-22', 'rifugi': rifugi, 'laghi': laghi, 'edifici': edifici, 'parcheggi': parcheggi, 'cannoni': cannoni, 'stellaDiPila': stella}
 json.dump(out, open(D + '/dettagli.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('rifugi', len(rifugi), 'laghi', len(laghi), 'edifici', len(edifici), 'altezza da OSM', veri, 'stimata', len(edifici) - veri, 'parcheggi', len(parcheggi), 'cannoni', len(cannoni), 'punti stella', len(stella or []))
