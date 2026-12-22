@@ -16,6 +16,9 @@ CELL = 36.0
 width, depth = (E - W) * KX, (N - S) * KY
 nx, nz = int(width // CELL) + 1, int(depth // CELL) + 1
 x0, z0 = -(nx - 1) * CELL / 2, -(nz - 1) * CELL / 2
+# taglio delle montagne dietro la cresta (lato Cogne): le piste finiscono a z = 2937, la cresta arriva a z = 3330; Aosta resta intera
+Z_TAGLIO = 3690
+nz = int((Z_TAGLIO - z0) // CELL) + 1
 xs = x0 + np.arange(nx) * CELL; zs = z0 + np.arange(nz) * CELL
 LO, LA = np.meshgrid(LON0 + xs / KX, LAT0 - zs / KY)
 H = dem.sample(LA, LO)
@@ -89,8 +92,8 @@ for w in ways:
     imp.append({'nome': nome, 'osm': t.get('name'), 'tipo': TIPO[a], 'posti': int(t['aerialway:occupancy']) if t.get('aerialway:occupancy', '').isdigit() else None,
                 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
 # località
-LUOGHI = [('Aosta 579 m', 45.7350, 7.3190), ('Pila 1.800 m', 45.6735, 7.3115), ('Couis 2.700 m', 45.6449, 7.2914), ('Platta de Grevon', 45.6330, 7.2775)]
-scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro.',
+LUOGHI = [('Aosta 579 m', 45.7319, 7.3192), ('Pila 1.800 m', 45.6884, 7.3110), ('Couis 2', 45.6575, 7.3015), ('Platta de Grevon 2.700 m', 45.6538, 7.3118)]
+scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro del terreno prima del taglio a sud.',
          'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [-2100, -1200, 2200, 3100]},  # rettangolo di zona-sci.jpg (Ortofoto VdA 2024)
          'piste': piste, 'impianti': imp,
          'ufficiali': [{'n': k, 'nome': v[0], 'colore': COLORE[v[1]]} for k, v in UFF.items()],

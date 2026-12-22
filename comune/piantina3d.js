@@ -929,7 +929,7 @@ async function creaVista(dlg, dir) {
       if (volo.k >= 1) volo = null;
     }
     const mosso = controls.update();
-    const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(-z0, t.z));
+    const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(z0 + (nz - 1) * cella, t.z));
     if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
     cielo.position.copy(camera.position);
     zoomScala();
