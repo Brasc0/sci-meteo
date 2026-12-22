@@ -18,7 +18,7 @@ const dentroPoli = (p, x, z) => { let r = false; for (let i = 0, j = p.length - 
 // dove NON disegnare alberi: laghi, parcheggi ed edifici, con 4 m di margine
 export function occupato(grezzo) {
   const d = grezzo && typeof grezzo === 'object' ? grezzo : {}, M = 4;
-  const l = [...poligoni(d.laghi, 60), ...poligoni(d.parcheggi, 80), ...poligoni(d.edifici, 900), ...poligoni([{ p: d.stellaDiPila }], 1)].map(({ p }) => { const X = p.map(q => q[0]), Z = p.map(q => q[1]); return [Math.min(...X) - M, Math.max(...X) + M, Math.min(...Z) - M, Math.max(...Z) + M, p]; });
+  const l = [...poligoni(d.laghi, 200), ...poligoni(d.parcheggi, 80), ...poligoni(d.edifici, 900), ...poligoni([{ p: d.stellaDiPila }], 1)].map(({ p }) => { const X = p.map(q => q[0]), Z = p.map(q => q[1]); return [Math.min(...X) - M, Math.max(...X) + M, Math.min(...Z) - M, Math.max(...Z) + M, p]; });
   return (x, z) => l.some(([a, b, c, e, p]) => x > a && x < b && z > c && z < e && [[0, 0], [M, 0], [-M, 0], [0, M], [0, -M]].some(([i, j]) => dentroPoli(p, x + i, z + j)));
 }
 
@@ -61,7 +61,7 @@ export function creaDettagli({ T, C, scene, quota, piste, FORME, etichetta, colo
   }
 
   // --- laghi (d'inverno ghiacciati) e parcheggi ---
-  const laghi = poligoni(d.laghi, 60), parcheggi = poligoni(d.parcheggi, 80), edifici = poligoni(d.edifici, 900);
+  const laghi = poligoni(d.laghi, 200), parcheggi = poligoni(d.parcheggi, 80), edifici = poligoni(d.edifici, 900);
   const teli = [];
   for (const l of laghi) {
     const cx = l.p.reduce((s, q) => s + q[0], 0) / l.p.length, cz = l.p.reduce((s, q) => s + q[1], 0) / l.p.length;

@@ -255,6 +255,7 @@ async function creaVista(dlg, dir) {
         base = mix(base, c * vec3(0.8, 1.25, 0.85) * 1.5, bosco);     // bosco verde scuro
         base = mix(base, bianco, neve);
         vec3 luce = uAmb + uColSole * max(dot(n, uSole), 0.0);
+        luce = min(luce, 0.85) + max(luce - 0.85, 0.0) * 0.3;      // versanti in pieno sole: la neve non si brucia, il rilievo resta leggibile
         vec3 col = base * luce;
         col = mix(col, col * vec3(0.55,0.62,0.85), uNotte);
         float g = dot(col, vec3(0.33)); col = mix(col, vec3(g) * 0.55, uSpento * 0.8);
