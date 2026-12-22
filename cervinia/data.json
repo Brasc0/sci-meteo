@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 16:55",
- "aggiornatoIso": "2026-12-22T16:55:45+01:00",
- "aggiornatoCompleto": "martedì 22/12, ore 16:55",
- "prossimo": "martedì 22/12, ore 17:12",
+ "aggiornato": "martedì 22/12, ore 17:58",
+ "aggiornatoIso": "2026-12-22T17:58:03+01:00",
+ "aggiornatoCompleto": "martedì 22/12, ore 17:58",
+ "prossimo": "martedì 22/12, ore 18:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,12 +12,12 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 21 su 23, piste 49 su 73 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 13:52, letto martedì 22/12, ore 16:55). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato.",
+ "sintesi": "Impianti aperti in giornata 21 su 23, piste 49 su 73 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 13:52, letto martedì 22/12, ore 16:55). Chiusura serale segnata dalla fonte: martedì 22/12, ore 16:58. Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato; mercoledì 23 2 moderato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -8,
@@ -26,9 +26,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1900-2000 m",
-   "zeroOre": "16-18",
-   "raffiche": 26,
+   "zero": "2000 m",
+   "zeroOre": "17-18",
+   "raffiche": 21,
    "tendenza": false,
    "fasce": [
     {
@@ -49,15 +49,15 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -8,
-     "codice": 1
+     "tMedia": -7,
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -81,15 +81,15 @@
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 85,
-   "min": -5,
-   "max": -3,
-   "neveCm": 0.8,
+   "min": -6,
+   "max": -2,
+   "neveCm": 0.4,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "2100-2200 m",
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "zero": "2100-2300 m",
    "zeroOre": "6-18",
-   "raffiche": 98,
+   "raffiche": 100,
    "tendenza": false,
    "fasce": [
     {
@@ -127,11 +127,11 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.8,
+     "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 33,
-     "tMedia": -4,
+     "tMedia": -3,
      "codice": 85
     }
    ]
@@ -141,16 +141,16 @@
    "data": "2026-12-24",
    "finestra": "dalle 6 di giovedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
-   "min": -3,
+   "codice": 85,
+   "min": -2,
    "max": -1,
-   "neveCm": 0.5,
+   "neveCm": 0.6,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: neve debole",
-   "zero": "2300-2600 m",
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "zero": "2300-2500 m",
    "zeroOre": "6-18",
-   "raffiche": 109,
+   "raffiche": 112,
    "tendenza": false,
    "fasce": [
     {
@@ -160,12 +160,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.3,
+     "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 25,
-     "tMedia": -3,
-     "codice": 71
+     "tMedia": -2,
+     "codice": 85
     },
     {
      "nome": "Pomeriggio",
@@ -179,7 +179,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 26,
      "tMedia": -1,
-     "codice": 0
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -346,7 +346,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 14,
+     "probabilita": 9,
      "tMedia": 1,
      "codice": 1
     },
@@ -360,7 +360,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 25,
+     "probabilita": 17,
      "tMedia": -2,
      "codice": 3
     },
@@ -374,7 +374,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 22,
+     "probabilita": 17,
      "tMedia": -3,
      "codice": 3
     }
@@ -407,7 +407,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 14,
+     "probabilita": 9,
      "tMedia": 0,
      "codice": 0
     },
@@ -421,7 +421,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 13,
+     "probabilita": 3,
      "tMedia": 2,
      "codice": 3
     },
@@ -435,24 +435,24 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 11,
+     "probabilita": 3,
      "tMedia": 1,
      "codice": 3
     }
    ]
   }
  ],
- "meteoOra": "martedì 22/12, ore 16:55",
+ "meteoOra": "martedì 22/12, ore 17:58",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -18,
-   "max": -8,
+   "max": -10,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -9,
+     "tMedia": -10,
      "codice": 45
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "martedì 22/12, ore 16:55",
+ "meteoEcmwfOra": "martedì 22/12, ore 17:58",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -7,
@@ -888,8 +888,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2000-2100 m",
-   "zeroOre": "16-18",
+   "zero": "2100 m",
+   "zeroOre": "17-18",
    "raffiche": 45,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "martedì 22/12, ore 16:55",
+ "meteoCh2Ora": "martedì 22/12, ore 17:58",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Martedì 22",
    "data": "2026-12-22",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -16,
-   "max": -9,
+   "max": -10,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1281,9 +1281,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "martedì 22/12, ore 16:55",
+ "meteoYrOra": "martedì 22/12, ore 17:58",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1689,9 +1689,22 @@
     "Valtournenche"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-22/2026-12-22-IT-23.json"
+  },
+  {
+   "giorno": "Mercoledì 23",
+   "data": "2026-12-23",
+   "max": 2,
+   "dettaglio": "1 debole sotto il limite del bosco; 2 moderato sopra il limite del bosco",
+   "pubblicato": "martedì 22/12, ore 17:00",
+   "validoFino": "giovedì 24/12, ore 0:00",
+   "zoneNelBollettino": [
+    "Cervinia e Alta Valpelline",
+    "Valtournenche"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2026-12-23/2026-12-23-IT-23.json"
   }
  ],
- "valangheOra": "martedì 22/12, ore 16:55",
+ "valangheOra": "martedì 22/12, ore 17:58",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Martedì 22 Dicembre 2026 alle 10:11",
@@ -1778,7 +1791,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "martedì 22/12, ore 16:55",
+ "cfvdaOra": "martedì 22/12, ore 17:58",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1847,7 +1860,7 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "martedì 22/12, ore 13:52",
   "aggiornatoFonteIso": "2026-12-22T13:52+01:00",
-  "ultimaOraFonteIso": "2026-12-22T13:52+01:00",
+  "ultimaOraFonteIso": "2026-12-22T16:58+01:00",
   "letto": "martedì 22/12, ore 16:55",
   "lettoIso": "2026-12-22T16:55+01:00",
   "vecchio": false,
@@ -1965,9 +1978,92 @@
    "letto": "martedì 22/12, ore 16:55",
    "lettoIso": "2026-12-22T16:55+01:00"
   },
-  "serale": null
+  "serale": {
+   "aperti": 1,
+   "ora": "martedì 22/12, ore 16:58",
+   "oraIso": "2026-12-22T16:58+01:00",
+   "letto": "martedì 22/12, ore 17:58",
+   "lettoIso": "2026-12-22T17:58+01:00",
+   "listaAperti": [
+    "T - PLAN MAISON - LAGHI CIME BIANCHE"
+   ],
+   "pisteChiuse": [
+    "ALPE GIOMEIN2",
+    "GRANR-PREDEVE",
+    "MURO EUROPA",
+    "VENTINA CIELO",
+    "BABY CRETAZ",
+    "CIELO ALTO - CERVINIA (16)",
+    "CIELO ALTO - CERVINIA (16BI)",
+    "CRETAZ",
+    "CIELO ALTO 1",
+    "CIELO ALTO 2",
+    "PANCHERON",
+    "PANCHERON 2",
+    "24 TER",
+    "ROCCE NERE 1",
+    "ROCCE NERE 2",
+    "ROCCE BIANCHE",
+    "P.TORR-P.D.VEA",
+    "P VEAU-PIROV",
+    "PIROV-CERVI",
+    "CRETAZ V - PLAN TORRETTE",
+    "RACCORDO CIELO ALTO - BARDONEY",
+    "VENTINA-COL C",
+    "GRAN SOMETTA 1",
+    "GRAN SOMETTA 3",
+    "GRAN SOMETTA 2",
+    "GASPARD",
+    "FALLINIERE",
+    "PLAN TORRETTE",
+    "BONTADINI 2",
+    "FORNET 2",
+    "PANCHERON - CERVINIA",
+    "NERA CERVINO",
+    "PLAIN MAISON - PANCHERON",
+    "VALLONE",
+    "TEODULO-BONTADINI",
+    "FORNET 1",
+    "PLAN MAIS.1",
+    "GRAN ROC",
+    "PLATEAU ROSA' - TEODULO",
+    "THEOD-PLAN M",
+    "VENTINA - CIME BIANCHE LAGHI",
+    "VENTINA GOIL",
+    "VENTINA BAR",
+    "SNOWPARK",
+    "VENTINA GHIAC",
+    "COPPA DEL MONDO",
+    "BABY VIELLE 1",
+    "BABY VIELLE 2",
+    "MORENE FURGG",
+    "Valtournenche: R BLANCHE",
+    "Valtournenche: DU COL",
+    "Valtournenche: GRAN SOMETTA",
+    "Valtournenche: GRAN LAGO",
+    "Valtournenche: TUNNEL",
+    "Valtournenche: E NOUSSAN",
+    "Valtournenche: SIGARI",
+    "Valtournenche: GRAN COLLET",
+    "Valtournenche: PARCO GIOCHI",
+    "Valtournenche: CHATEAU",
+    "Valtournenche: TRECAR",
+    "Valtournenche: CAMPETTO",
+    "Valtournenche: SKI CROSS",
+    "Valtournenche: CROTS",
+    "Valtournenche: MOTTA",
+    "Valtournenche: CANESTRINI",
+    "Valtournenche: CANESTRINI BIS",
+    "Valtournenche: CANALINO",
+    "Valtournenche: 100 FONTAINE",
+    "Valtournenche: ROISETTE",
+    "Valtournenche: BECCA D'ARAN",
+    "Valtournenche: SALETTE",
+    "Valtournenche: BARACON"
+   ]
+  }
  },
- "impiantiOra": "martedì 22/12, ore 16:55",
+ "impiantiOra": "martedì 22/12, ore 17:58",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
