@@ -1,0 +1,153 @@
+"""terreno.json e scena.json della piantina 3D per i comprensori diversi da Pila (a mano, NON nel workflow; Pila: piantina3d.py).
+Uso: python3 strumenti/scena3d.py CARTELLA_OSM cervinia|alagna|bormio|san-domenico ...
+CARTELLA_OSM = mappe/altri-comprensori del progetto (osm/*.json da api.openstreetmap.org, ODbL; elenchi piste ufficiali sl-*.json e uff-*.json).
+Rilievo: AWS Terrain Tiles (Terrarium, z14). Coordinate in metri dal centro del riquadro: x est, z sud."""
+import base64, json, math, os, re, sys, unicodedata
+import numpy as np
+import dem
+
+COL = {'blue': 'blu', 'red': 'rossa', 'black': 'nera', 'novice': 'blu', 'easy': 'blu', 'intermediate': 'rossa', 'advanced': 'nera', 'expert': 'nera'}
+TIPO = {'gondola': 'telecabina', 'chair_lift': 'seggiovia', 'cable_car': 'funivia', 'magic_carpet': 'tapis roulant', 'platter': 'sciovia', 't-bar': 'sciovia', 'drag_lift': 'sciovia'}
+CR = ("Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo: AWS Terrain Tiles (Copernicus EU-DEM e altre fonti pubbliche)")
+
+# impianti: (nome mostrato, nome in data.json o None se la fonte non lo dà, vie OSM)
+AREE = {
+ 'cervinia': dict(titolo='CERVINIA 3D', nome='Cervinia', riq=(45.870, 45.990, 7.585, 7.755), cella=50, osm=['cervinia2'], uff=['sl-cervinia'], zona=(45.875, 7.615, 45.965, 7.725),
+  vista=[-6900, 3300, 4300], alza=2650, luoghi=[('Breuil-Cervinia', 45.9341, 7.6336), ('Plan Maison', 45.9407, 7.6541), ('Plateau Rosa', 45.9345, 7.7077), ('Cime Bianche Laghi', 45.9301, 7.6802), ('Valtournenche', 45.8882, 7.6240), ('Cervino 4.478 m', 45.9764, 7.6586)],
+  impianti=[('Breuil - Plan Maison (A)', 'A - BREUIL - PLAN MAISON', [114942017]), ('Breuil - Plan Maison II (B)', 'B - BREUIL - PLAN MAISON II', [22341548]), ('Baby La Vieille', 'B - LA VIEILLE', [29999098]),
+   ('Pancheron (C)', 'C - PANCHERON', [49885289]), ('Cretaz (E)', 'E - CRETAZ', [22341549]), ('Laghi Cime Bianche - Plateau Rosa (F)', "F - LAGHI CIME BIANCHE - PLATEAU ROSA'", [22341544]), ('Cielo Alto (G)', 'G - CIELO ALTO', [50249647]),
+   ('Campetto (H)', 'H - CAMPETTO', [29997875]), ('Plan Maison (N)', 'N - PLAN MAISON', [22341545]), ('Fornet (O)', 'O - FORNET', [22341546]), ('Bontadini (P)', 'P - BONTADINI', [22341547]), ('Tappeto Plan Maison', 'PLAN-MAISON - PLAN-MAISON', [322784409]),
+   ('Plan Maison - Laghi Cime Bianche (T)', 'T - PLAN MAISON - LAGHI CIME BIANCHE', [322784212]), ('Tappeto Cretaz', 'T-CAMPETTO - TAPPETO CAMPETTO', [49884628]), ('Lago Goillet (Z)', 'Z - LAGO GOILLET', [102661014]),
+   ('Salette (Valtournenche)', None, [30833737]), ('Motta (Valtournenche)', None, [30833738]), ("Becca d'Aran (Valtournenche)", None, [93487599]), ('Bec Carré (Valtournenche)', None, [30833739]), ('Du Col (Valtournenche)', None, [30833740]), ('Gran Sometta (Valtournenche)', None, [30833742])]),
+ 'alagna': dict(titolo='MONTEROSA 3D', nome='Alagna e Monterosa Ski', riq=(45.800, 45.945, 7.690, 7.965), cella=60, osm=['monterosa2'], uff=['sl-alagna', 'sl-gressoney', 'sl-champoluc'], zona=(45.822, 7.722, 45.893, 7.948),
+  vista=[600, 5200, 12500], alza=2100, luoghi=[('Alagna', 45.8533, 7.9351), ('Passo dei Salati', 45.8780, 7.8695), ('Stafal', 45.8579, 7.8120), ('Gressoney-La-Trinité', 45.8319, 7.8233), ('Champoluc', 45.8366, 7.7315), ('Frachey', 45.8547, 7.7335), ('Colle Bettaforca', 45.8698, 7.7807), ('Monte Rosa', 45.9369, 7.8668)],
+  impianti=[('Alagna - Pianalunga', 'Alagna: ALAGNA-PIANALUNGA', [33053558]), ('Pianalunga - Cimalegna - Salati', 'Alagna: PIANALUNGA-CIMALEGNA-SALAT', [33053519]), ('Cimalegna - Passo dei Salati', 'Alagna: CIMALEGNA-SALATI', [552160243]),
+   ('Pianalunga - Bocchetta', 'Alagna: PIANALUNGA-BOCCHETTA', [59410312]), ('Tapis roulant Pianalunga', 'Alagna: TAPIS ROULANT PIANALUNGA', [913828374]), ('Wold 2', 'Alagna: WOLD 2', [322717863]), ('Tapis roulant Wold', 'Alagna: TAPIS ROULANT WOLD', [914671414]),
+   ("Stafal - Sant'Anna", 'Gressoney: STAFAL-SANTANNA', [33120843]), ("Sant'Anna - Colle Bettaforca", 'Gressoney: SANTANNA-BETTAFORCA', [33120858]), ("Tapis roulant Sant'Anna 1", 'Gressoney: TAPIS ROULANT SANTANNA 1', [1094470238]), ("Tapis roulant Sant'Anna 2", 'Gressoney: TAPIS ROULANT SANTANNA 2', [1094470361]),
+   ('Moos', 'Gressoney: MOOS', [1314725376]), ('Stafal - Gabiet', 'Gressoney: STAFAL-GABIET', [34131067]), ('Gabiet - Lago', 'Gressoney: GABIET-LAGO', [33053561]), ('Gabiet - Passo dei Salati', 'Gressoney: GABIET-PASSO DEI SALATI', [33053550]),
+   ('Bedemie - Seehorn', 'Gressoney: BEDEMIE-SEEHORN', [33202442]), ('Punta Jolanda', 'Gressoney: PUNTA JOLANDA', [33053610]), ('Passo dei Salati - Indren', 'Gressoney: PASSO DEI SALATI-INDREN', [68733921]),
+   ('Champoluc - Crest', 'Champoluc: CHAMPOLUC-CREST', [648887133]), ('Crest - Alpe Ostafa III', 'Champoluc: CREST-ALPE OSTAFA III', [33053598]), ('Alpe Ostafa - Colle Sarezza II', 'Champoluc: ALPE OSTAFA-COLLE SAREZZA II', [33053522]), ('Fontaney 1', 'Champoluc: FONTANEY 1', [322745420]), ('Fontaney 2', 'Champoluc: FONTANEY 2', [322745419]),
+   ('Lago Ciarcerio - Belvedere', 'Champoluc: LAGO CIARCERIO-ALPE BELVEDERE', [33053530, 1547961889]), ('Frachey - Alpe Ciarcerio', 'Champoluc: FRACHEY-ALPE CIARCERIO', 'funicolare'), ('Tapis roulant Alpe Ciarcerio', 'Champoluc: ALPE CIARCERIO', [322721709]), ('Alpe Mandria', 'Champoluc: ALPE MANDRIA', [33119968]), ('Bettaforca', 'Champoluc: BETTAFORCA', [51988856])]),
+ 'bormio': dict(titolo='BORMIO 3D', nome='Bormio', riq=(46.395, 46.485, 10.335, 10.455), cella=36, osm=['bormio2'], uff=['uff-bormio'], zona=(46.415, 10.365, 46.470, 10.425),
+  vista=[-900, 2300, -5600], alza=1950, luoghi=[('Bormio', 46.4640, 10.3710), ('Bormio 2000', 46.4442, 10.3882), ('Cima Bianca 3000', 46.4205, 10.4110), ('Ciuk', 46.4536, 10.3877)],
+  impianti=[('Bormio - Bormio 2000', 'Bormio - Bormio 2000 (cabinovia)', [32471905]), ('Bormio 2000 - Cima Bianca', 'Bormio 2000 - Cima Bianca (funivia)', [32487407]), ('Bormio 2000 - Cimino', 'Bormio 2000 - Cimino (seggiovia 4 posti)', [32471907]), ('Pian dei Larici', 'Pian dei Larici (seggiovia 3 posti)', [99016135]),
+   ('Valbella - 3000', 'Valbella - 3000 (seggiovia 4 posti)', [32488148]), ('Ciuk - Laghetti', 'Ciuk - Laghetti (seggiovia 4 posti)', [32488156]), ('Scoiattoli 1', 'Scoiattoli 1 (sciovia)', [157911588]), ('Scoiattoli 2', 'Scoiattoli 2 (sciovia)', [157911587]),
+   ('The Jungle', 'The Jungle (sciovia)', [322899859]), ('Marmotta', 'Marmotta (tappeto)', [322899641]), ('Gipeto', 'Gipeto (tappeto)', [322899642]), ('Lepre Bianca', 'Lepre Bianca (tappeto)', [322899224])]),
+ 'san-domenico': dict(titolo='SAN DOMENICO 3D', nome='San Domenico', riq=(46.235, 46.290, 8.155, 8.250), cella=30, osm=['sandomenico2'], uff=['uff-san-domenico'], zona=(46.245, 8.180, 46.277, 8.228),
+  vista=[-3700, 2000, 2700], alza=1850, luoghi=[('San Domenico', 46.2495, 8.1882), ('Alpe Ciamporino', 46.2605, 8.1942), ('Dosso', 46.2626, 8.2178), ('Bondolero', 46.2721, 8.2169)],
+  impianti=[('San Domenico - Alpe Ciamporino', 'San Domenico – Alpe Ciamporino', [299978772]), ('Ciamporino', 'Ciamporino', [299978768]), ('Ciamporino - Dosso', 'Ciamporino – Dosso', [299978770]), ('Bondolero', 'Bondolero', [299978771]), ('Tappeto 1', 'Tappeto 1', [299978769]), ('Tappeto 2', 'Tappeto 2', [912728655])]),
+}
+R = sys.argv[1]
+carica = lambda n: json.load(open(os.path.join(R, n + '.json')))
+
+def bello(s):
+    """MAIUSCOLO della fonte -> Maiuscole Normali."""
+    t = re.sub(r"[^\W\d_]+", lambda m: m.group(0).capitalize(), s.lower())
+    return re.sub(r'\b(De|Dei|Del|Della|Delle|Di|La|Il)\b', lambda m: m.group(0).lower() if m.start() else m.group(0), t)
+
+for ID in sys.argv[2:]:
+    A = AREE[ID]; S, N, W, E = A['riq']; LAT0, LON0 = (S + N) / 2, (W + E) / 2; KX, KY = 111320 * math.cos(math.radians(LAT0)), 111320; CELL = float(A['cella'])
+    nx, nz = int((E - W) * KX // CELL) + 1, int((N - S) * KY // CELL) + 1; x0, z0 = -(nx - 1) * CELL / 2, -(nz - 1) * CELL / 2
+    LO, LA = np.meshgrid(LON0 + (x0 + np.arange(nx) * CELL) / KX, LAT0 - (z0 + np.arange(nz) * CELL) / KY); H = dem.sample(LA, LO)
+    OUT = ID + '/3d'; os.makedirs(OUT, exist_ok=True)
+    json.dump({'_nota': 'Uint16 little-endian in base64 (vedi strumenti/).', 'dati': base64.b64encode(np.clip(np.round(H * 10), 0, 65535).astype('<u2').tobytes()).decode()}, open(OUT + '/terreno.json', 'w'))
+    xz = lambda la, lo: ((lo - LON0) * KX, -(la - LAT0) * KY)
+    def alt(x, z):
+        i, j = (x - x0) / CELL, (z - z0) / CELL; a, b = min(nx - 2, max(0, int(i))), min(nz - 2, max(0, int(j))); f, g = i - a, j - b
+        return (H[b, a] * (1 - f) + H[b, a + 1] * f) * (1 - g) + (H[b + 1, a] * (1 - f) + H[b + 1, a + 1] * f) * g
+    def dens(c, passo=12.0):
+        o = [c[0]]
+        for a, b in zip(c, c[1:]):
+            k = max(1, int(math.dist(a, b) // passo)); o += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(1, k + 1)]
+        return [[round(x, 1), round(z, 1)] for x, z in o]
+    EL = {(e['type'], e['id']): e for f in A['osm'] for e in carica('osm/' + f)['elements']}
+    punti = lambda w: [EL['node', n] for n in w['nodes'] if ('node', n) in EL]
+    UFF = {}
+    for f in A['uff']:
+        pre = {'sl-alagna': 'Alagna: ', 'sl-gressoney': 'Gressoney: ', 'sl-champoluc': 'Champoluc: '}.get(f, '')
+        for k, v in carica(f).items():
+            if k == 'Skia' or k == 'SB' and not v[1]: continue
+            UFF[k] = {'n': k, 'nome': v[0] if ID in ('bormio', 'san-domenico') else bello(v[0]), 'colore': COL.get(v[1], 'raccordo'), 'chiave': (k + ' ' + v[0]) if ID == 'bormio' else pre + v[0]}
+    if ID == 'alagna': UFF['G3b'] = {'n': 'G3b', 'sigla': 'G3', 'nome': 'Jolanda parte bassa', 'colore': 'rossa', 'chiave': 'Gressoney: JOLANDA parte bassa'}
+    if ID == 'san-domenico':
+        for u in UFF.values(): u['sigla'] = ''
+    CFG = carica('cfg-' + ID); regole = CFG.get('assegna')
+    confine = [(s[i], s[i + 1]) for s in (carica('osm/border-cervinia') if ID == 'cervinia' else []) for i in range(len(s) - 1)]
+    def italia(la, lo):
+        return not confine or sum(1 for a, b in confine if (a[1] > lo) != (b[1] > lo) and a[0] + (lo - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) > la) % 2 == 1
+
+    def ufficiale(w, t, nome, ref, la):
+        """Numero dell'elenco ufficiale, o None se non riconoscibile con sicurezza."""
+        if regole:
+            for r in regole:
+                if (r.get('ref') is None or r['ref'] == ref) and (r.get('nome') is None or re.search(r['nome'], nome, re.I)): return r['uff'][0]
+            return None
+        if ID == 'alagna':
+            if ref == 'G3' and w['id'] == 33202040: return 'G3b'
+            k = 'B8' if ref == 'B8-B9' else ref
+            return k if k in UFF else None
+        if la < 45.918: return None  # Valtournenche: numeri uguali a quelli di Cervinia ma piste diverse
+        k = re.split(r'\s*/\s*', ref)[0]
+        k = {'24bis': '24BI', '29bis': '29B', '3bis': '3B', '5bis': '5BIS', '6bis': '6B', '8bis': '8B', '9bis': '9B', '5a': '5A', '17': '16'}.get(k, k)
+        if k == '7': k = '7A'  # su OSM è la "Ventina Ghiacciaio"
+        return k if k in UFF else None
+
+    piste, visti = [], set()
+    for (ty, _), w in EL.items():
+        t = w.get('tags', {})
+        if ty != 'way' or t.get('piste:type') != 'downhill' or t.get('area') == 'yes' or t.get('piste:difficulty') == 'freeride': continue
+        q = punti(w)
+        if len(q) < 2: continue
+        la, lo = sum(p['lat'] for p in q) / len(q), sum(p['lon'] for p in q) / len(q); b = CFG['bbox']
+        nome = (t.get('piste:name') or t.get('name') or '').strip(); ref = (t.get('piste:ref') or t.get('ref') or '').strip()
+        if not (b[0] <= la <= b[2] and b[1] <= lo <= b[3]) or not italia(la, lo) or re.search('bikepark|progetto|stillgelegt|Matterhorn|Grenz|Furggsattel|Theodulgl|Gandegg', nome, re.I) or (ID == 'cervinia' and re.match(r'(7[1-9]|8\d)', ref)): continue
+        c = dens([xz(p['lat'], p['lon']) for p in q])
+        if alt(*c[0]) < alt(*c[-1]): c.reverse()
+        k = ufficiale(w, t, nome, ref, la); col = COL.get(t.get('piste:difficulty'), 'rossa')
+        pezzi = [(k, c)]
+        if ID == 'bormio' and ref == 'C3':  # un solo tracciato OSM per C2 (sopra 2408 m) e C3 (sotto), quote dell'elenco ufficiale
+            i = next((i for i, p in enumerate(c) if alt(*p) < 2408), len(c)); pezzi = [(k, c[max(0, i - 1):] if j else c[:i]) for j, k in enumerate(('C2', 'C3'))]
+        for k, c in pezzi:
+            if len(c) < 2: continue
+            if k:
+                u = UFF[k]; visti.add(k); p = dict(u, p=c)
+                if p['colore'] == 'raccordo': p['colore'] = col
+                if ID in ('cervinia', 'alagna') and nome and k not in ('B2', 'B8', 'G3', 'G3b', '16'): p['nome'] = re.sub(r'\s*\(.*\)$', '', nome)
+            elif nome:  # tracciato con nome OSM che l'elenco ufficiale non ha o non permette di riconoscere: disegnato, senza stato
+                p = {'n': ('VT ' if ID == 'cervinia' and la < 45.918 else 'OSM ') + (ref + ' ' if ref else '') + nome, 'sigla': ref, 'nome': nome + (' (Valtournenche)' if ID == 'cervinia' and la < 45.918 else ''), 'colore': col, 'chiave': None, 'p': c}
+            else: p = {'n': None, 'nome': 'Raccordo', 'colore': 'raccordo', 'p': c}
+            piste.append(p)
+    # stesso numero = stesso nome (quello del tratto più lungo)
+    for k in {p['n'] for p in piste if p['n']}:
+        g = [p for p in piste if p['n'] == k]; m = max(g, key=lambda p: len(p['p']))
+        for p in g: p['nome'], p['colore'] = m['nome'], m['colore']
+
+    imp = []
+    for nome, chiave, vie in A['impianti']:
+        if vie == 'funicolare':
+            q = {n['id']: n for (ty, _), w in EL.items() if ty == 'way' and w.get('tags', {}).get('railway') == 'funicular' for n in punti(w)}
+            q = sorted(q.values(), key=lambda n: n['lon']); t = {}; tipo = 'funicolare'
+        else:
+            w = EL['way', vie[0]]; t = w['tags']; q = punti(w); tipo = TIPO[t['aerialway']]
+            for v in vie[1:]:
+                r = punti(EL['way', v]); q = (r[::-1] + q[1:]) if r[0]['id'] == q[0]['id'] else (q + r[1:])
+        c = [xz(p['lat'], p['lon']) for p in q]
+        if alt(*c[0]) > alt(*c[-1]): c.reverse()
+        if tipo in ('sciovia', 'funicolare'): c = dens(c, 60.0 if tipo == 'sciovia' else 25.0)  # sostegni non sempre su OSM
+        occ = t.get('aerialway:occupancy', '')
+        imp.append({'nome': nome, 'chiave': chiave, 'osm': t.get('name'), 'tipo': tipo, 'posti': int(occ) if occ.isdigit() else None, 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
+    a, b = xz(A['zona'][2], A['zona'][1]), xz(A['zona'][0], A['zona'][3])
+    scena = {'_nota': 'Generato da strumenti/scena3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Metri: x est, z sud, origine al centro del riquadro.',
+             'sito': {'titolo': A['titolo'], 'nome': A['nome'], 'lat': round(LAT0, 3), 'lon': round(LON0, 3), 'vista': A['vista'], 'quotaVista': A['alza'], 'crediti': CR, 'foto': None,
+                      'luoghi': [dict(zip(('nome', 'x', 'z'), (n, *map(round, xz(la, lo))))) for n, la, lo in A['luoghi']]},
+             'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [round(a[0]), round(a[1]), round(b[0]), round(b[1])]},
+             'piste': piste, 'impianti': imp, 'ufficiali': list(UFF.values())}
+    vecchia = OUT + '/scena.json'
+    if os.path.exists(vecchia):  # zonaSci e attribuzione della foto li decide ortofoto.py
+        v = json.load(open(vecchia)); scena['terreno']['zonaSci'] = v['terreno']['zonaSci']; scena['sito']['foto'] = v['sito'].get('foto')
+    json.dump(scena, open(vecchia, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(f'== {ID}: griglia {nx}x{nz}, quote {H.min():.0f}-{H.max():.0f}, {len(piste)} tratti, disegnate {len(visti)}/{len(UFF)}, senza stato {len({p["n"] for p in piste if p["n"] and not p.get("chiave")})}, impianti {len(imp)}')
+    print('   mancano:', sorted(set(UFF) - visti))
+    D = json.load(open(ID + '/data.json'))['impianti']; nomi = set(D['listaAperti'] + D['listaChiusi'])
+    print('   impianti della fonte non disegnati:', sorted(nomi - {i['chiave'] for i in imp}), '| chiavi sconosciute:', sorted({i['chiave'] for i in imp if i['chiave']} - nomi))
+    print('   piste chiuse non in elenco:', sorted(set(D['pisteChiuse']) - {u['chiave'] for u in UFF.values()}))
