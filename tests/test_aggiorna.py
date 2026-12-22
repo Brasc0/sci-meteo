@@ -4,6 +4,7 @@
 import json
 import os
 import random
+import re
 import sys
 import unittest
 from datetime import datetime, timedelta
@@ -245,6 +246,60 @@ class DatiGenerati(unittest.TestCase):
                     if g.get("zero") and "-" in g["zero"]:
                         a, b = g["zero"].split(" ")[0].split("-")
                         self.assertNotEqual(a, b, "zero termico con minimo e massimo uguali")
+
+
+class SoloImpianti(unittest.TestCase):
+    IMP = {"fonte": "Skilife", "aperti": 9, "totale": 10, "piste": {"aperte": 12, "totale": 20}, "telecabinaAperta": None,
+           "aggiornatoFonte": "x", "aggiornatoFonteIso": "2026-12-22T08:30+01:00", "letto": "y"}
+
+    def prova(self, impianti):
+        c = {"id": "prova", "cartella": "prova", "skilife": "prova"}
+        prima = {"aggiornato": "a", "meteo": [{"data": "2026-12-22"}], "meteoOra": "ore 6:20", "meteoErrore": None,
+                 "valanghe": [{"giorno": "Martedì 22", "max": 2}], "valangheOra": "ore 6:20",
+                 "impianti": dict(self.IMP, aperti=1), "impiantiOra": "ieri", "impiantiErrore": None}
+        scritti = {}
+        orig = A.impianti, A.leggi_dati, A.scrivi_dati
+        A.impianti, A.leggi_dati = impianti, lambda c: json.loads(json.dumps(prima))
+        A.scrivi_dati = lambda c, d: scritti.update(d)
+        try:
+            A.aggiorna_solo_impianti(c)
+        finally:
+            A.impianti, A.leggi_dati, A.scrivi_dati = orig
+        for k in ("meteo", "meteoOra", "meteoErrore", "valanghe", "valangheOra"):
+            self.assertEqual(scritti[k], prima[k], k)
+        self.assertEqual(scritti["aggiornatoCompleto"], "ore 6:20")
+        self.assertEqual(scritti["aggiornato"], A.fmt_ora(A.NOW))
+        return scritti
+
+    def test_cambia_solo_gli_impianti(self):
+        d = self.prova(lambda c: self.IMP)
+        self.assertEqual(d["impianti"]["aperti"], 9)
+        self.assertIsNone(d["impiantiErrore"])
+        self.assertIn("9 su 10", d["sintesi"])
+
+    def test_fonte_giu_tiene_il_dato_precedente(self):
+        def giu(c):
+            raise RuntimeError("giù")
+        d = self.prova(giu)
+        self.assertEqual(d["impianti"]["aperti"], 1)
+        self.assertEqual(d["impiantiOra"], "ieri")
+        self.assertIn("ieri", d["impiantiErrore"])
+
+
+class Orari(unittest.TestCase):
+    def test_cron_uguali_agli_orari(self):
+        with open(".github/workflows/aggiorna.yml", encoding="utf-8") as f:
+            testo = f.read()
+        cron = re.findall(r'- cron: "([\d,]+) ([\d-]+) \* \* \*"\n\s+timezone: "Europe/Rome"', testo)
+        self.assertEqual(len(cron), testo.count("cron:"))
+        veloci, completi = [], []
+        for minuti, ore in cron:
+            a, _, b = ore.partition("-")
+            orari = [(h, int(m)) for h in range(int(a), int(b or a) + 1) for m in minuti.split(",")]
+            solo = f"github.event.schedule == '{minuti} {ore} * * *'" in testo
+            (veloci if solo else completi).extend(orari)
+        self.assertEqual(sorted(veloci), sorted(A.ORARI_IMPIANTI))
+        self.assertEqual(sorted(completi), sorted(A.ORARI_COMPLETI))
 
 
 if __name__ == "__main__":

@@ -9,6 +9,14 @@ const dec=v=>v==null?'n.d.':(v===0?'0':v.toFixed(1).replace('.',','));
 const oggiIso=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Rome'});
 const ora=iso=>new Date(iso).toLocaleTimeString('it',{timeZone:'Europe/Rome',hour:'numeric',minute:'2-digit'});
 const giornoIso=iso=>new Date(iso).toLocaleDateString('sv',{timeZone:'Europe/Rome'});
+// Dato impianti non di oggi (ora italiana, calcolato quando si apre la pagina): non va letto come una chiusura.
+// Se la fonte non dà l'ora del dato si può dire solo quando la pagina l'ha letto, non di quando è il dato.
+const attesa=(datoIso,lettoIso)=>{
+  const iso=datoIso||lettoIso;if(!iso||giornoIso(iso)>=oggiIso())return '';
+  const ieri=new Date(Date.parse(oggiIso())-864e5).toISOString().slice(0,10);
+  const g=giornoIso(iso),[,m,gg]=g.split('-');
+  return `${datoIso?'Dato':'Letto'} ${g===ieri?'di ieri':(datoIso?'del ':'il ')+gg+'/'+m}, in attesa di aggiornamento`.replace('Letto di ieri','Letto ieri');
+};
 // Ora del dato impianti: separa l'ora del dato (se la fonte la dà) dall'ora in cui la pagina l'ha letto.
 const oraImpianti=(i)=>{
   if(!i)return '';
@@ -46,13 +54,16 @@ const icona=(c,notte)=>{
 };
 const nonCaricato=()=>{for(const id of ['days','val','avvisi'])if($(id))$(id).innerHTML='<div class="day mute">Dati non caricati.</div>';};
 fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  $('upd').textContent='Pagina aggiornata '+d.aggiornato+' · prossimo aggiornamento: '+d.prossimo;
+  const soloImp=d.aggiornatoCompleto&&d.aggiornatoCompleto!==d.aggiornato;
+  $('upd').textContent=(soloImp?'Impianti aggiornati '+d.aggiornato+' · meteo e valanghe '+d.aggiornatoCompleto:'Pagina aggiornata '+d.aggiornato)+' · prossimo previsto: '+d.prossimo+', spesso con 30-60 minuti di ritardo';
   $('sint').textContent=d.sintesi;
   const i=d.impianti;
   if(i){
     $('imp').innerHTML=esc(i.aperti)+'<small> su '+esc(i.totale)+'</small>';
     $('impbar').style.width=pct(i.aperti,i.totale);
-    $('impnota').innerHTML=(i.vecchio?'<span class="inc">non di oggi</span>':'')+'Fonte '+esc(i.fonte||'Skilife')+': '+oraImpianti(i);
+    const att=attesa(i.aggiornatoFonteIso,i.lettoIso);
+    for(const id of ['imp','impbar','piste','pistebar','tele'])if($(id))$(id).classList.toggle('ieri',!!att);
+    $('impnota').innerHTML=(att?`<span class="attesa">${att}</span>`:'')+'Fonte '+esc(i.fonte||'Skilife')+': '+oraImpianti(i);
     $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
     $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
     $('suolo').textContent=i.neveSuoloTesto||(i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'Non indicata da '+(i.fonte||'la fonte'));
@@ -62,7 +73,7 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     $('pc').textContent=i.pisteChiuse.join(', ')||'Nessuna';
     if($('srcImp'))$('srcImp').innerHTML=(i.aggiornatoFonte?'Dato del '+esc(i.aggiornatoFonte):'Ora del dato non indicata dalla fonte')+'; letto il '+esc(i.letto||'n.d.');
   }else if($('imp')){$('imp').textContent='n.d.';$('impnota').textContent='Dato impianti non disponibile.';}
-  if($('iErr'))$('iErr').textContent=d.impiantiErrore||'';
+  if($('iErr'))$('iErr').textContent=[i?attesa(i.aggiornatoFonteIso,i.lettoIso):'',d.impiantiErrore].filter(Boolean).join('. ');
   const oggi=oggiIso();
   const giorniDi=lista=>(lista||[]).filter(x=>!x.data||x.data>=oggi);
   const GG={Lunedì:'Lun',Martedì:'Mar',Mercoledì:'Mer',Giovedì:'Gio',Venerdì:'Ven',Sabato:'Sab',Domenica:'Dom'};
@@ -149,7 +160,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     const t=g.find(x=>x.tendenza);if(t)a.push(`Da ${esc(corto(t.giorno))} in poi è una tendenza, meno affidabile.`);
     if(k==='yr')a.push('Yr: cm di neve stimati dai mm di precipitazione.');
     if(k!=='cf'&&g.length&&g.length<7)a.push(`${NOMI[k]} arriva solo a ${g.length} giorni.`);
-    if(i){if(!i.aggiornatoFonteIso)a.push(`Impianti (${esc(i.fonte)}): la fonte non indica l'ora del dato.`);
+    if(i){const att=attesa(i.aggiornatoFonteIso,i.lettoIso);if(att)a.push(`Impianti (${esc(i.fonte)}): ${att.charAt(0).toLowerCase()+att.slice(1)}.`);
+      if(!i.aggiornatoFonteIso)a.push(`Impianti (${esc(i.fonte)}): la fonte non indica l'ora del dato.`);
       else if(i.lettoIso&&new Date(i.lettoIso)-new Date(i.aggiornatoFonteIso)>2*3600e3)a.push(`Impianti (${esc(i.fonte)}): ultimo dato disponibile del ${esc(i.aggiornatoFonte)}.`);}
     if(d.impiantiErrore)a.push('Impianti: '+esc(d.impiantiErrore.charAt(0).toLowerCase()+d.impiantiErrore.slice(1))+'.');
     if(d.valangheErrore)a.push('Valanghe: '+esc(d.valangheErrore.charAt(0).toLowerCase()+d.valangheErrore.slice(1))+'.');

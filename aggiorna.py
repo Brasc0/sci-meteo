@@ -9,6 +9,9 @@ Fonti:
 - Bollettini valanghe AINEVA in formato EAWS JSON su static.avalanche.report
 - Skilife (Consorzio impianti a fune VdA): stato impianti e piste, dove disponibile
 
+Con --solo-impianti aggiorna solo lo stato degli impianti (mattina, ogni 15 minuti): meteo, valanghe e
+bollettino restano quelli dell'ultimo aggiornamento completo, con la loro ora.
+
 Se una fonte non risponde, la sezione mantiene il dato precedente e viene segnata come incerta.
 Solo libreria standard di Python.
 """
@@ -28,8 +31,10 @@ OUT = "data.json"
 # MET Norway chiede un User-Agent con nome dell'app e un contatto (qui il sito del progetto)
 UA = "sci-meteo/1.0 https://github.com/Brasc0/sci-meteo"
 
-# Orari dei run (ora italiana), devono corrispondere al cron del workflow
-ORARI = [(0, 13), (6, 20), (8, 37), (9, 17), (11, 43), (14, 13), (17, 20), (20, 13)]
+# Orari previsti dei run (ora italiana), devono corrispondere ai cron del workflow (c'è un test che lo controlla)
+ORARI_IMPIANTI = [(7, 27), (7, 42), (7, 57)] + [(h, m) for h in (8, 9) for m in (12, 27, 42, 57)]
+ORARI_COMPLETI = [(0, 12), (6, 20)] + [(h, 12) for h in range(10, 19)] + [(20, 27)]
+ORARI = sorted(ORARI_IMPIANTI + ORARI_COMPLETI)
 
 with open("comprensori.json", encoding="utf-8") as _f:
     IMPIANTI = json.load(_f)["impianti"]
@@ -84,7 +89,7 @@ def prossimo_run():
         giorno = (NOW + timedelta(days=d)).date()
         for h, m in ORARI:
             t = datetime(giorno.year, giorno.month, giorno.day, h, m, tzinfo=TZ)
-            if t > NOW + timedelta(minutes=30):
+            if t > NOW:
                 return t
     return None
 
@@ -689,13 +694,57 @@ def cfvda_una_volta(c):
     return _CF["dato"]
 
 
-def aggiorna(c):
-    out = percorso(c, "data.json")
+def intestazione(completo):
+    """Ore della pagina: ultimo aggiornamento (anche dei soli impianti), ultimo completo e prossimo previsto."""
+    prox = prossimo_run()
+    return {
+        "aggiornato": fmt_ora(NOW),
+        "aggiornatoIso": NOW.isoformat(timespec="seconds"),
+        "aggiornatoCompleto": completo,
+        "prossimo": fmt_ora(prox) if prox else "n.d.",
+    }
+
+
+def leggi_impianti(c, old):
+    """Stato impianti; se la fonte non risponde resta il dato precedente, segnalato."""
     try:
-        with open(out, encoding="utf-8") as f:
-            old = json.load(f)
+        return {"impianti": impianti(c), "impiantiOra": fmt_ora(NOW), "impiantiErrore": None}, True
+    except Exception as e:
+        print(f"errore {c['id']} impianti: {e}", file=sys.stderr)
+        ora = old.get("impiantiOra")
+        return {"impianti": old.get("impianti"), "impiantiOra": ora,
+                "impiantiErrore": "Fonte non raggiungibile: mostro il dato precedente" + (f" ({ora})" if ora else "")}, False
+
+
+def leggi_dati(c):
+    try:
+        with open(percorso(c, "data.json"), encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
-        old = {}
+        return {}
+
+
+def scrivi_dati(c, data):
+    with open(percorso(c, "data.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+def aggiorna_solo_impianti(c):
+    """Cambia solo gli impianti e le ore della pagina; tutto il resto di data.json resta com'era."""
+    data = leggi_dati(c)
+    if not data:
+        raise RuntimeError(f"{c['id']}: data.json mancante o illeggibile, serve un aggiornamento completo")
+    nuovi, ok = leggi_impianti(c, data)
+    data.update(nuovi)
+    data.update(intestazione(data.get("aggiornatoCompleto") or data.get("meteoOra")))
+    data["sintesi"] = sintesi(c, data["impianti"], data.get("valanghe"))
+    scrivi_dati(c, data)
+    print(f"{c['id']}: solo impianti, {'ok' if ok else 'fonte non raggiungibile'}")
+    return data
+
+
+def aggiorna(c):
+    old = leggi_dati(c)
     fonti = [
         ("meteo", lambda: meteo(c)),
         ("meteoEcmwf", lambda: meteo(c, "ecmwf_ifs")),
@@ -705,8 +754,6 @@ def aggiorna(c):
     ]
     if c.get("cfvda"):
         fonti.append(("cfvda", lambda: cfvda_una_volta(c)))
-    if ha_impianti(c):
-        fonti.append(("impianti", lambda: impianti(c)))
     errori = []
     r = {}
     for nome, fn in fonti:
@@ -721,22 +768,25 @@ def aggiorna(c):
             r[nome + "Ora"] = old.get(nome + "Ora")
             r[nome + "Errore"] = "Fonte non raggiungibile: mostro il dato precedente" + (
                 f" ({old.get(nome + 'Ora')})" if old.get(nome + "Ora") else "")
-    r.setdefault("impianti", None)
-    prox = prossimo_run()
+    n_fonti = len(fonti)
+    r["impianti"] = None
+    if ha_impianti(c):
+        nuovi, ok = leggi_impianti(c, old)
+        r.update(nuovi)
+        n_fonti += 1
+        if not ok:
+            errori.append("impianti")
     data = {
-        "aggiornato": fmt_ora(NOW),
-        "aggiornatoIso": NOW.isoformat(timespec="seconds"),
-        "prossimo": fmt_ora(prox) if prox else "n.d.",
+        **intestazione(fmt_ora(NOW)),
         "impianto": {k: c.get(k) for k in ("id", "nome", "sottotitolo", "zona", "quota", "notaImpianti", "puntoMeteo")},
         "sintesi": sintesi(c, r["impianti"], r["valanghe"]),
         **r,
         "zoneValanghe": list(c["valanghe"]["zone"].values()),
         "zoneValangheNota": c["valanghe"].get("notaZone"),
     }
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+    scrivi_dati(c, data)
     print(f"{c['id']}: errori {errori or 'nessuno'}")
-    return data, len(errori) == len(fonti)
+    return data, len(errori) == n_fonti
 
 
 def somma_neve(giorni, n):
@@ -777,18 +827,23 @@ def scheda_home(c, d):
     }
 
 
-def main():
+def main(solo_impianti=False):
     schede, giu = [], []
     for c in IMPIANTI:
-        d, tutto_giu = aggiorna(c)
+        if solo_impianti:
+            # Una fonte giù al mattino non fa fallire il run: lo segnala la pagina, e si riprova dopo 15 minuti
+            d, tutto_giu = aggiorna_solo_impianti(c), False
+        else:
+            d, tutto_giu = aggiorna(c)
+        completo = d["aggiornatoCompleto"]
         schede.append(scheda_home(c, d))
         giu.append(tutto_giu)
     with open("riepilogo.json", "w", encoding="utf-8") as f:
-        json.dump({"aggiornato": fmt_ora(NOW), "impianti": schede}, f, ensure_ascii=False, indent=1)
+        json.dump({"aggiornato": fmt_ora(NOW), "aggiornatoCompleto": completo, "impianti": schede}, f, ensure_ascii=False, indent=1)
     # Fallisce solo se tutte le fonti di tutti i comprensori sono giù, così GitHub avvisa via email
     if all(giu):
         sys.exit(1)
 
 
 if __name__ == "__main__":
-    main()
+    main(solo_impianti="--solo-impianti" in sys.argv[1:])
