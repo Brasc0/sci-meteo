@@ -37,6 +37,9 @@ LOCALI = [
     ('Stella di Pila', 'ristorante', 365, 2925, 'tutti i giorni 9:00-16:00', 'panoramic-bistrot'),
     ('Trattoria dei Maestri', 'ristorante', 311, -253, None, 'trattoria-dei-maestri'),
     ('Vecchio Suisse', 'ristorante', 399, -241, None, 'vecchio-suisse'),
+    # senza punto in OSM: posizione dal numero civico (indirizzo su pila.it, civico in OSM)
+    ('La Maison de Jean', 'ristorante', 379.4, -236.4, None, 'la-maison-de-jean'),  # Fraz. Pila 87, stesso edificio del Vecchio Suisse
+    ('Chalet du Soleil', 'ristorante', 387, -222, 'inverno: tutti i giorni 8:45-17:30', 'chalet-du-soleil'),  # Grand Gorraz 89
     ('Yeti', 'ristorante', 352, -964, 'pranzo tutti i giorni 11:30-14:30; cena da giovedì a domenica e festivi 19:30-21:00', 'yeti-restaurant'),
     ('Ristoro Chamolé', 'bar', 326, -1131, None, 'ristoro-chamole'),
 ]
@@ -52,7 +55,7 @@ rifugi, dei_locali = [], set()
 for nome, tipo, x, z, orari, pag in LOCALI:
     k = min(range(len(grezzi)), key=lambda i: grezzi[i][0].distance(Point(x, z))); p = grezzi[k][0]
     dist = p.distance(Point(x, z)); assert dist < 12, (nome, dist)
-    q = p.representative_point(); dei_locali.add(k)
+    q = Point(x, z) if k in dei_locali else p.representative_point(); dei_locali.add(k)  # secondo locale nello stesso edificio: resta sul civico
     rifugi.append({'nome': nome, 'tipo': tipo, 'x': round(q.x, 1), 'z': round(q.y, 1), 'orari': orari, 'pagina': PILA + pag + '/'})
 Image.MAX_IMAGE_PIXELS = None
 foto = Image.open(FOTO).convert('RGB'); M = foto.width / ((t['nx'] - 1) * t['cella'])
