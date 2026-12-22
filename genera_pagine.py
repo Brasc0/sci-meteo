@@ -71,8 +71,7 @@ dialog.p3d [hidden]{display:none!important}
 .p3d-wx{position:absolute;right:74px;top:max(10px,env(safe-area-inset-top));background:rgba(10,6,20,.82)}
 .p3d-pop,.p3d-scheda{position:absolute;right:10px;top:calc(62px + env(safe-area-inset-top));width:min(360px,calc(100% - 20px));max-height:calc(100% - 200px);overflow:auto;background:rgba(10,6,20,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .p3d-scheda{border-color:var(--vi)}
-@media (max-width:759px){.p3d-area.consel .p3d-cass,.p3d-area.consel .p3d-mini,.p3d-area.consel .p3d-orari{font-size:14px;margin:8px 0 0}.p3d-orari a{color:var(--vi)}
-.p3d-aiuto{display:none}.p3d-scheda{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-height:46%;z-index:3}.p3d-scheda .p3d-prof{max-height:60px}}
+@media (max-width:759px){.p3d-area.consel .p3d-cass,.p3d-area.consel .p3d-mini,.p3d-area.consel .p3d-aiuto{display:none}.p3d-scheda{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-height:46%;z-index:3}.p3d-scheda .p3d-prof{max-height:60px}}
 .p3d-pop h3{margin:0 0 6px;font-size:16px}.p3d-pop p{margin:4px 0}
 .p3d-mg{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:6px 0;font-size:13px}.p3d-mg span{color:var(--mute)}
 .p3d-chk{display:block;margin:8px 0}
@@ -89,6 +88,7 @@ dialog.p3d [hidden]{display:none!important}
 .p3d-pill.on{background:#1f6b3a;color:#d9ffe6}.p3d-pill.oggi{background:#4a3a12;color:#ffe9a8}.p3d-pill.off{background:#5a1c24;color:#ffd6db}
 .p3d-mt{display:block;font-size:12px;color:var(--mute)}
 .p3d-fonte{font-size:11px;color:var(--mute);margin:6px 0 0}
+.p3d-orari{font-size:14px;margin:8px 0 0}.p3d-orari a{color:var(--vi)}
 .p3d-aiuto{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:rgba(10,6,20,.8);border-radius:20px;padding:6px 14px;font-size:12px;width:max-content;max-width:calc(100% - 24px);text-align:center;transition:opacity .8s;pointer-events:none}
 .p3d-aiuto.via{opacity:0}
 .p3d-cass{position:absolute;left:0;right:0;bottom:0;background:rgba(10,6,20,.92);border-top:1px solid rgba(255,255,255,.14);border-radius:18px 18px 0 0;padding:4px 10px calc(4px + env(safe-area-inset-bottom))}

@@ -683,6 +683,7 @@ async function creaVista(dlg, dir) {
     if (sel) mostraScheda(sel);
     richiedi();
   }
+  let vicino = false; // i nomi delle piste senza sigla si leggono solo da vicino, da lontano si coprirebbero
   function applicaAspetto() {
     const pSel = sel && sel.k === 'p' ? sel.o : null, iSel = sel && sel.k === 'i' ? sel.o : null;
     const altro = pSel || iSel;
@@ -703,7 +704,7 @@ async function creaVista(dlg, dir) {
       if (!aperta && !dubbia && !mia) { const gr = (base.r + base.g + base.b) / 3; base.lerp(new T.Color(gr, gr, gr), 0.6); }
       u.uCol.value.copy(base);
       g.m.depthTest = !mia; g.gr.children.forEach(m => { m.renderOrder = mia ? 6 : 2; });
-      if (g.bollo) { g.bollo.visible = !pSel || mia; g.bollo.material.opacity = mia ? 1 : iSel ? 0.2 : aperta ? 1 : dubbia ? 0.75 : 0.4; }
+      if (g.bollo) { g.bollo.visible = (!pSel || mia) && (mia || !!g.sigla || vicino); g.bollo.material.opacity = mia ? 1 : iSel ? 0.2 : aperta ? 1 : dubbia ? 0.75 : 0.4; }
     }
     for (const im of impianti) {
       const vivo = im.stato === 'funziona', mio = iSel && iSel === im.nome;
@@ -982,6 +983,7 @@ async function creaVista(dlg, dir) {
     const d = camera.position.distanceTo(controls.target);
     if (!forza && zUlt && Math.abs(d / zUlt - 1) < 0.06) return;
     zUlt = d;
+    if (vicino !== d < 3000) { vicino = d < 3000; applicaAspetto(); }
     uZoom.value = Math.min(1.8 * GRANDE, Math.max(0.35, d / 2800));
     zVei = Math.min(2.6, Math.max(0.5, d / 1700));
     for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3 * GRANDE, Math.max(0.14, d / 2000))); posiziona(im, im.tUlt || 0); }
