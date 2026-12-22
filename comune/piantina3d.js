@@ -228,13 +228,29 @@ async function creaVista(dlg, dir) {
   const zr = scena.terreno && Array.isArray(scena.terreno.zonaSci) && scena.terreno.zonaSci.length === 4 && scena.terreno.zonaSci.every(Number.isFinite) ? scena.terreno.zonaSci : null;
   const texZona = zr ? await new Promise(res => new T.TextureLoader().load(dir + 'zona-sci.jpg', res, undefined, () => res(null))) : null;
   if (texZona) { texZona.colorSpace = T.SRGBColorSpace; texZona.anisotropy = texSat.anisotropy; }
-  const uTer = { uMap: { value: texSat }, uSole: { value: new T.Vector3(0.3, 0.8, -0.5).normalize() }, uColSole: { value: C('#ffffff') }, uAmb: { value: C('#8090a8') },
+  // neve sulle piste: le foto dall'alto sono estive, quindi il fondo innevato attorno ai tracciati è disegnato qui.
+  // Tela con la distanza dalla pista più vicina: 1 fino a 40 m, 0 oltre 420 m (tratti via via più stretti e chiari).
+  const texPiste = (() => {
+    const LX = (nx - 1) * cella, LZ = (nz - 1) * cella, f = Math.min(2048, renderer.capabilities.maxTextureSize) / Math.max(LX, LZ), c = document.createElement('canvas');
+    c.width = Math.round(LX * f); c.height = Math.round(LZ * f);
+    const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.lineCap = x.lineJoin = 'round';
+    const vie = scena.piste.filter(p => p && Array.isArray(p.p) && p.p.length > 1 && p.p.every(q => Array.isArray(q) && Number.isFinite(q[0]) && Number.isFinite(q[1])));
+    for (let i = 1; i <= 24; i++) {
+      const v = Math.round(255 * i / 24); x.strokeStyle = `rgb(${v},${v},${v})`; x.lineWidth = 2 * (420 - 380 * (i - 1) / 23) * f; x.beginPath();
+      for (const p of vie) p.p.forEach((q, k) => x[k ? 'lineTo' : 'moveTo']((q[0] - x0) * f, (q[1] - z0) * f));
+      x.stroke();
+    }
+    return new T.CanvasTexture(c);
+  })();
+  const uTer = { uPiste: { value: texPiste }, uMap: { value: texSat }, uSole: { value: new T.Vector3(0.3, 0.8, -0.5).normalize() }, uColSole: { value: C('#ffffff') }, uAmb: { value: C('#8090a8') },
                  uNeve: { value: 1 }, uSpento: { value: 0 }, uNotte: { value: 0 },
                  uZona: { value: texZona || texSat }, uZR: { value: (texZona ? zr : [0, 0, 1, 1]).slice() }, uConZona: { value: texZona ? 1 : 0 } };
   const mTer = new T.ShaderMaterial({ uniforms: uTer,
     vertexShader: 'varying vec2 vUv; varying vec3 vN; varying float vH; varying vec2 vXZ; void main(){ vUv = uv; vN = normal; vH = position.y; vXZ = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D uMap; uniform sampler2D uZona; uniform vec4 uZR; uniform float uConZona; uniform vec3 uSole; uniform vec3 uColSole; uniform vec3 uAmb; uniform float uNeve; uniform float uSpento; uniform float uNotte;
+    fragmentShader: `uniform sampler2D uPiste; uniform sampler2D uMap; uniform sampler2D uZona; uniform vec4 uZR; uniform float uConZona; uniform vec3 uSole; uniform vec3 uColSole; uniform vec3 uAmb; uniform float uNeve; uniform float uSpento; uniform float uNotte;
       varying vec2 vUv; varying vec3 vN; varying float vH; varying vec2 vXZ;
+      float caso(vec2 p){ p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+      float macchie(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(caso(i), caso(i + vec2(1.0,0.0)), f.x), mix(caso(i + vec2(0.0,1.0)), caso(i + vec2(1.0,1.0)), f.x), f.y); }
       void main(){
         vec3 c = texture2D(uMap, vUv).rgb; vec3 n = normalize(vN);
         vec2 zuv = (vXZ - uZR.xy) / (uZR.zw - uZR.xy);
@@ -243,10 +259,15 @@ async function creaVista(dlg, dir) {
         float lum = dot(c, vec3(0.299,0.587,0.114));
         c = clamp(mix(vec3(lum), c, 1.45), 0.0, 1.0);            // colori della foto più vivi
         float verde = smoothstep(0.0, 0.025, c.g - max(c.r, c.b * 0.9));
-        float bosco = verde * (1.0 - smoothstep(0.06, 0.14, lum)); // bosco: verde e scuro
+        float bosco = verde * (1.0 - smoothstep(0.06, 0.14, lum)) * (1.0 - smoothstep(2100.0, 2350.0, vH)); // bosco: verde e scuro, non oltre il limite degli alberi
         float ripido = smoothstep(0.66, 0.42, n.y);                // roccia ripida: niente neve
         // neve: sui prati e sulle piste sopra 1500 m, piena da 1900 m; nel bosco solo una spolverata
         float neve = uNeve * smoothstep(1450.0, 1900.0, vH) * (1.0 - bosco * 0.8) * (1.0 - ripido * 0.75);
+        // attorno alle piste neve a ogni quota: piena sotto il tracciato, poi sfuma a macchie nei prati e nel bosco
+        float vicino = texture2D(uPiste, vUv).r, bordo = (macchie(vXZ / 90.0) * 0.6 + macchie(vXZ / 28.0) * 0.4 - 0.5) * 0.5 * smoothstep(0.0, 0.15, vicino);
+        float attorno = smoothstep(0.1, 0.65, vicino + bordo), sotto = smoothstep(0.82, 0.95, vicino + bordo * 0.3);
+        neve = max(neve, uNeve * attorno * (1.0 - bosco * 0.6) * (1.0 - ripido * 0.6));
+        neve = max(neve, uNeve * sotto);
         neve *= 0.8 + 0.2 * smoothstep(0.02, 0.2, lum);            // conserva un po' di disegno della foto
         vec3 bianco = mix(vec3(0.74,0.81,0.95), vec3(0.98,0.98,1.0), smoothstep(0.5, 0.95, n.y));
         vec3 prato = c * vec3(1.15, 1.25, 1.05) * 1.35;              // verdi e marroni caldi
@@ -287,8 +308,12 @@ async function creaVista(dlg, dir) {
   {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
     const nAlb = Math.min(80000, a.length / 3), celle = new Map(), occ = mdet.occupato(grezzo);
+    // niente alberi sul tracciato delle piste (meno di 20 m dall'asse)
+    const G = 40, vicine = new Map(), cella2 = (x, z) => Math.floor(x / G) + ',' + Math.floor(z / G);
+    for (const p of scena.piste) if (p && Array.isArray(p.p)) for (const v of p.p) if (Array.isArray(v)) { const c = cella2(v[0], v[1]); if (!vicine.has(c)) vicine.set(c, []); vicine.get(c).push(v); }
+    const suPista = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const l = vicine.get(cella2(x + i * G, z + j * G)); if (l && l.some(v => (v[0] - x) ** 2 + (v[1] - z) ** 2 < 400)) return true; } return false; };
     for (let k = 0; k < nAlb; k++) {
-      if (occ(x0 + a[k * 3] * uAlb, z0 + a[k * 3 + 1] * uAlb)) continue;
+      if (occ(x0 + a[k * 3] * uAlb, z0 + a[k * 3 + 1] * uAlb) || suPista(x0 + a[k * 3] * uAlb, z0 + a[k * 3 + 1] * uAlb)) continue;
       const c = Math.floor(a[k * 3] * uAlb / RIQ) + ',' + Math.floor(a[k * 3 + 1] * uAlb / RIQ); // posizioni in unità di uAlb metri
       if (!celle.has(c)) celle.set(c, []); celle.get(c).push(k);
     }
@@ -372,7 +397,7 @@ async function creaVista(dlg, dir) {
     const racc = p.colore === 'raccordo' || typeof p.n !== 'string';
     const key = racc ? 'r' + (nRacc++) : 'n' + p.n;
     if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), sigla: typeof p.sigla === 'string' ? p.sigla.slice(0, 8) : racc ? '' : p.n, chiave: p.chiave === undefined ? p.nome : p.chiave, ignota: !racc && p.chiave === null, colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
-    gruppi.get(key).tratti.push(pts);
+    gruppi.get(key).tratti.push(pts); if (p.stima === true) gruppi.get(key).stima = true;
   }
   const piste = [];
   for (const g of gruppi.values()) {
@@ -906,6 +931,7 @@ async function creaVista(dlg, dir) {
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
     if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, nomeSito(s.o.pagina)); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
+    if (s.k === 'p' && s.o.stima) S_.append(el('p', 'p3d-fonte', 'Tracciato ricostruito dalle foto dall\'alto: approssimativo.'));
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 

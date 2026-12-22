@@ -119,6 +119,17 @@ for ID in sys.argv[2:]:
                 p = {'n': ('VT ' if ID == 'cervinia' and la < 45.918 else 'OSM ') + (ref + ' ' if ref else '') + nome, 'sigla': ref, 'nome': nome + (' (Valtournenche)' if ID == 'cervinia' and la < 45.918 else ''), 'colore': col, 'chiave': None, 'p': c}
             else: p = {'n': None, 'nome': 'Raccordo', 'colore': 'raccordo', 'p': c}
             piste.append(p)
+    # tracciati mancanti su OSM, cercati a parte: [{n, p: [[lat, lon]...], stima, fonte}]
+    extra = carica('piste-extra-' + ID) if os.path.exists(os.path.join(R, f'piste-extra-{ID}.json')) else []
+    for x in extra:
+        if x['n'] not in UFF: print('   piste-extra: chiave sconosciuta', x['n']); continue
+        fuori = [q for q in x['p'] if not (S <= q[0] <= N and W <= q[1] <= E)]
+        if len(x['p']) < 2 or fuori: print('   piste-extra: tracciato non valido', x['n']); continue
+        c = dens([xz(*q[:2]) for q in x['p']])
+        if alt(*c[0]) < alt(*c[-1]): c.reverse()
+        p = dict(UFF[x['n']], p=c); p['colore'] = 'rossa' if p['colore'] == 'raccordo' else p['colore']
+        if x.get('stima'): p['stima'] = True
+        visti.add(x['n']); piste.append(p)
     # stesso numero = stesso nome (quello del tratto più lungo)
     for k in {p['n'] for p in piste if p['n']}:
         g = [p for p in piste if p['n'] == k]; m = max(g, key=lambda p: len(p['p']))
