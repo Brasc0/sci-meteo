@@ -88,6 +88,7 @@ dialog.p3d [hidden]{display:none!important}
 .p3d-pill.on{background:#1f6b3a;color:#d9ffe6}.p3d-pill.oggi{background:#4a3a12;color:#ffe9a8}.p3d-pill.off{background:#5a1c24;color:#ffd6db}
 .p3d-mt{display:block;font-size:12px;color:var(--mute)}
 .p3d-fonte{font-size:11px;color:var(--mute);margin:6px 0 0}
+.p3d-orari{font-size:14px;margin:8px 0 0}.p3d-orari a{color:var(--vi)}
 .p3d-aiuto{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:rgba(10,6,20,.8);border-radius:20px;padding:6px 14px;font-size:12px;width:max-content;max-width:calc(100% - 24px);text-align:center;transition:opacity .8s;pointer-events:none}
 .p3d-aiuto.via{opacity:0}
 .p3d-cass{position:absolute;left:0;right:0;bottom:0;background:rgba(10,6,20,.92);border-top:1px solid rgba(255,255,255,.14);border-radius:18px 18px 0 0;padding:4px 10px calc(4px + env(safe-area-inset-bottom))}

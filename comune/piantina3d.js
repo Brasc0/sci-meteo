@@ -846,9 +846,8 @@ async function creaVista(dlg, dir) {
     } else if (s.k === 'r') {
       const r = s.o, bd = el('span', 'p3d-bd', r.tipo[0]); bd.style.background = '#b4530f';
       const tt = el('div'); tt.append(el('h3', null, r.nome), el('div', 'p3d-mt', r.tipo)); hd.append(bd, tt); S_.append(x, hd);
-      stat('Quota', mt(r.y)); if (r.pista) { stat('Pista più vicina', `${r.pista.n} ${r.pista.nome}`); stat('Distanza', '~' + Math.max(10, Math.round(r.dist / 10) * 10) + ' m'); }
-      S_.append(dl); if (r.orari) righe.push('Orari secondo pila.it (letti il ' + det.data + '): ' + r.orari + '.');
-      righe.push('Posizione da OpenStreetMap. ' + (r.orari ? 'Potrebbero cambiare: conferma con il locale.' : 'Orari non trovati su pila.it: chiedi al locale.'));
+      stat('Quota', mt(r.y)); S_.append(dl);
+      if (r.orari) { const o = el('p', 'p3d-orari'); o.append(el('b', null, 'Orari: '), document.createTextNode(r.orari)); S_.append(o); righe.push('Orari' + (r.fonteOrari ? ' da ' + r.fonteOrari : '') + ', letti il ' + det.data + ': possono cambiare.'); }
     } else {
       const tr = tronchi(s.o), im = tr[0];
       const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
@@ -870,7 +869,7 @@ async function creaVista(dlg, dir) {
     });
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
-    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-fonte'), l = el('a', null, 'Pagina su pila.it'); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.style.color = 'var(--vi)'; f.append(l); S_.append(f); }
+    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, 'Sito: ' + new URL(s.o.pagina).hostname.replace(/^www\./, '')); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 

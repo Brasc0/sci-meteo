@@ -6,6 +6,8 @@ const N_GATTI = 5;
 const GIACCHE = ['#e23b2e', '#1f77d0', '#f2b21b', '#17a673', '#e8590c', '#8e44c9', '#e64980', '#12b5cb', '#f1f3f5'];
 const AUTO = ['#e9ecef', '#adb5bd', '#343a40', '#8c2f2a', '#28527a', '#d8dadd', '#5b636b'];
 
+// indirizzo del sito di un locale: solo https, senza credenziali
+const sitoSicuro = v => { try { const u = new URL(String(v)); return u.protocol === 'https:' && !u.username && String(v).length < 300 ? u.href : null; } catch (e) { return null; } };
 const num = (v, a, b) => Number.isFinite(v) && v >= a && v <= b;
 const punto = v => Array.isArray(v) && num(v[0], -2e4, 2e4) && num(v[1], -2e4, 2e4);
 const poligoni = (l, max) => (Array.isArray(l) ? l : []).filter(o => o && Array.isArray(o.p) && o.p.length >= 3 && o.p.length <= 600 && o.p.every(punto)).slice(0, max);
@@ -162,12 +164,11 @@ export function creaDettagli({ T, C, scene, quota, piste, FORME, etichetta, colo
 
   // --- rifugi e bar ---
   const TIPI = { rifugio: 'Rifugio', bar: 'Bar', ristorante: 'Ristorante' };
-  const rifugi = (Array.isArray(d.rifugi) ? d.rifugi : []).filter(r => r && testo(r.nome, 60) && punto([r.x, r.z])).slice(0, 60).map(r => ({ nome: testo(r.nome, 60), tipo: TIPI[r.tipo] || 'Punto di ristoro', orari: testo(r.orari, 160), pagina: /^https:\/\/pila\.it\/[\w\-/]*$/.test(r.pagina) ? r.pagina : null, x: r.x, z: r.z, y: quota(r.x, r.z) }));
+  const rifugi = (Array.isArray(d.rifugi) ? d.rifugi : []).filter(r => r && testo(r.nome, 60) && punto([r.x, r.z])).slice(0, 60).map(r => ({ nome: testo(r.nome, 60), tipo: TIPI[r.tipo] || 'Punto di ristoro', orari: testo(r.orari, 160), fonteOrari: testo(r.fonteOrari, 60), pagina: sitoSicuro(r.pagina), x: r.x, z: r.z, y: quota(r.x, r.z) }));
   const senza = rifugi.filter(r => !edifici.some(e => dentroPoli(e.p, r.x, r.z) || e.p.some(q => Math.hypot(q[0] - r.x, q[1] - r.z) < 12)));
   istanze(FORME.baita(), senza.map((r, k) => [r.x, r.y, r.z, caso(k) * 6.28, 1]), gr);
   for (const r of rifugi) {
     r.targa = etichetta(r.nome, '#b4530f', false); r.targa.center.set(0.5, 0); r.targa.position.set(r.x, r.y + 20, r.z); r.targa.visible = false;
-    let b = 1e9; for (const v of vie) if (v.g.n) for (let k = 0; k < v.n; k += 2) { const q = Math.hypot(v.p[k * 5] - r.x, v.p[k * 5 + 2] - r.z); if (q < b) { b = q; r.pista = v.g; r.dist = q; } }
   }
 
   // --- sciatori: scendono a curve sulle piste aperte ---
