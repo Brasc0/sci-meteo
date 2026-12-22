@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 14:06",
- "aggiornatoIso": "2026-12-22T14:06:15+01:00",
+ "aggiornato": "martedì 22/12, ore 14:30",
+ "aggiornatoIso": "2026-12-22T14:30:17+01:00",
  "aggiornatoCompleto": "martedì 22/12, ore 14:06",
- "prossimo": "martedì 22/12, ore 14:12",
+ "prossimo": "martedì 22/12, ore 15:12",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,7 +12,7 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 11 su 15, piste 21 su 37 (Skilife, dato del martedì 22/12, ore 8:30). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato.",
+ "sintesi": "Impianti aperti 11 su 15, piste 21 su 37 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 8:30, letto martedì 22/12, ore 14:30). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 2 moderato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
@@ -1826,15 +1826,72 @@
    "9a",
    "9b"
   ],
+  "pisteRiservate": [],
+  "pisteNd": [],
   "neveSuoloCm": 50,
   "telecabinaAperta": true,
   "aggiornatoFonte": "martedì 22/12, ore 8:30",
   "aggiornatoFonteIso": "2026-12-22T08:30+01:00",
-  "letto": "martedì 22/12, ore 14:06",
-  "lettoIso": "2026-12-22T14:06+01:00",
-  "vecchio": false
+  "ultimaOraFonteIso": "2026-12-22T08:30+01:00",
+  "letto": "martedì 22/12, ore 14:30",
+  "lettoIso": "2026-12-22T14:30+01:00",
+  "vecchio": false,
+  "giornata": {
+   "data": "2026-12-22",
+   "aperti": 11,
+   "totale": 15,
+   "piste": {
+    "aperte": 21,
+    "totale": 37
+   },
+   "listaAperti": [
+    "Aosta - Pila",
+    "Pila - Gorraz",
+    "Leissé",
+    "Gorraz Gran Grimod",
+    "Grimod",
+    "Couis 2",
+    "Gorraz - Couis",
+    "Couis - Platta de Grevon",
+    "Baby Gorraz",
+    "Chamolé",
+    "La Nouva"
+   ],
+   "listaChiusi": [
+    "Grimondet",
+    "Fun Park Chacard",
+    "Baby Pila 1",
+    "Baby Pila 2"
+   ],
+   "pisteChiuse": [
+    "Chamolé",
+    "Du Bois (Renato Rosa)",
+    "Raccordo n. 2-3",
+    "Gorraz",
+    "Plan Perdu",
+    "La Nouva",
+    "Resselin",
+    "Raccordo 15-14",
+    "Variante Grimondet",
+    "Baby Pila",
+    "Plan Praz",
+    "Platta de Grevon",
+    "Fun Park Chacard",
+    "Fun Slope",
+    "9a",
+    "9b"
+   ],
+   "pisteRiservate": [],
+   "pisteNd": [],
+   "telecabinaAperta": true,
+   "aggiornatoFonte": "martedì 22/12, ore 8:30",
+   "aggiornatoFonteIso": "2026-12-22T08:30+01:00",
+   "letto": "martedì 22/12, ore 14:30",
+   "lettoIso": "2026-12-22T14:30+01:00"
+  },
+  "serale": null
  },
- "impiantiOra": "martedì 22/12, ore 14:06",
+ "impiantiOra": "martedì 22/12, ore 14:30",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",

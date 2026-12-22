@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 14:06",
- "aggiornatoIso": "2026-12-22T14:06:15+01:00",
+ "aggiornato": "martedì 22/12, ore 14:30",
+ "aggiornatoIso": "2026-12-22T14:30:17+01:00",
  "aggiornatoCompleto": "martedì 22/12, ore 14:06",
- "prossimo": "martedì 22/12, ore 14:12",
+ "prossimo": "martedì 22/12, ore 15:12",
  "impianto": {
   "id": "san-domenico",
   "nome": "San Domenico",
@@ -12,7 +12,7 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di San Domenico"
  },
- "sintesi": "Impianti aperti 4 su 6, piste 5 su 18 (san-domenico.com, letto il martedì 22/12, ore 14:06, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
+ "sintesi": "Impianti aperti 4 su 6, piste 5 su 18 (san-domenico.com, letto il martedì 22/12, ore 14:30, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
@@ -1725,15 +1725,59 @@
    "Bondolero 2",
    "Bondolero 1"
   ],
+  "pisteRiservate": [],
+  "pisteNd": [],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "martedì 22/12, ore 14:06",
-  "lettoIso": "2026-12-22T14:06+01:00",
-  "vecchio": false
+  "letto": "martedì 22/12, ore 14:30",
+  "lettoIso": "2026-12-22T14:30+01:00",
+  "vecchio": false,
+  "giornata": {
+   "data": "2026-12-22",
+   "aperti": 4,
+   "totale": 6,
+   "piste": {
+    "aperte": 5,
+    "totale": 18
+   },
+   "listaAperti": [
+    "San Domenico – Alpe Ciamporino",
+    "Ciamporino",
+    "Tappeto 1",
+    "Tappeto 2"
+   ],
+   "listaChiusi": [
+    "Ciamporino – Dosso",
+    "Bondolero"
+   ],
+   "pisteChiuse": [
+    "Diei 1",
+    "Diei 1 variante",
+    "Salarioli",
+    "Il Dosso",
+    "La Valletta",
+    "La Sella",
+    "Diei 4",
+    "Bondolero 4",
+    "Piani di Bondolero 2",
+    "Piani di Bondolero 1",
+    "Bondolero 3",
+    "Bondolero 2",
+    "Bondolero 1"
+   ],
+   "pisteRiservate": [],
+   "pisteNd": [],
+   "telecabinaAperta": null,
+   "aggiornatoFonte": null,
+   "aggiornatoFonteIso": null,
+   "letto": "martedì 22/12, ore 14:30",
+   "lettoIso": "2026-12-22T14:30+01:00"
+  },
+  "serale": null
  },
- "impiantiOra": "martedì 22/12, ore 14:06",
+ "impiantiOra": "martedì 22/12, ore 14:30",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Lepontine Nord"

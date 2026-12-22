@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 14:06",
- "aggiornatoIso": "2026-12-22T14:06:15+01:00",
+ "aggiornato": "martedì 22/12, ore 14:30",
+ "aggiornatoIso": "2026-12-22T14:30:17+01:00",
  "aggiornatoCompleto": "martedì 22/12, ore 14:06",
- "prossimo": "martedì 22/12, ore 14:12",
+ "prossimo": "martedì 22/12, ore 15:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 23 su 28, piste 30 su 63 (Skilife, dato del martedì 22/12, ore 8:00). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
+ "sintesi": "Impianti aperti 23 su 28, piste 30 su 63 (Skilife, ora indicata dalla fonte: martedì 22/12, ore 8:00, letto martedì 22/12, ore 14:30). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
@@ -1858,12 +1858,17 @@
    "Champoluc: CIOSAL",
    "Champoluc: COLLE BETTAFORCA"
   ],
+  "pisteRiservate": [
+   "Champoluc: DEL MONTE"
+  ],
+  "pisteNd": [],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
   "aggiornatoFonte": "martedì 22/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-22T08:00+01:00",
-  "letto": "martedì 22/12, ore 14:06",
-  "lettoIso": "2026-12-22T14:06+01:00",
+  "ultimaOraFonteIso": "2026-12-22T12:20+01:00",
+  "letto": "martedì 22/12, ore 14:30",
+  "lettoIso": "2026-12-22T14:30+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1897,9 +1902,127 @@
     "neveSuoloCm": 35
    }
   ],
-  "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm"
+  "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
+  "giornata": {
+   "data": "2026-12-22",
+   "aperti": 23,
+   "totale": 28,
+   "piste": {
+    "aperte": 30,
+    "totale": 63
+   },
+   "listaAperti": [
+    "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
+    "Alagna: ALAGNA-PIANALUNGA",
+    "Alagna: TAPIS ROULANT PIANALUNGA",
+    "Alagna: CIMALEGNA-SALATI",
+    "Gressoney: SANTANNA-BETTAFORCA",
+    "Gressoney: TAPIS ROULANT SANTANNA 1",
+    "Gressoney: TAPIS ROULANT SANTANNA 2",
+    "Gressoney: STAFAL-SANTANNA",
+    "Gressoney: MOOS",
+    "Gressoney: STAFAL-GABIET",
+    "Gressoney: GABIET-LAGO",
+    "Gressoney: BEDEMIE-SEEHORN",
+    "Gressoney: GABIET-PASSO DEI SALATI",
+    "Champoluc: CHAMPOLUC-CREST",
+    "Champoluc: BETTAFORCA",
+    "Champoluc: FONTANEY 1",
+    "Champoluc: FONTANEY 2",
+    "Champoluc: CREST-ALPE OSTAFA III",
+    "Champoluc: ALPE OSTAFA-COLLE SAREZZA II",
+    "Champoluc: LAGO CIARCERIO-ALPE BELVEDERE",
+    "Champoluc: FRACHEY-ALPE CIARCERIO",
+    "Champoluc: ALPE CIARCERIO",
+    "Champoluc: ALPE MANDRIA"
+   ],
+   "listaChiusi": [
+    "Alagna: PIANALUNGA-BOCCHETTA",
+    "Alagna: WOLD 2",
+    "Alagna: TAPIS ROULANT WOLD",
+    "Gressoney: PUNTA JOLANDA",
+    "Gressoney: PASSO DEI SALATI-INDREN"
+   ],
+   "pisteChiuse": [
+    "Alagna: ALAGNA",
+    "Alagna: BAITE",
+    "Alagna: BAITE VARIANTE 1",
+    "Alagna: BAITE VARIANTE 2",
+    "Alagna: CANALONE",
+    "Alagna: CANALONE VARIANTE",
+    "Alagna: CAMPO SCUOLA WOLD",
+    "Alagna: MULLERO",
+    "Alagna: VARIANTE BODWITCH",
+    "Alagna: VARIANTE LAGHETTI",
+    "Alagna: MULLERO COMPETITION",
+    "Alagna: RACCORDO COMPETITION",
+    "Alagna: MULLERO VARIANTE",
+    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
+    "Gressoney: BETTA 1",
+    "Gressoney: DELLE MARMOTTE",
+    "Gressoney: FUN SLOPE Parte Alta",
+    "Gressoney: FUN SLOPE Parte Bassa",
+    "Gressoney: CHAMOIS",
+    "Gressoney: SEEHORN",
+    "Gressoney: SALATI 2",
+    "Gressoney: JOLANDA parte alta",
+    "Gressoney: JOLANDA parte bassa",
+    "Gressoney: JOLANDA 1",
+    "Gressoney: SALATI 1",
+    "Gressoney: MURMELTIER",
+    "Champoluc: DEL BOSCO",
+    "Champoluc: PIAN DE LA SAL",
+    "Champoluc: SW CREST",
+    "Champoluc: OSTAFA 2",
+    "Champoluc: SAREZZA VARIANTE",
+    "Champoluc: CIOSAL",
+    "Champoluc: COLLE BETTAFORCA"
+   ],
+   "pisteRiservate": [
+    "Champoluc: DEL MONTE"
+   ],
+   "pisteNd": [],
+   "telecabinaAperta": null,
+   "perArea": [
+    {
+     "nome": "Alagna",
+     "aperti": 4,
+     "totale": 7,
+     "piste": {
+      "aperte": 5,
+      "totale": 18
+     },
+     "neveSuoloCm": 50
+    },
+    {
+     "nome": "Gressoney",
+     "aperti": 9,
+     "totale": 11,
+     "piste": {
+      "aperte": 13,
+      "totale": 26
+     },
+     "neveSuoloCm": 50
+    },
+    {
+     "nome": "Champoluc",
+     "aperti": 10,
+     "totale": 10,
+     "piste": {
+      "aperte": 12,
+      "totale": 19
+     },
+     "neveSuoloCm": 35
+    }
+   ],
+   "aggiornatoFonte": "martedì 22/12, ore 8:00",
+   "aggiornatoFonteIso": "2026-12-22T08:00+01:00",
+   "letto": "martedì 22/12, ore 14:30",
+   "lettoIso": "2026-12-22T14:30+01:00"
+  },
+  "serale": null
  },
- "impiantiOra": "martedì 22/12, ore 14:06",
+ "impiantiOra": "martedì 22/12, ore 14:30",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",

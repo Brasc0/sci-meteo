@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 22/12, ore 14:06",
- "aggiornatoIso": "2026-12-22T14:06:15+01:00",
+ "aggiornato": "martedì 22/12, ore 14:30",
+ "aggiornatoIso": "2026-12-22T14:30:17+01:00",
  "aggiornatoCompleto": "martedì 22/12, ore 14:06",
- "prossimo": "martedì 22/12, ore 14:12",
+ "prossimo": "martedì 22/12, ore 15:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,7 +12,7 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 10 su 12, piste 16 su 30 (bormioski.eu, letto il martedì 22/12, ore 14:06, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
+ "sintesi": "Impianti aperti 10 su 12, piste 16 su 30 (bormioski.eu, letto il martedì 22/12, ore 14:30, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 22 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 22",
@@ -1721,7 +1721,6 @@
    "A2 Stelvio",
    "C1 Bimbi al Sole",
    "C2 Bimbi al Sole",
-   "C3 Bimbi al Sole",
    "D Cevedale",
    "F1 Praimont",
    "G Variante Praimont 1",
@@ -1732,15 +1731,69 @@
    "N Panoramica",
    "S Canalino Fontanalonga"
   ],
+  "pisteRiservate": [],
+  "pisteNd": [
+   "C3 Bimbi al Sole"
+  ],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "martedì 22/12, ore 14:06",
-  "lettoIso": "2026-12-22T14:06+01:00",
-  "vecchio": false
+  "letto": "martedì 22/12, ore 14:30",
+  "lettoIso": "2026-12-22T14:30+01:00",
+  "vecchio": false,
+  "giornata": {
+   "data": "2026-12-22",
+   "aperti": 10,
+   "totale": 12,
+   "piste": {
+    "aperte": 16,
+    "totale": 30
+   },
+   "listaAperti": [
+    "Bormio - Bormio 2000 (cabinovia)",
+    "Bormio 2000 - Cima Bianca (funivia)",
+    "Bormio 2000 - Cimino (seggiovia 4 posti)",
+    "Pian dei Larici (seggiovia 3 posti)",
+    "Marmotta (tappeto)",
+    "Scoiattoli 1 (sciovia)",
+    "Scoiattoli 2 (sciovia)",
+    "Gipeto (tappeto)",
+    "Ciuk - Laghetti (seggiovia 4 posti)",
+    "Valbella - 3000 (seggiovia 4 posti)"
+   ],
+   "listaChiusi": [
+    "Lepre Bianca (tappeto)",
+    "The Jungle (sciovia)"
+   ],
+   "pisteChiuse": [
+    "A1 Stelvio",
+    "A2 Stelvio",
+    "C1 Bimbi al Sole",
+    "C2 Bimbi al Sole",
+    "D Cevedale",
+    "F1 Praimont",
+    "G Variante Praimont 1",
+    "H Variante Praimont 2",
+    "J S. Ambrogio",
+    "K Muro Stella Alpina",
+    "M Betulle",
+    "N Panoramica",
+    "S Canalino Fontanalonga"
+   ],
+   "pisteRiservate": [],
+   "pisteNd": [
+    "C3 Bimbi al Sole"
+   ],
+   "telecabinaAperta": null,
+   "aggiornatoFonte": null,
+   "aggiornatoFonteIso": null,
+   "letto": "martedì 22/12, ore 14:30",
+   "lettoIso": "2026-12-22T14:30+01:00"
+  },
+  "serale": null
  },
- "impiantiOra": "martedì 22/12, ore 14:06",
+ "impiantiOra": "martedì 22/12, ore 14:30",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
