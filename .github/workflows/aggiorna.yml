@@ -1,21 +1,35 @@
 name: Aggiorna dati comprensori
 on:
   schedule:
-    # Orari UTC; in inverno (UTC+1) corrispondono in Italia a:
-    # notte 0:13 e 6:20; giorno 8:37, 9:17, 11:43, 14:13, 17:20, 20:13
-    - cron: "13 23 * * *"
-    - cron: "20 5 * * *"
-    - cron: "37 7 * * *"
-    - cron: "17 8 * * *"
-    - cron: "43 10 * * *"
-    - cron: "13 13 * * *"
-    - cron: "20 16 * * *"
-    - cron: "13 19 * * *"
+    # Orari italiani, da tenere uguali a ORARI_IMPIANTI e ORARI_COMPLETI in aggiorna.py.
+    # GitHub di solito parte 30-60 minuti dopo l'orario scritto qui.
+    # Mattina, ogni 15 minuti dalle 7:27 alle 9:57: solo impianti
+    - cron: "27,42,57 7 * * *"
+      timezone: "Europe/Rome"
+    - cron: "12,27,42,57 8-9 * * *"
+      timezone: "Europe/Rome"
+    # Aggiornamento completo: ogni ora dalle 10:12 alle 18:12, poi 20:27, 0:12 e 6:20
+    - cron: "12 10-18 * * *"
+      timezone: "Europe/Rome"
+    - cron: "27 20 * * *"
+      timezone: "Europe/Rome"
+    - cron: "12 0 * * *"
+      timezone: "Europe/Rome"
+    - cron: "20 6 * * *"
+      timezone: "Europe/Rome"
   workflow_dispatch:
+    inputs:
+      solo_impianti:
+        description: Aggiorna solo gli impianti
+        type: boolean
+        default: false
 # Permessi minimi: solo scrivere i file di dati in questo repository
 permissions:
   contents: write
-concurrency: aggiorna
+# Un run alla volta; quelli in arrivo aspettano in coda invece di annullarsi
+concurrency:
+  group: aggiorna
+  queue: max
 jobs:
   aggiorna:
     runs-on: ubuntu-24.04
@@ -29,12 +43,26 @@ jobs:
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
       - name: Aggiorna i dati
         working-directory: repo
-        run: python3 -I aggiorna.py
+        env:
+          # I due cron della mattina (devono essere scritti come sopra) o la scelta fatta a mano
+          SOLO_IMPIANTI: ${{ github.event.schedule == '27,42,57 7 * * *' || github.event.schedule == '12,27,42,57 8-9 * * *' || inputs.solo_impianti == true }}
+        run: |
+          if [ "$SOLO_IMPIANTI" = "true" ]; then
+            python3 -I aggiorna.py --solo-impianti
+          else
+            python3 -I aggiorna.py
+          fi
       - name: Salva i dati
         working-directory: repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add */data.json riepilogo.json
-          git diff --cached --quiet || git commit -m "Aggiorna dati $(TZ=Europe/Rome date '+%d/%m %H:%M')"
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna dati $(TZ=Europe/Rome date '+%d/%m %H:%M')"
+          # Se nel frattempo qualcuno ha pubblicato su main, rimette i dati nuovi sopra e riprova
+          for n in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs
+          done
           git push
