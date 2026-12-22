@@ -93,8 +93,9 @@ for w in ways:
                 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
 # località
 LUOGHI = [('Aosta 579 m', 45.7319, 7.3192), ('Pila 1.800 m', 45.6884, 7.3110), ('Couis 2', 45.6575, 7.3015), ('Platta de Grevon 2.700 m', 45.6538, 7.3118)]
+SITO = json.load(open(OUT + '/scena.json')).get('sito')  # titolo, vista, località e crediti: scritti a mano, si conservano
 scena = {'_nota': 'Generato da piantina3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Coordinate in metri: x verso est, z verso sud, origine al centro del terreno prima del taglio a sud.',
-         'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [-2100, -1200, 2200, 3100]},  # rettangolo di zona-sci.jpg (Ortofoto VdA 2024)
+         'sito': SITO, 'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [-2100, -1200, 2200, 3100]},  # rettangolo di zona-sci.jpg (Ortofoto VdA 2024)
          'piste': piste, 'impianti': imp,
          'ufficiali': [{'n': k, 'nome': v[0], 'colore': COLORE[v[1]]} for k, v in UFF.items()],
          'luoghi': [{'nome': n, 'x': round((lo - LON0) * KX), 'z': round(-(la - LAT0) * KY)} for n, la, lo in LUOGHI]}

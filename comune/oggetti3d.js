@@ -235,5 +235,9 @@ export function creaOggetti(T, C) {
     p.push(cubo(13.8, 0.12, 0.14, 0, 2.7, 9.6, LEGNO2), cubo(0.9, 2.4, 0.9, 3.6, 8.2, -1.2, '#a7a196'));
     return unisci(p);
   }
-  return { colora, cubo, unisci, sciatore, gatto, fari, cannone, paletto, auto, baita, cabina, seggiola, funivia, fusto, testa, stazione, abete, materialeAlberi, tappeto: () => unisci([cubo(1.2, 0.5, 1.2, 0, 0.25, 0, '#8a8f99')]) };
+  // --- sciovia: asta con piattello (origine al cavo) ---
+  const piattello = () => unisci([cubo(0.3, 0.2, 0.3, 0, 0, 0, FERRO), trave([0, 0, 0], [0, -1.35, 0.25], 0.06, FERRO), tubo(0.2, 0.2, 0.07, 10, 0, -1.4, 0.26, GOMMA)]);
+  // --- vettura di funicolare (origine sul binario) ---
+  const funicolare = () => { const p = [cubo(2.6, 0.5, 14, 0, 0.6, 0, FERRO), cubo(2.7, 0.9, 14, 0, 1.3, 0, ROSSO), cubo(2.6, 1.0, 13.8, 0, 2.2, 0, VETRO), cubo(2.7, 0.35, 14, 0, 2.85, 0, '#eef1f5')]; for (let z = -6; z <= 6; z += 3) p.push(cubo(2.72, 1.0, 0.3, 0, 2.2, z, '#eef1f5')); return unisci(p); };
+  return { piattello, funicolare, colora, cubo, unisci, sciatore, gatto, fari, cannone, paletto, auto, baita, cabina, seggiola, funivia, fusto, testa, stazione, abete, materialeAlberi, tappeto: () => unisci([cubo(1.2, 0.5, 1.2, 0, 0.25, 0, '#8a8f99')]) };
 }

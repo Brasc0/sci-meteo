@@ -10,6 +10,8 @@ COL = {'blue': 'blu', 'red': 'rossa', 'black': 'nera', 'novice': 'blu', 'easy': 
 TIPO = {'gondola': 'telecabina', 'chair_lift': 'seggiovia', 'cable_car': 'funivia', 'magic_carpet': 'tapis roulant', 'platter': 'sciovia', 't-bar': 'sciovia', 'drag_lift': 'sciovia'}
 CR = ("Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo: AWS Terrain Tiles (Copernicus EU-DEM e altre fonti pubbliche)")
 
+STATO = {'cervinia': 'Stato Skilife, orari cervinia.it', 'alagna': 'Stato Skilife, orari Monterosa Ski', 'bormio': 'Stato e orari bormioski.eu', 'san-domenico': 'Stato e orari san-domenico.com'}
+
 # impianti: (nome mostrato, nome in data.json o None se la fonte non lo dà, vie OSM)
 AREE = {
  'cervinia': dict(titolo='CERVINIA 3D', nome='Cervinia', riq=(45.870, 45.990, 7.585, 7.755), cella=50, osm=['cervinia2'], uff=['sl-cervinia'], zona=(45.875, 7.615, 45.965, 7.725),
@@ -138,7 +140,7 @@ for ID in sys.argv[2:]:
         imp.append({'nome': nome, 'chiave': chiave, 'osm': t.get('name'), 'tipo': tipo, 'posti': int(occ) if occ.isdigit() else None, 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
     a, b = xz(A['zona'][2], A['zona'][1]), xz(A['zona'][0], A['zona'][3])
     scena = {'_nota': 'Generato da strumenti/scena3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Metri: x est, z sud, origine al centro del riquadro.',
-             'sito': {'titolo': A['titolo'], 'nome': A['nome'], 'lat': round(LAT0, 3), 'lon': round(LON0, 3), 'vista': A['vista'], 'quotaVista': A['alza'], 'crediti': CR, 'foto': None,
+             'sito': {'titolo': A['titolo'], 'nome': A['nome'], 'lat': round(LAT0, 3), 'lon': round(LON0, 3), 'vista': A['vista'], 'quotaVista': A['alza'], 'crediti': CR + ' · ' + STATO[ID], 'foto': None,
                       'luoghi': [dict(zip(('nome', 'x', 'z'), (n, *map(round, xz(la, lo))))) for n, la, lo in A['luoghi']]},
              'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [round(a[0]), round(a[1]), round(b[0]), round(b[1])]},
              'piste': piste, 'impianti': imp, 'ufficiali': list(UFF.values())}

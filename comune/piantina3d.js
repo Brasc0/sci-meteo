@@ -1,5 +1,6 @@
 // Piantina 3D delle piste: si carica solo quando si preme "Apri la piantina 3D".
-// Dati: 3d/scena.json e 3d/terreno.json (OpenStreetMap + rilievo EU-DEM, precalcolati), 3d/orari.json (pila.it),
+// Vale per tutti i comprensori: nomi, vista iniziale, località e crediti sono in 3d/scena.json (sito).
+// Dati: 3d/scena.json e 3d/terreno.json (OpenStreetMap + rilievo, precalcolati), 3d/orari.json (siti ufficiali),
 // data.json (stato impianti e piste, meteo). Nessuna richiesta verso altri siti.
 // Regola: un impianto si muove solo se è aperto per la fonte, se è dentro l'orario e se il dato è di oggi.
 'use strict';
@@ -117,6 +118,7 @@ function sole(date, lat, lon) {
 }
 
 // ---------- vista ----------
+const testoBreve = (v, n) => typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : null;
 const COLORI = { blu: '#2f7bff', rossa: '#ff2d46', nera: '#17171c', raccordo: '#c9ccd8' };
 const NOMECOL = { blu: 'Blu · facile', rossa: 'Rossa · media', nera: 'Nera · difficile', raccordo: 'Collegamento tra piste' };
 // nome -> parte del link (solo lettere, cifre e trattini)
@@ -137,7 +139,7 @@ async function creaVista(dlg, dir) {
   const ok = r => { if (!r.ok) throw new Error('file mancante: ' + r.url.split('/').pop().split('?')[0]); return r; };
   const ui = costruisciUI(dlg);
   const hashIniziale = location.hash;
-  const [T, ogg, mdet, scena, orari, dati, buf, bufAlb, grezzo] = await Promise.all([
+  const [T, ogg, mdet, scena, orari, dati, buf, { b: bufAlb, u: uAlb }, grezzo] = await Promise.all([
     import('../vendor/three-0.187.0.js'),
     import('./oggetti3d.js'),
     import('./dettagli3d.js'),
@@ -145,12 +147,17 @@ async function creaVista(dlg, dir) {
     fetch(dir + 'orari.json').then(ok).then(r => r.json()),
     fetch('data.json?' + Date.now(), { cache: 'no-store' }).then(ok).then(r => r.json()).catch(() => null),
     fetch(dir + 'terreno.json').then(ok).then(r => r.json()).then(dabase64),
-    fetch(dir + 'alberi.json').then(ok).then(r => r.json()).then(dabase64).catch(() => new ArrayBuffer(0)),
+    fetch(dir + 'alberi.json').then(ok).then(r => r.json()).then(j => ({ b: dabase64(j), u: j.unita > 0 && j.unita <= 2 ? j.unita : 0.25 })).catch(() => ({ b: new ArrayBuffer(0), u: 0.25 })),
     fetch(dir + 'dettagli.json').then(ok).then(r => r.json()).catch(() => null)
   ]);
   const ter = scena && scena.terreno;
   if (!ter || !Number.isInteger(ter.nx) || !Number.isInteger(ter.nz) || buf.byteLength !== ter.nx * ter.nz * 2) throw new Error('rilievo non valido');
   if (!Array.isArray(scena.piste) || !Array.isArray(scena.impianti)) throw new Error('scena non valida');
+  const sito = scena.sito || {}, NOME = testoBreve(sito.nome, 60) || 'Piste', LAT = Number.isFinite(sito.lat) ? sito.lat : 45.8, LON = Number.isFinite(sito.lon) ? sito.lon : 7.6;
+  const terna = (v, d) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite) ? v : d;
+  const VISTA = terna(sito.vista, [450, 2300, -5600]), QV = Number.isFinite(sito.quotaVista) ? sito.quotaVista : 1950;
+  const GRANDE = Math.max(1, Math.hypot(...VISTA) / 6070); // comprensori più larghi di Pila: da lontano piste e cavi restano leggibili
+  ui.nomi(testoBreve(sito.titolo, 40) || NOME, testoBreve(sito.crediti, 300) || '© OpenStreetMap contributors (ODbL)', testoBreve(sito.foto, 500));
   ui.stato('Preparo il rilievo…');
 
   const { nx, nz, cella, x0, z0 } = ter;
@@ -173,7 +180,7 @@ async function creaVista(dlg, dir) {
   const camera = new T.PerspectiveCamera(50, 1, 15, 90000);
   const controls = new T.OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.085;
-  controls.maxPolarAngle = 1.45; controls.minDistance = 150; controls.maxDistance = 20000;
+  controls.maxPolarAngle = 1.45; controls.minDistance = 150; controls.maxDistance = 20000 * GRANDE;
   controls.screenSpacePanning = false;
   controls.touches = { ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_PAN };
 
@@ -198,12 +205,23 @@ async function creaVista(dlg, dir) {
     const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
     idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d;
   }
+  // senza foto dall'alto: colori ricavati da quota e pendenza (bosco sotto 2100 m, prati, roccia)
+  function coloriDaRilievo() {
+    const c = document.createElement('canvas'); c.width = nx; c.height = nz; const x = c.getContext('2d'), im = x.createImageData(nx, nz);
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+      const k = j * nx + i, p = Math.hypot(H[j * nx + Math.min(nx - 1, i + 1)] - H[j * nx + Math.max(0, i - 1)], H[Math.min(nz - 1, j + 1) * nx + i] - H[Math.max(0, j - 1) * nx + i]) / (2 * cella);
+      const r = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1, bosco = H[k] < 2050 + r * 150 && p > 0.22 && r > 0.15;
+      const t = p > 1 ? [112, 104, 96] : bosco ? [30, 58, 32] : H[k] < 2300 ? [104, 118, 70] : [128, 122, 108], v = 0.88 + r * 0.24;
+      im.data.set([t[0] * v, t[1] * v, t[2] * v, 255], k * 4);
+    }
+    x.putImageData(im, 0, 0); return c;
+  }
   const gTer = new T.BufferGeometry();
   gTer.setAttribute('position', new T.BufferAttribute(pos, 3));
   gTer.setAttribute('uv', new T.BufferAttribute(uv, 2));
   gTer.setIndex(new T.BufferAttribute(idx, 1));
   gTer.computeVertexNormals();
-  const texSat = await new Promise((res, rej) => new T.TextureLoader().load(dir + 'satellite.jpg', res, undefined, () => rej(new Error('foto satellitare mancante'))));
+  const texSat = await new Promise(res => new T.TextureLoader().load(dir + 'satellite.jpg', res, undefined, () => res(new T.CanvasTexture(coloriDaRilievo()))));
   texSat.colorSpace = T.SRGBColorSpace; texSat.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   // foto più dettagliata (circa 2 m) solo sulla zona sci; se manca resta la foto di tutto il terreno
   const zr = scena.terreno && Array.isArray(scena.terreno.zonaSci) && scena.terreno.zonaSci.length === 4 && scena.terreno.zonaSci.every(Number.isFinite) ? scena.terreno.zonaSci : null;
@@ -268,8 +286,8 @@ async function creaVista(dlg, dir) {
     const a = bufAlb.byteLength % 6 === 0 ? new Uint16Array(bufAlb) : new Uint16Array(0);
     const nAlb = Math.min(80000, a.length / 3), celle = new Map(), occ = mdet.occupato(grezzo);
     for (let k = 0; k < nAlb; k++) {
-      if (occ(x0 + a[k * 3] / 4, z0 + a[k * 3 + 1] / 4)) continue;
-      const c = Math.floor(a[k * 3] / 4 / RIQ) + ',' + Math.floor(a[k * 3 + 1] / 4 / RIQ); // posizioni in quarti di metro
+      if (occ(x0 + a[k * 3] * uAlb, z0 + a[k * 3 + 1] * uAlb)) continue;
+      const c = Math.floor(a[k * 3] * uAlb / RIQ) + ',' + Math.floor(a[k * 3 + 1] * uAlb / RIQ); // posizioni in unità di uAlb metri
       if (!celle.has(c)) celle.set(c, []); celle.get(c).push(k);
     }
     const ABETI = ['#1d4a2c', '#24563a', '#2b5a2c', '#1a3f2e', '#34602f', '#28502f'].map(h => C(h)), LARICI = ['#6e5a34', '#64532f', '#7a6236'].map(h => C(h)); // d'inverno i larici sono spogli e bruni
@@ -277,7 +295,7 @@ async function creaVista(dlg, dir) {
     for (const l of celle.values()) {
       const m = new T.InstancedMesh(albLontano, mAlb, l.length); let mx = 0, my = 0, mz = 0;
       l.forEach((k, i) => {
-        const x = x0 + a[k * 3] / 4, z = z0 + a[k * 3 + 1] / 4, s = a[k * 3 + 2] / 100, y = quota(x, z), caso = ((k * 7919) % 1000) / 1000, caso2 = ((k * 104729) % 997) / 997;
+        const x = x0 + a[k * 3] * uAlb, z = z0 + a[k * 3 + 1] * uAlb, s = a[k * 3 + 2] / 100, y = quota(x, z), caso = ((k * 7919) % 1000) / 1000, caso2 = ((k * 104729) % 997) / 997;
         const larice = caso < Math.min(0.25, Math.max(0.03, (y - 1500) / 2400)); // più larici verso il limite del bosco (stima, non un rilievo)
         const largo = s * (larice ? 0.68 : 0.82 + caso2 * 0.35);
         d.position.set(x, y - 0.8, z); d.rotation.set((caso - 0.5) * 0.08, k, (caso2 - 0.5) * 0.08); d.scale.set(largo, s * (0.78 + caso2 * 0.5), largo); d.updateMatrix();
@@ -351,7 +369,7 @@ async function creaVista(dlg, dir) {
     if (quota(pts[0][0], pts[0][1]) < quota(pts[pts.length - 1][0], pts[pts.length - 1][1])) pts = pts.slice().reverse();
     const racc = p.colore === 'raccordo' || typeof p.n !== 'string';
     const key = racc ? 'r' + (nRacc++) : 'n' + p.n;
-    if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
+    if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), sigla: typeof p.sigla === 'string' ? p.sigla.slice(0, 8) : racc ? '' : p.n, chiave: p.chiave === undefined ? p.nome : p.chiave, ignota: !racc && p.chiave === null, colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
     gruppi.get(key).tratti.push(pts);
   }
   const piste = [];
@@ -402,23 +420,24 @@ async function creaVista(dlg, dir) {
   for (const g of piste) if (g.n) {
     let best = g.tratti[0]; for (const t of g.tratti) if (t.length > best.length) best = t;
     const v = best[Math.floor(best.length * 0.45)];
-    g.bollo = etichetta(g.n, COLORI[g.colore] || '#666', false); g.bollo.position.set(v[0], quota(v[0], v[1]) + 25, v[1]);
+    g.bollo = etichetta(g.sigla || g.nome.slice(0, 24), COLORI[g.colore] || '#666', false); g.bollo.position.set(v[0], quota(v[0], v[1]) + 25, v[1]);
   }
 
   // --- impianti ---
   const S = 6.5; // seggiole e cabine ingrandite 6,5 volte (+30% su richiesta)
-  const ALT = { seggiovia: 2.9 * S, telecabina: 3.6 * S, funivia: 7 * S, 'tapis roulant': 0.8 }; // altezza del cavo ai piloni
-  const ALTS = { seggiovia: 13, telecabina: 17, funivia: 24, 'tapis roulant': 0.8 };              // altezza del cavo nelle stazioni
-  const PASSO = { seggiovia: 55, telecabina: 110, 'tapis roulant': 10 };
-  const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, 'tapis roulant': 0.8 };
+  const ALT = { seggiovia: 2.9 * S, telecabina: 3.6 * S, funivia: 7 * S, sciovia: 13, funicolare: 1.6, 'tapis roulant': 0.8 }; // altezza del cavo ai piloni
+  const ALTS = { seggiovia: 13, telecabina: 17, funivia: 24, sciovia: 13, funicolare: 1.6, 'tapis roulant': 0.8 };              // altezza del cavo nelle stazioni
+  const PASSO = { seggiovia: 55, telecabina: 110, sciovia: 45, 'tapis roulant': 10 };
+  const COPPIA = t => t === 'funivia' || t === 'funicolare'; // due vetture che vanno e vengono
+  const VEL = { seggiovia: 5, telecabina: 6, funivia: 10, funicolare: 8, sciovia: 3, 'tapis roulant': 0.8 };
   const ACCEL = 3;
   // le seggiole seguono lo zoom: zVei = fattore rispetto a S (più grandi da lontano, più piccole da vicino)
   let zVei = 1;
   const SF = 0.5 * S; // la cabina della funivia è già grande di suo
-  const CALO = { seggiovia: 3.9 * S, telecabina: 4.4 * S, funivia: 9.3 * SF, 'tapis roulant': 0 }; // quanto scende la vettura sotto il cavo
+  const CALO = { seggiovia: 3.9 * S, telecabina: 4.4 * S, funivia: 9.3 * SF, funicolare: 0, sciovia: 10, 'tapis roulant': 0 }; // quanto scende la vettura sotto il cavo
   // forme in oggetti3d.js: colori per vertice, un solo materiale per impianto, così lo stato aperto/chiuso cambia solo l'opacità
   const vettura = im => im.tipo === 'seggiovia' ? FORME.seggiola(im.posti, im.bolla === true).scale(S, S, S) : im.tipo === 'telecabina' ? FORME.cabina(im.posti).scale(S, S, S)
-    : im.tipo === 'funivia' ? FORME.funivia().scale(SF, SF, SF) : FORME.tappeto();
+    : im.tipo === 'funivia' ? FORME.funivia().scale(SF, SF, SF) : im.tipo === 'funicolare' ? FORME.funicolare().scale(2.4, 2.4, 2.4) : im.tipo === 'sciovia' ? FORME.piattello().scale(S, S, S) : FORME.tappeto();
   const VIOLA = C('#b98cff'), GRIGIO = C('#8b8b98'), GIALLO = C('#ffd84a');
   const orariMap = new Map();
   const stag = orari && orari.stagione;
@@ -431,11 +450,11 @@ async function creaVista(dlg, dir) {
     const tipo = im.tipo, hp = ALT[tipo];
     // base di una stazione: quota media tra il centro e il punto più alto dell'edificio, così non finisce nel pendio
     const base = (v, w) => { const l = Math.hypot(w[0] - v[0], w[1] - v[1]) || 1, dx = (w[0] - v[0]) / l, dz = (w[1] - v[1]) / l, c = quota(v[0], v[1]); let m = c; for (const t of [-25, -12, 12, 20]) m = Math.max(m, quota(v[0] + dx * t, v[1] + dz * t)); return (c + m) / 2; };
-    const ult = im.p.length - 1;
-    const pts = im.p.map((v, k) => new T.Vector3(v[0], k === 0 || k === ult ? (tipo === 'tapis roulant' ? quota(v[0], v[1]) : base(v, im.p[k ? ult - 1 : 1])) + ALTS[tipo] : quota(v[0], v[1]) + hp, v[1]));
-    const off = tipo === 'tapis roulant' ? 0.9 : tipo === 'funivia' ? 9 : 6;
+    const ult = im.p.length - 1, basso = tipo === 'tapis roulant' || tipo === 'funicolare';
+    const pts = im.p.map((v, k) => new T.Vector3(v[0], k === 0 || k === ult ? (basso || tipo === 'sciovia' ? quota(v[0], v[1]) : base(v, im.p[k ? ult - 1 : 1])) + ALTS[tipo] : quota(v[0], v[1]) + hp, v[1]));
+    const off = tipo === 'tapis roulant' ? 0.9 : tipo === 'funivia' ? 9 : tipo === 'funicolare' ? 5 : tipo === 'sciovia' ? 4 : 6;
     const piega = (a, b) => { // cavo tra due sostegni: leggera curva verso il basso, mai a meno di 5 m da terra
-      const L = Math.hypot(b.x - a.x, b.z - a.z), n = tipo === 'tapis roulant' || L < 60 ? 1 : Math.min(8, Math.ceil(L / 45)), l = [];
+      const L = Math.hypot(b.x - a.x, b.z - a.z), n = basso || L < 62 ? 1 : Math.min(8, Math.ceil(L / 45)), l = [];
       for (let q = 0; q < n; q++) { const f = q / n, p = a.clone().lerp(b, f); if (q) p.y = Math.max(p.y - Math.min(12, L * 0.07) * f * (1 - f), Math.min(p.y, quota(p.x, p.z) + 5)); l.push(p); }
       return l;
     };
@@ -456,25 +475,25 @@ async function creaVista(dlg, dir) {
     const mCavo = new T.MeshBasicMaterial({ color: VIOLA, transparent: true });
     const segs = []; for (let k = 1; k < giro.length; k++) if (k !== su.length) segs.push([giro[k - 1], giro[k]]);
     const cavi = new T.InstancedMesh(geoCavo, mCavo, segs.length);
-    const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'funivia' ? 2.2 : 1.6; // il fattore 1.3 è in zoomScala
+    const rc = tipo === 'tapis roulant' ? 0.6 : tipo === 'sciovia' ? 1 : tipo === 'funivia' ? 2.2 : 1.6; // il fattore 1.3 è in zoomScala
     const cavoZoom = z => { segs.forEach(([a, b], k) => { dummy.position.copy(a); dummy.lookAt(b); dummy.scale.set(rc * z, rc * z, a.distanceTo(b)); dummy.updateMatrix(); cavi.setMatrixAt(k, dummy.matrix); }); cavi.instanceMatrix.needsUpdate = true; };
     cavoZoom(1);
     gr.add(cavi);
     const mVei = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
-    const n = tipo === 'funivia' ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
+    const n = COPPIA(tipo) ? 2 : Math.max(2, Math.floor(lun / PASSO[tipo]));
     const vei = new T.InstancedMesh(vettura(im), mVei, n); gr.add(vei);
     const mStr = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
-    const piloni = pts.slice(1, -1);
-    if (piloni.length && tipo !== 'tapis roulant') {
-      const pil = new T.InstancedMesh(FORME.fusto(tipo !== 'seggiovia'), mStr, piloni.length), testa = new T.InstancedMesh(FORME.testa(off, tipo), mStr, piloni.length);
+    const sciovia = tipo === 'sciovia', piloni = sciovia ? pts : pts.slice(1, -1), da = sciovia ? 0 : 1; // la sciovia ha un sostegno anche alle estremità, senza stazioni
+    if (piloni.length && !basso) {
+      const pil = new T.InstancedMesh(FORME.fusto(tipo !== 'seggiovia' && !sciovia), mStr, piloni.length), testa = new T.InstancedMesh(FORME.testa(off, sciovia ? 'seggiovia' : tipo), mStr, piloni.length);
       piloni.forEach((p, k) => {
-        const g = quota(p.x, p.z), a = pts[k], b = pts[k + 2], r = Math.atan2(b.x - a.x, b.z - a.z);
+        const g = quota(p.x, p.z), a = pts[Math.max(0, k + da - 1)], b = pts[Math.min(ult, k + da + 1)], r = Math.atan2(b.x - a.x, b.z - a.z);
         dummy.position.set(p.x, g - 3, p.z); dummy.rotation.set(0, r, 0); dummy.scale.set(1, p.y - g + 1.5, 1); dummy.updateMatrix(); pil.setMatrixAt(k, dummy.matrix);
         dummy.position.set(p.x, p.y, p.z); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); testa.setMatrixAt(k, dummy.matrix);
       });
       gr.add(pil, testa);
     }
-    if (tipo !== 'tapis roulant') {
+    if (!basso && !sciovia) {
       const mStaz = new T.MeshLambertMaterial({ vertexColors: true, transparent: true });
       [0, ult].forEach(k => {
         const p = pts[k], q2 = pts[k ? ult - 1 : 1];
@@ -488,7 +507,7 @@ async function creaVista(dlg, dir) {
     }
     const a = pts[0], b = pts[pts.length - 1];
     let lu = 0; for (let k = 1; k < pts.length; k++) lu += Math.hypot(pts[k].x - pts[k - 1].x, pts[k].z - pts[k - 1].z, quota(pts[k].x, pts[k].z) - quota(pts[k - 1].x, pts[k - 1].z));
-    const rec = { cavoZoom, nome: String(im.nome).slice(0, 80), tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mCavo, mStr, gr, pts,
+    const rec = { cavoZoom, nome: String(im.nome).slice(0, 80), chiave: im.chiave === undefined ? im.nome : im.chiave, tipo, posti: Number.isInteger(im.posti) ? im.posti : null, giro, cum, lun, nSu: su.length, n, vei, mVei, mCavo, mStr, gr, pts,
       orario: orariMap.get(im.nome) || null, fase: (impianti.length * 97) % lun, centro: pts[Math.floor(pts.length / 2)].clone(),
       basso: [a.x, a.z, quota(a.x, a.z)], alto: [b.x, b.z, quota(b.x, b.z)], lungh: lu };
     rec.targa = etichetta(rec.nome, '#6d3fe0', false); rec.targa.position.set(b.x, b.y + 45, b.z); rec.targa.center.set(0.5, 0); rec.targa.visible = false;
@@ -505,9 +524,9 @@ async function creaVista(dlg, dir) {
   };
   const posiziona = (im, t) => {
     im.tUlt = t;
-    const giu = CALO[im.tipo] * zVei + 1.5, alza = p => im.tipo === 'tapis roulant' ? p.y : Math.max(p.y, quota(p.x, p.z) + giu); // la vettura ingrandita non deve finire sotto terra
-    if (im.tipo === 'funivia') {
-      const mezzo = im.cum[im.nSu - 1], T_ = mezzo / VEL.funivia / ACCEL;
+    const giu = CALO[im.tipo] * zVei + 1.5, alza = p => im.tipo === 'tapis roulant' || im.tipo === 'funicolare' ? p.y : Math.max(p.y, quota(p.x, p.z) + giu); // la vettura ingrandita non deve finire sotto terra
+    if (COPPIA(im.tipo)) {
+      const mezzo = im.cum[im.nSu - 1], T_ = mezzo / VEL[im.tipo] / ACCEL;
       const ph = (t / T_) % 2, f = 0.5 - 0.5 * Math.cos(Math.PI * (ph < 1 ? ph : 2 - ph));
       [f * mezzo, mezzo + (im.lun - mezzo) * f].forEach((s, k) => { const p = puntoA(im, s); dummy.position.set(p.x, alza(p), p.z); dummy.rotation.set(0, p.r, 0); dummy.scale.set(zVei, zVei, zVei); dummy.updateMatrix(); im.vei.setMatrixAt(k, dummy.matrix); });
     } else {
@@ -524,9 +543,14 @@ async function creaVista(dlg, dir) {
     g.salita = best ? best.nome : null;
   }
   // località: dalle stazioni degli impianti
-  const luogo = (nome, im, dove) => { const r = tronchi(im).sort((a, b) => dove === 'basso' ? a.basso[2] - b.basso[2] : b.alto[2] - a.alto[2])[0]; if (!r) return; const p = r[dove]; const s = etichetta(nome, 'rgba(20,12,38,0.92)', true); s.position.set(p[0], p[2] + 120, p[1]); s.center.set(0.5, 0); luoghi.push(s); };
   const luoghi = [];
-  luogo('Aosta', 'Aosta - Pila', 'basso'); luogo('Pila', 'Pila - Gorraz', 'basso'); luogo('Couis', 'Gorraz - Couis', 'alto'); luogo('Platta de Grevon', 'Couis - Platta de Grevon', 'alto'); luogo('Grand Grimod', 'Gorraz Gran Grimod', 'alto');
+  for (const l of (Array.isArray(sito.luoghi) ? sito.luoghi : [])) {
+    const nome = testoBreve(l && l.nome, 40); if (!nome) continue;
+    let p = Number.isFinite(l.x) && Number.isFinite(l.z) ? [l.x, l.z, quota(l.x, l.z)] : null;
+    if (!p && l.im) { const r = tronchi(l.im).sort((a, b) => l.dove === 'basso' ? a.basso[2] - b.basso[2] : b.alto[2] - a.alto[2])[0]; if (r) p = l.dove === 'basso' ? r.basso : r.alto; }
+    if (!p) continue;
+    const s = etichetta(nome, 'rgba(20,12,38,0.92)', true); s.position.set(p[0], p[2] + 120, p[1]); s.center.set(0.5, 0); luoghi.push(s);
+  }
 
   // --- rifugi, edifici, laghi, cannoni, paletti, sciatori e gatti (dettagli3d.js) ---
   const det = mdet.creaDettagli({ T, C, scene, quota, piste, FORME, etichetta, colori: COLORI, grezzo });
@@ -550,7 +574,7 @@ async function creaVista(dlg, dir) {
       for (let k = 0; k < nN; k++) {
         const m = new T.SpriteMaterial({ map: texNuvola, transparent: true, depthWrite: false, opacity: coperto ? 0.6 : 0.45, color: giorno ? (coperto ? 0xc4c8d2 : 0xffffff) : 0x3a3d48 });
         const s = new T.Sprite(m); const sz = 1800 + ((k * 389) % 2200); s.scale.set(sz, sz * 0.55, 1);
-        s.position.set(((k * 1777) % AREA) - AREA / 2, (tipo === 'nebbia' ? 2100 : 3200) + ((k * 131) % 500), ((k * 2311) % (AREA * 1.6)) - AREA * 0.8);
+        s.position.set(((k * 1777) % AREA) - AREA / 2, (tipo === 'nebbia' ? QV + 150 : QV + 1250) + ((k * 131) % 500), ((k * 2311) % (AREA * 1.6)) - AREA * 0.8);
         s.userData.v = 8 + (k % 7) * 2; meteoGr.add(s); nuvole.push(s);
       }
     }
@@ -592,18 +616,20 @@ async function creaVista(dlg, dir) {
   let movimento = false, statoT = null, met = { tipo: null, testo: '' }, ultimoGiorno = true;
   const finImpianto = (nome, t) => {
     const o = orariMap.get(nome); if (!o) return null;
+    // orari diversi per periodo o giorno: vale la prima voce che comprende la data (giorni: 0 = domenica)
+    for (const v of (Array.isArray(o.calendario) ? o.calendario : [])) if (v && finestreOk(v.orari) && t.data >= v.dal && t.data <= v.al && (!Array.isArray(v.giorni) || v.giorni.includes(t.gs))) return v.orari;
     return finestreOk(o.orariMarVen) && t.gs >= 2 && t.gs <= 5 ? o.orariMarVen : o.orari;
   };
   let chiCe = null;
   function aggiornaStato() {
     const t = adesso(); statoT = t;
-    const inStagione = !stag || (t.data >= stag.dal && t.data <= stag.al);
+    const inStagione = !stag || (t.data >= stag.dal && (!stag.al || t.data <= stag.al));
     const datoOggi = !!(imp && imp.giorno === t.data && !imp.vecchio);
-    let sd = sole(new Date(), 45.67, 7.31);
-    if (/[?&]ora=/.test(location.search)) { const d = new Date(); sd = sole(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(t.min / 60) - 1, t.min % 60)), 45.67, 7.31); }
+    let sd = sole(new Date(), LAT, LON);
+    if (/[?&]ora=/.test(location.search)) { const d = new Date(); sd = sole(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(t.min / 60) - 1, t.min % 60)), LAT, LON); }
     const el = sd.el, az = sd.az, giorno = el > -0.035; ultimoGiorno = giorno;
     const sunDir = new T.Vector3(Math.sin(az) * Math.cos(el), Math.max(Math.sin(el), 0.05), -Math.cos(az) * Math.cos(el)).normalize();
-    // luce sul rilievo: direzione del sole ma mai radente, altrimenti i versanti nord di Pila restano in ombra
+    // luce sul rilievo: direzione del sole ma mai radente, altrimenti i versanti nord restano in ombra
     const luceDir = giorno ? new T.Vector3(sunDir.x, 0, sunDir.z).normalize().multiplyScalar(Math.cos(0.8)).setY(Math.sin(0.8)) : new T.Vector3(0.3, 0.85, -0.4).normalize();
     met = dati ? meteoAdesso(dati, t) : { tipo: null, testo: 'previsione non disponibile' };
     const coperto = met.tipo && met.tipo !== 'sereno' && met.tipo !== 'poco';
@@ -621,22 +647,23 @@ async function creaVista(dlg, dir) {
 
     movimento = false;
     for (const im of impianti) {
-      const src = imp ? (imp.stato.get(im.nome) || null) : null, fin = finImpianto(im.nome, t);
+      const src = imp ? (imp.stato.get(im.chiave) || null) : null, fin = finImpianto(im.nome, t);
       const inOrario = !!fin && inStagione && dentro(fin, t.min);
       let stato;
       if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiuso') stato = 'chiuso'; else if (!datoOggi) stato = 'incerto'; else stato = 'funziona';
       Object.assign(im, { stato, src, fin, inOrario });
       if (stato === 'funziona') movimento = true;
     }
+    const rp = orari && orari.regolaPiste && Number.isInteger(orari.regolaPiste.minuti) ? orari.regolaPiste : { minuti: 0, testo: 'ipotesi' };
     const pOr = orari && orari.piste && finestreOk(orari.piste.orari) ? orari.piste : null;
     for (const g of piste) {
-      // pila.it: le piste aprono con l'impianto che le serve e chiudono 15 minuti dopo
+      // le piste aprono con l'impianto che le serve; a Pila chiudono 15 minuti dopo (regolaPiste in orari.json)
       let fin = null, fonteOr = '';
       const fs = g.salita ? finImpianto(g.salita, t) : null;
-      if (fs) { fin = fs.map(w => [w[0], hmTesto(Math.min(hm(w[1]) + 15, 1439)).padStart(5, '0')]); fonteOr = 'orario di ' + g.salita + ' + 15 minuti (regola pila.it)'; }
-      else if (pOr) { fin = pOr.orari; fonteOr = 'orario generale delle piste (ricavato da pila.it)'; }
+      if (fs) { fin = fs.map(w => [w[0], hmTesto(Math.min(hm(w[1]) + rp.minuti, 1439)).padStart(5, '0')]); fonteOr = 'orario di ' + g.salita + (rp.minuti ? ` + ${rp.minuti} minuti` : '') + ` (${String(rp.testo).slice(0, 80)})`; }
+      else if (pOr) { fin = pOr.orari; fonteOr = 'orario generale delle piste'; }
       const inOrario = !!fin && inStagione && dentro(fin, t.min);
-      const src = g.racc || !imp ? null : imp.pisteChiuse.has(g.nome) ? 'chiusa' : 'aperta';
+      const src = g.racc || g.ignota || !imp ? null : imp.pisteChiuse.has(g.chiave) ? 'chiusa' : 'aperta';
       let stato;
       if (g.racc) stato = inOrario ? 'raccordo' : 'fermo'; else if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiusa') stato = 'chiusa'; else if (!datoOggi) stato = 'incerto'; else stato = 'aperta';
       Object.assign(g, { stato, src, fin, fonteOr, lum });
@@ -646,10 +673,10 @@ async function creaVista(dlg, dir) {
     det.aggiorna({ ...chiCe, sel });
     applicaAspetto();
     // intestazione
-    const nImp = nomiImp.filter(n => tronchi(n)[0].stato === 'funziona').length, nPis = piste.filter(g => g.stato === 'aperta').length, nNum = piste.filter(g => g.n).length;
+    const noti = nomiImp.filter(n => tronchi(n)[0].chiave), nImp = noti.filter(n => tronchi(n)[0].stato === 'funziona').length, nPis = piste.filter(g => g.stato === 'aperta').length, nNum = piste.filter(g => g.n && !g.ignota).length;
     let primo = Infinity; for (const n of nomiImp) { const f = tronchi(n)[0].fin; if (f) for (const w of f) { const a = hm(w[0]); if (a > t.min && a < primo) primo = a; } }
     ui.ora.textContent = 'Ore ' + t.testo;
-    ui.riga.textContent = !inStagione ? 'Fuori stagione' : nImp ? `In funzione ${nImp}/${nomiImp.length} impianti · aperte ${nPis}/${nNum} piste`
+    ui.riga.textContent = !inStagione ? 'Fuori stagione' : nImp ? `In funzione ${nImp}/${noti.length} impianti · aperte ${nPis}/${nNum} piste`
       : impianti.some(im => im.stato === 'incerto') ? 'In orario, ma lo stato di oggi non è ancora arrivato' : primo < Infinity ? `Tutto fermo: primo impianto alle ${hmTesto(primo)}` : 'Tutto fermo: riapre domattina';
     ui.meteoBtn(met, giorno);
     riempiElenco(); riempiMeteo();
@@ -664,25 +691,27 @@ async function creaVista(dlg, dir) {
     for (const g of piste) {
       const u = g.m.uniforms, mia = pSel === g;
       const aperta = g.stato === 'aperta' || g.stato === 'raccordo';
-      let op = aperta ? (g.racc ? 0.8 : 1) : g.stato === 'incerto' ? 0.75 : 0.3;
+      const dubbia = g.stato === 'incerto' || g.stato === 'nd'; // stato non disponibile: né aperta né chiusa
+      let op = aperta ? (g.racc ? 0.8 : 1) : dubbia ? 0.7 : 0.3;
       g.gr.visible = !pSel || mia;
       if (iSel) op *= 0.15;
       if (mia) op = 1;
-      u.uOp.value = op; u.uMorbido.value = aperta || mia || g.stato === 'incerto' ? 0.12 : 0.9;
+      u.uOp.value = op; u.uMorbido.value = aperta || mia || dubbia ? 0.12 : 0.9;
       u.uBordo.value = (aperta && !g.racc) || mia ? 1 : 0; u.uLum.value = g.lum;
       u.uFlusso.value = mia ? 1 : 0;
       const base = C(COLORI[g.colore] || COLORI.raccordo);
-      if (!aperta && g.stato !== 'incerto' && !mia) { const gr = (base.r + base.g + base.b) / 3; base.lerp(new T.Color(gr, gr, gr), 0.6); }
+      if (!aperta && !dubbia && !mia) { const gr = (base.r + base.g + base.b) / 3; base.lerp(new T.Color(gr, gr, gr), 0.6); }
       u.uCol.value.copy(base);
       g.m.depthTest = !mia; g.gr.children.forEach(m => { m.renderOrder = mia ? 6 : 2; });
-      if (g.bollo) { g.bollo.visible = !pSel || mia; g.bollo.material.opacity = mia ? 1 : iSel ? 0.2 : aperta ? 1 : g.stato === 'incerto' ? 0.75 : 0.4; }
+      if (g.bollo) { g.bollo.visible = !pSel || mia; g.bollo.material.opacity = mia ? 1 : iSel ? 0.2 : aperta ? 1 : dubbia ? 0.75 : 0.4; }
     }
     for (const im of impianti) {
       const vivo = im.stato === 'funziona', mio = iSel && iSel === im.nome;
-      let op = vivo ? 1 : im.stato === 'incerto' ? 0.65 : 0.25;
+      const dubbio = im.stato === 'incerto' || im.stato === 'nd';
+      let op = vivo ? 1 : dubbio ? 0.65 : 0.25;
       if (pSel) op *= 0.25; if (iSel && !mio) op *= 0.15; if (mio) op = Math.max(op, 0.9);
       im.mVei.opacity = op; im.mVei.depthWrite = op > 0.5;
-      im.mCavo.opacity = mio ? 1 : op; im.mCavo.color.copy(mio ? GIALLO : vivo || im.stato === 'incerto' ? VIOLA : GRIGIO);
+      im.mCavo.opacity = mio ? 1 : op; im.mCavo.color.copy(mio ? GIALLO : vivo || dubbio ? VIOLA : GRIGIO);
       im.mStr.opacity = Math.min(1, op + 0.15); im.mStr.depthWrite = op > 0.5;
       if (im.gr.userData.mStaz) im.gr.userData.mStaz.opacity = Math.min(1, op + 0.3);
       im.targa.visible = !!mio && im === tronchi(im.nome).sort((a, b) => b.alto[2] - a.alto[2])[0];
@@ -699,7 +728,7 @@ async function creaVista(dlg, dir) {
     else if (stato === 'fermo' && (src === 'aperto' || src === 'aperta')) { s.classList.add('oggi'); s.textContent = femminile ? 'Aperta oggi · fuori orario' : 'Aperto oggi · fermo ora'; }
     else if (stato === 'chiuso' || stato === 'chiusa' || src === 'chiuso' || src === 'chiusa') { s.classList.add('off'); s.textContent = femminile ? 'Chiusa oggi' : 'Chiuso oggi'; }
     else if (stato === 'incerto') { s.classList.add('oggi'); s.textContent = 'Dato non di oggi'; }
-    else { s.textContent = 'n.d.'; }
+    else { s.textContent = 'Stato n.d.'; }
     return s;
   }
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -718,21 +747,24 @@ async function creaVista(dlg, dir) {
     ui.solo.textContent = scheda === 'p' ? 'Solo aperte' : 'Solo aperti'; ui.solo.setAttribute('aria-pressed', String(soloAperte));
     const ap = g => g.src === 'aperta';
     if (scheda === 'p') {
-      const numerate = piste.filter(g => g.n).sort((a, b) => parseInt(a.n) - parseInt(b.n) || a.n.localeCompare(b.n));
+      const numerate = piste.filter(g => g.n).sort((a, b) => a.n.localeCompare(b.n, 'it', { numeric: true })), note = numerate.filter(g => !g.ignota);
+      const rigaPista = g => voce(g.sigla || '●', COLORI[g.colore], g.nome, `${km(g.prof.lun)} · ${mt(g.prof.alto[2] - g.prof.basso[2])} di dislivello`, pillola(g.stato, g.src, true), () => seleziona({ k: 'p', o: g }, true), g.src === 'chiusa');
       for (const [col, tit] of [['blu', 'Piste blu · facili'], ['rossa', 'Piste rosse · medie'], ['nera', 'Piste nere · difficili']]) {
-        const righe = numerate.filter(g => g.colore === col && (!soloAperte || ap(g)));
+        const righe = note.filter(g => g.colore === col && (!soloAperte || ap(g)));
         if (!righe.length) continue;
-        const tutte = numerate.filter(g => g.colore === col);
+        const tutte = note.filter(g => g.colore === col);
         L.append(el('div', 'p3d-grp', `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte oggi`));
-        righe.forEach(g => L.append(voce(g.n, COLORI[g.colore], g.nome, `${km(g.prof.lun)} · ${mt(g.prof.alto[2] - g.prof.basso[2])} di dislivello`, pillola(g.stato, g.src, true), () => seleziona({ k: 'p', o: g }, true), g.src === 'chiusa')));
+        righe.forEach(g => L.append(rigaPista(g)));
       }
+      const senzaStato = soloAperte ? [] : numerate.filter(g => g.ignota);
+      if (senzaStato.length) { L.append(el('div', 'p3d-grp', 'Altre piste · stato non disponibile')); senzaStato.forEach(g => L.append(rigaPista(g))); }
       // piste ufficiali non disegnate (mancano su OpenStreetMap)
       const disegnate = new Set(numerate.map(g => g.n));
       const mancanti = (Array.isArray(scena.ufficiali) ? scena.ufficiali : []).filter(u => u && typeof u.n === 'string' && !disegnate.has(u.n));
-      const righeM = mancanti.filter(u => !soloAperte || (imp && !imp.pisteChiuse.has(String(u.nome))));
+      const righeM = mancanti.filter(u => !soloAperte || (imp && !imp.pisteChiuse.has(String(u.chiave || u.nome))));
       if (righeM.length) {
         L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (mancano su OpenStreetMap)'));
-        righeM.forEach(u => { const ch = imp ? imp.pisteChiuse.has(String(u.nome)) : null; const pl = el('span', 'p3d-pill' + (ch === false ? ' oggi' : ch ? ' off' : ''), ch === null ? 'n.d.' : ch ? 'Chiusa oggi' : 'Aperta oggi'); L.append(voce(u.n, COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, ch)); });
+        righeM.forEach(u => { const ch = imp ? imp.pisteChiuse.has(String(u.chiave || u.nome)) : null; const pl = el('span', 'p3d-pill' + (ch === false ? ' oggi' : ch ? ' off' : ''), ch === null ? 'n.d.' : ch ? 'Chiusa oggi' : 'Aperta oggi'); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, ch)); });
       }
       if (!L.children.length) L.append(el('p', 'p3d-vuoto', 'Nessuna pista aperta oggi.'));
     } else if (scheda === 'r') {
@@ -740,21 +772,21 @@ async function creaVista(dlg, dir) {
       det.rifugi.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'it')).forEach(r => L.append(voce(r.tipo[0], '#b4530f', r.nome, `${r.tipo} · ${mt(r.y)}`, null, () => seleziona({ k: 'r', o: r }, true))));
       L.append(el('p', 'p3d-fonte', 'Posizioni da OpenStreetMap. Non sappiamo se oggi sono aperti: tocca un nome per i dettagli.'));
     } else {
-      for (const [tipi, tit] of [[['telecabina', 'funivia'], 'Telecabine e funivia'], [['seggiovia'], 'Seggiovie'], [['tapis roulant'], 'Tapis roulant']]) {
+      for (const [tipi, tit] of [[['telecabina', 'funivia', 'funicolare'], 'Telecabine, funivie e funicolari'], [['seggiovia'], 'Seggiovie'], [['sciovia'], 'Sciovie'], [['tapis roulant'], 'Tapis roulant']]) {
         const nomi = nomiImp.filter(n => tipi.includes(tronchi(n)[0].tipo) && (!soloAperte || tronchi(n)[0].src === 'aperto'));
         if (!nomi.length) continue;
         L.append(el('div', 'p3d-grp', tit));
         nomi.forEach(n => {
           const tr = tronchi(n), im = tr[0], b = tr.reduce((a, x) => x.basso[2] < a[2] ? x.basso : a, tr[0].basso), a = tr.reduce((s, x) => x.alto[2] > s[2] ? x.alto : s, tr[0].alto);
-          L.append(voce(im.tipo === 'seggiovia' ? 'S' : im.tipo === 'funivia' ? 'F' : im.tipo === 'telecabina' ? 'T' : 'R', '#6d3fe0', n, `${mt(b[2])} → ${mt(a[2])}${im.fin ? ' · ' + testoFin(im.fin) : ''}`, pillola(im.stato, im.src, false), () => seleziona({ k: 'i', o: n }, true), im.src === 'chiuso'));
+          L.append(voce({ seggiovia: 'S', funivia: 'F', telecabina: 'T', sciovia: 'Sc', funicolare: 'Fu' }[im.tipo] || 'R', '#6d3fe0', n, `${mt(b[2])} → ${mt(a[2])}${im.fin ? ' · ' + testoFin(im.fin) : ''}`, pillola(im.stato, im.src, false), () => seleziona({ k: 'i', o: n }, true), im.src === 'chiuso'));
         });
       }
-      const nonDis = imp ? [...imp.stato.keys()].filter(n => !nomiImp.includes(n)) : [];
+      const nonDis = imp ? [...imp.stato.keys()].filter(n => !impianti.some(im => im.chiave === n)) : [];
       if (nonDis.length && !soloAperte) { L.append(el('div', 'p3d-grp', 'Non disegnati sul 3D')); nonDis.forEach(n => L.append(voce('·', '#555', n, 'manca su OpenStreetMap', el('span', 'p3d-pill' + (imp.stato.get(n) === 'aperto' ? ' oggi' : ' off'), imp.stato.get(n) === 'aperto' ? 'Aperto oggi' : 'Chiuso oggi'), null, imp.stato.get(n) !== 'aperto'))); }
     }
     const nota = el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + ' · Orari: ' + (orari && orari.fonte ? `${orari.fonte}, verificati il ${orari.verificato}` : 'n.d.') + '.');
     L.append(nota);
-    ui.somma.textContent = imp ? `Oggi aperte ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n).length} piste disegnate · ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.length} impianti` : 'Stato di oggi non disponibile';
+    ui.somma.textContent = imp ? `Oggi aperte ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n && !g.ignota).length} piste disegnate · ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.filter(n => tronchi(n)[0].chiave).length} impianti` : 'Stato di oggi non disponibile';
   }
   ui.tabP.addEventListener('click', () => { scheda = 'p'; riempiElenco(); });
   ui.tabI.addEventListener('click', () => { scheda = 'i'; riempiElenco(); });
@@ -817,7 +849,7 @@ async function creaVista(dlg, dir) {
     for (const v of pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
     const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2, dim = Math.max(mxx - mnx, mxz - mnz, 300);
     let dx = alto[0] - basso[0], dz = alto[1] - basso[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
-    let px = -dz, pz = dx; if (pz > 0) { px = -px; pz = -pz; }
+    let px = -dz, pz = dx; if (px * VISTA[0] + pz * VISTA[2] < 0) { px = -px; pz = -pz; }
     const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth;
     const d = dim * (ritratto ? 1.35 : 1.05) + 300, hm_ = (alto[2] + basso[2]) / 2;
     const dirx = -dx * 0.75 + px * 0.55, dirz = -dz * 0.75 + pz * 0.55, dl = Math.hypot(dirx, dirz) || 1;
@@ -831,7 +863,7 @@ async function creaVista(dlg, dir) {
     let righe = [];
     if (s.k === 'p') {
       const g = s.o, pr = g.prof;
-      const bd = el('span', 'p3d-bd', g.n || '↔'); bd.style.background = COLORI[g.colore] || '#888';
+      const bd = el('span', 'p3d-bd', g.sigla || (g.n ? '●' : '↔')); bd.style.background = COLORI[g.colore] || '#888';
       const tt = el('div'); tt.append(el('h3', null, g.nome), el('div', 'p3d-mt', NOMECOL[g.colore] || ''));
       hd.append(bd, tt);
       S_.append(x, hd);
@@ -842,17 +874,17 @@ async function creaVista(dlg, dir) {
       S_.append(dl);
       if (pr.cat.length > 2) S_.append(disegnaProfilo(pr, COLORI[g.colore] || '#ccc'));
       if (g.fonteOr) righe.push('Orario: ' + g.fonteOr + '.');
-      righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo EU-DEM: approssimate.');
+      righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo: approssimate.');
+      if (g.ignota) righe.push('Tracciato e colore da OpenStreetMap: la fonte dello stato non ha questa pista, quindi non sappiamo se è aperta.');
     } else if (s.k === 'r') {
       const r = s.o, bd = el('span', 'p3d-bd', r.tipo[0]); bd.style.background = '#b4530f';
       const tt = el('div'); tt.append(el('h3', null, r.nome), el('div', 'p3d-mt', r.tipo)); hd.append(bd, tt); S_.append(x, hd);
-      stat('Quota', mt(r.y)); if (r.pista) { stat('Pista più vicina', `${r.pista.n} ${r.pista.nome}`); stat('Distanza', '~' + Math.max(10, Math.round(r.dist / 10) * 10) + ' m'); }
-      S_.append(dl); if (r.orari) righe.push('Orari secondo pila.it (letti il ' + det.data + '): ' + r.orari + '.');
-      righe.push('Posizione da OpenStreetMap. ' + (r.orari ? 'Potrebbero cambiare: conferma con il locale.' : 'Orari non trovati su pila.it: chiedi al locale.'));
+      stat('Quota', mt(r.y)); S_.append(dl);
+      if (r.orari) { const o = el('p', 'p3d-orari'); o.append(el('b', null, 'Orari: '), document.createTextNode(r.orari)); S_.append(o); righe.push('Orari' + (r.fonteOrari ? ' da ' + r.fonteOrari : '') + ', letti il ' + det.data + ': possono cambiare.'); }
     } else {
       const tr = tronchi(s.o), im = tr[0];
       const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
-      const bd = el('span', 'p3d-bd', im.tipo[0].toUpperCase()); bd.style.background = '#6d3fe0';
+      const bd = el('span', 'p3d-bd', im.tipo === 'sciovia' ? 'Sc' : im.tipo === 'funicolare' ? 'Fu' : im.tipo[0].toUpperCase()); bd.style.background = '#6d3fe0';
       const tt = el('div'); tt.append(el('h3', null, im.nome), el('div', 'p3d-mt', im.tipo.charAt(0).toUpperCase() + im.tipo.slice(1) + (im.posti ? ' · ' + im.posti + ' posti' : '') + (tr.length > 1 ? ' · ' + tr.length + ' tronchi' : '')));
       hd.append(bd, tt); S_.append(x, hd);
       const st = el('div', 'p3d-st'); st.append(pillola(im.stato, im.src, false)); if (im.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(im.fin)));
@@ -860,17 +892,17 @@ async function creaVista(dlg, dir) {
       stat('Lunghezza', km(tr.reduce((s2, x2) => s2 + x2.lungh, 0))); stat('Dislivello', mt(a[2] - b[2])); stat('Partenza', mt(b[2])); stat('Arrivo', mt(a[2]));
       S_.append(dl);
       if (im.orario && typeof im.orario.nota === 'string') righe.push(im.orario.nota.slice(0, 200));
-      if (im.orario && im.orario.ipotesi) righe.push('Orario: ipotesi, non pubblicato da pila.it.');
+      if (im.orario && im.orario.ipotesi) righe.push('Orario: ipotesi, non pubblicato dal sito ufficiale.');
     }
     const cond = el('button', 'p3d-btn p3d-cond', 'Condividi'); cond.type = 'button';
     cond.addEventListener('click', async () => {
-      const url = location.href, titolo = 'Pila 3D · ' + (s.k === 'i' ? s.o : s.o.nome);
+      const url = location.href, titolo = NOME + ' 3D · ' + (s.k === 'i' ? s.o : s.o.nome);
       if (navigator.share) { try { await navigator.share({ title: titolo, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(url); cond.textContent = 'Link copiato'; } catch (e) { cond.textContent = 'Copia il link dalla barra'; }
     });
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
-    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-fonte'), l = el('a', null, 'Pagina su pila.it'); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; l.style.color = 'var(--vi)'; f.append(l); S_.append(f); }
+    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, 'Sito: ' + new URL(s.o.pagina).hostname.replace(/^www\./, '')); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 
@@ -908,11 +940,11 @@ async function creaVista(dlg, dir) {
     timerTocco = setTimeout(() => { const b = cerca(cx, cy); if (b) { scheda = b.k; seleziona(b, true); } else if (sel) seleziona(null); }, 330);
   });
 
-  // --- vista iniziale: da valle (Aosta), bassa, per vedere tutta la ramificazione delle piste ---
+  // --- vista iniziale: da valle, bassa, per vedere tutta la ramificazione delle piste ---
   let mnx = Infinity, mxx = -Infinity, mnz = Infinity, mxz = -Infinity;
   for (const g of piste) if (!g.racc) for (const v of g.pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
-  const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2 + 500;
-  const vista0 = () => { const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth; const d = ritratto ? 1.25 : 1; return { tgt: new T.Vector3(cx, 1950, cz), cam: new T.Vector3(cx + 450 * d, 1950 + 2300 * d, cz - 5600 * d) }; };
+  const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2 - Math.sign(VISTA[2]) * 500;
+  const vista0 = () => { const ritratto = ui.canvas.clientHeight > ui.canvas.clientWidth; const d = ritratto ? 1.25 : 1; return { tgt: new T.Vector3(cx, QV, cz), cam: new T.Vector3(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d) }; };
   { const v = vista0(); controls.target.copy(v.tgt); camera.position.copy(v.cam); controls.update(); }
   ui.vista.addEventListener('click', () => { seleziona(null); vola(vista0()); });
 
@@ -932,7 +964,7 @@ async function creaVista(dlg, dir) {
     const t = controls.target, lx = Math.max(x0, Math.min(-x0, t.x)), lz = Math.max(z0, Math.min(z0 + (nz - 1) * cella, t.z));
     if (lx !== t.x || lz !== t.z) { camera.position.x += lx - t.x; camera.position.z += lz - t.z; t.x = lx; t.z = lz; }
     cielo.position.copy(camera.position);
-    zoomScala(); dettaglioAlberi(); det.distanza(camera.position.distanceTo(controls.target)); det.targhe(camera, sel);
+    zoomScala(); dettaglioAlberi(); det.distanza(camera.position.distanceTo(controls.target), uZoom.value); det.targhe(camera, sel);
     const flusso = sel && sel.k === 'p' && !ridotto();
     if (flusso) sel.o.m.uniforms.uT.value = tempo;
     if (movimento) for (const im of impianti) if (im.stato === 'funziona') posiziona(im, tempo);
@@ -950,9 +982,9 @@ async function creaVista(dlg, dir) {
     const d = camera.position.distanceTo(controls.target);
     if (!forza && zUlt && Math.abs(d / zUlt - 1) < 0.06) return;
     zUlt = d;
-    uZoom.value = Math.min(1.8, Math.max(0.35, d / 2800));
+    uZoom.value = Math.min(1.8 * GRANDE, Math.max(0.35, d / 2800));
     zVei = Math.min(2.6, Math.max(0.5, d / 1700));
-    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3, Math.max(0.14, d / 2000))); posiziona(im, im.tUlt || 0); }
+    for (const im of impianti) { im.cavoZoom(1.3 * Math.min(3 * GRANDE, Math.max(0.14, d / 2000))); posiziona(im, im.tUlt || 0); }
   }
   function richiedi() { if (!raf && !inFrame && !chiuso && !nascosto) { ultimo = performance.now(); raf = requestAnimationFrame(frame); } }
   controls.addEventListener('change', richiedi);
@@ -1013,7 +1045,7 @@ function costruisciUI(dlg) {
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const canvas = el('canvas', 'p3d-canvas'); canvas.setAttribute('aria-label', 'Piantina 3D di piste e impianti. Un dito ruota e inclina, due dita spostano e ingrandiscono, doppio tocco centra. Tocca una pista o un impianto per i dettagli.');
   const testa = el('div', 'p3d-testa');
-  const tit = el('div'); const h = el('b', 'p3d-titolo', 'PILA 3D'); const ora = el('div', 'p3d-ora'); const riga = el('div', 'p3d-riga');
+  const tit = el('div'); const h = el('b', 'p3d-titolo', 'PISTE 3D'); const ora = el('div', 'p3d-ora'); const riga = el('div', 'p3d-riga');
   tit.append(h, ora, riga);
   const meteoApri = el('button', 'p3d-btn p3d-wx', '…'); meteoApri.type = 'button'; meteoApri.setAttribute('aria-expanded', 'false');
   testa.append(tit, meteoApri);
@@ -1033,10 +1065,10 @@ function costruisciUI(dlg) {
   const piede = el('div', 'p3d-barra p3d-piede'); const somma = el('span', 'p3d-somma'); const vista = el('button', 'p3d-btn', 'Vista da valle'); vista.type = 'button';
   const sciatori = el('button', 'p3d-btn', 'Sciatori'); sciatori.type = 'button'; sciatori.title = 'Mostra o nascondi sciatori e gatti delle nevi (decorativi)';
   piede.append(solo, sciatori, vista);
-  const crediti = el('div', 'p3d-crediti', 'Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo EU-DEM (Copernicus) via AWS Terrain Tiles · Foto: Estratto dall\'Ortofoto 2024 di proprietà della Regione autonoma Valle d\'Aosta, CC BY 4.0 (ridotta, ritagliata, con neve aggiunta) · Stato Skilife, orari pila.it, meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite. Sciatori, gatti delle nevi e auto sono decorativi.');
+  const crediti = el('div', 'p3d-crediti');
   cass.append(maniglia, barra, lista, somma, piede, crediti);
-  const carico = el('div', 'p3d-carico', 'Caricamento di Pila…');
-  const mini = el('div', 'p3d-mini', '© OpenStreetMap · EU-DEM · Ortofoto 2024 Regione autonoma Valle d\'Aosta CC BY 4.0');
+  const carico = el('div', 'p3d-carico', 'Caricamento della piantina 3D…');
+  const mini = el('div', 'p3d-mini');
   area.append(canvas, testa, meteo, scheda, aiuto, mini, cass, carico);
   const cassetto = aperto => { cass.classList.toggle('aperto', aperto); apri.textContent = aperto ? 'Chiudi ▾' : 'Elenco ▴'; apri.setAttribute('aria-expanded', String(aperto)); };
   apri.addEventListener('click', () => cassetto(!cass.classList.contains('aperto')));
@@ -1046,9 +1078,14 @@ function costruisciUI(dlg) {
     canvas, ora, riga, meteo, meteoApri, scheda, lista, tabP, tabI, tabR, solo, sciatori, somma, vista,
     cassetto,
     conSel: on => { area.classList.toggle('consel', on); },
+    nomi: (titolo, dati, foto) => {
+      h.textContent = titolo;
+      crediti.textContent = dati + (foto ? ' · Foto: ' + foto : '') + ' · Meteo Open-Meteo · Tracciati approssimativi, seggiole ingrandite. Sciatori, gatti delle nevi e auto sono decorativi.';
+      mini.textContent = '© OpenStreetMap' + (foto ? ' · foto: vedi Elenco' : '');
+    },
     stato: t => { carico.textContent = t; },
     pronto: () => { carico.hidden = true; setTimeout(() => { aiuto.classList.add('via'); }, 5000); },
     meteoBtn: (met, giorno) => { meteoApri.textContent = (met.tipo ? (ICONA[met.tipo] || '') : '–') + (met.t != null ? ' ' + Math.round(met.t) + '°' : '') + (giorno ? '' : ' · notte'); meteoApri.setAttribute('aria-label', 'Meteo: ' + (met.testo || 'non disponibile')); },
-    svuota() { area.textContent = ''; const c = document.createElement('div'); c.className = 'p3d-carico'; c.textContent = 'Caricamento di Pila…'; area.append(c); }
+    svuota() { area.textContent = ''; const c = document.createElement('div'); c.className = 'p3d-carico'; c.textContent = 'Caricamento della piantina 3D…'; area.append(c); }
   };
 }
