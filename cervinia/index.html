@@ -69,6 +69,7 @@ dialog.zoom .dlgimg img{width:250%;max-width:none;max-height:none}
 ul{padding-inline-start:20px;margin:.4em 0}
 li{margin:3px 0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.src a{display:inline-block;padding:7px 0}
 .src h3{color:var(--vi);font-size:17px;margin:0 0 6px}
 .src li{list-style:none;margin:0 0 8px}.src ul{padding:0}
 .src .mute{display:block}
@@ -147,7 +148,7 @@ footer{margin-top:28px;font-size:12px}
     <div class="mute">Impianti aperti</div>
     <div class="big" id="imp">…</div>
     <div class="bar"><i id="impbar"></i></div>
-    <p id="impnota" class="ora">Caricamento…</p><p class="mute">Ambito impianti e piste: Solo il lato italiano (Breuil-Cervinia), senza Zermatt.</p>
+    <p id="impnota" class="ora">Caricamento…</p><p class="mute">Ambito impianti e piste: Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.</p>
   </div>
   <div>
     <div class="stat"><div class="mute">Piste aperte</div><b id="piste">…</b><div class="bar"><i id="pistebar"></i></div></div>
@@ -246,7 +247,7 @@ dialog.p3d [hidden]{display:none!important}
 </style>
 <div class="p3dbox" id="p3d" data-dir="3d/">
 <button type="button" class="p3dprev" id="p3dApri" aria-label="Apri la piantina 3D"><img src="3d/anteprima.jpg" alt="Anteprima della piantina 3D vista da valle" width="640" height="360" loading="lazy"><span class="p3dbtn">Apri la piantina 3D</span></button>
-<p class="mute" id="p3dMsg">Piste e impianti in 3D: si ruota, si inclina e si ingrandisce con le dita; tocca una pista o un impianto per vederla da sola, con nome, quote e pendenza. Stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa 4,4 MB.</p>
+<p class="mute" id="p3dMsg">Piste e impianti in 3D: si ruota, si inclina e si ingrandisce con le dita; tocca una pista o un impianto per vederla da sola, con nome, quote e pendenza. Stato di oggi, gli orari di apertura e la previsione meteo dell'ora. Dentro c'è l'elenco di piste e impianti aperti e chiusi. Scarica circa 4,5 MB.</p>
 <p class="mute" style="font-size:12px">Piste e impianti © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Rilievo: AWS Terrain Tiles; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. Foto: Estratto dall&#x27;Ortofoto 2024 di proprietà della Regione autonoma Valle d&#x27;Aosta (<a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a>) · ©swisstopo (ridotte, ritagliate, con neve aggiunta). Stato Skilife, orari cervinia.it. Meteo: previsione Open-Meteo.</p>
 </div>
 <dialog id="p3dDlg" class="p3d" aria-label="Piantina 3D delle piste">
@@ -264,20 +265,21 @@ dialog.p3d [hidden]{display:none!important}
 <h2 id="fonti">Fonti</h2>
 <div class="fonti"><div class="cols src">
   <div><h3>Meteo</h3><ul>
-    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>
-    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, CC BY 4.0</span></li>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
     <li><a href="https://cf.regione.vda.it/it/bollettino-meteo" rel="noopener noreferrer">Centro Funzionale VdA, bollettino meteo</a><span class="mute" id="srcCf"></span></li>
     <li><a href="https://www.3bmeteo.com/meteo/breuilcervinia" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)</span></li>
   </ul></div>
   <div><h3>Impianti</h3><ul>
-    <li><a href="https://www.skilife.ski/cervinia/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti</a><span class="mute" id="srcImp"></span></li>
+    <li><a href="https://www.skilife.ski/cervinia/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti (Breuil-Cervinia)</a><span class="mute" id="srcImp"></span></li>
+    <li><a href="https://www.skilife.ski/valtournenche/piste-e-impianti/" rel="noopener noreferrer">Skilife, piste e impianti (Valtournenche)</a><span class="mute"></span></li>
     <li><a href="https://www.cervinia.it/" rel="noopener noreferrer">cervinia.it (sito del comprensorio)</a><span class="mute">Da consultare a mano</span></li>
   </ul></div>
   <div><h3>Neve e valanghe</h3><ul>
     <li><a href="https://bollettinovalanghe.regione.vda.it/home" rel="noopener noreferrer">Bollettino valanghe, AINEVA Valle d&#x27;Aosta</a><span class="mute" id="srcVal"></span></li>
   </ul></div>
   <div><h3>Piantina</h3><ul>
-    <li><a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors (ODbL)</a><span class="mute">Piantina disegnata da questi dati. Solo il lato italiano. Disegnate 41 piste su 50, le altre sono in legenda come non disegnate. Sigle e colori ufficiali (Skilife e cervinia.it). La zona di Valtournenche è disegnata senza numeri. Tracciati approssimativi.</span></li>
+    <li><a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap contributors (ODbL)</a><span class="mute">Piantina disegnata da questi dati. Solo il lato italiano. Disegnate le 50 piste di Breuil-Cervinia e 21 su 23 di Valtournenche. Tracciati approssimativi.</span></li>
   </ul></div>
 </div></div>
 <footer class="mute">

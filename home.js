@@ -20,9 +20,12 @@ const attesa=(datoIso,lettoIso)=>{
 const oraImp=i=>{
   if(!i.impiantiOraDatoIso)return 'Ora del dato non indicata dalla fonte'+(i.impiantiLettoIso?` (letto alle ${ora(i.impiantiLettoIso)})`:'');
   const diOggi=giornoIso(i.impiantiOraDatoIso)===oggiIso();
-  const vecchio=i.impiantiLettoIso&&new Date(i.impiantiLettoIso)-new Date(i.impiantiOraDatoIso)>2*3600e3;
+  const vecchio=diOggi&&i.impiantiLettoIso&&new Date(i.impiantiLettoIso)-new Date(i.impiantiOraDatoIso)>2*3600e3;
   const q=diOggi?ora(i.impiantiOraDatoIso):esc(i.impiantiOraDato);
-  return vecchio?`Ultimo dato disponibile: ${diOggi?'ore ':''}${q}`:`Dato ${diOggi?'delle':'del'} ${q}`;
+  // la fonte può cambiare i numeri senza spostare la sua ora: conta anche l'ora di lettura
+  const sera=i.impiantiSerale?`, chiusura serale alle ${ora(i.impiantiSerale)}`:'';
+  if(vecchio){const l=giornoIso(i.impiantiLettoIso)===oggiIso()?`alle ${ora(i.impiantiLettoIso)}`:`il ${giornoIso(i.impiantiLettoIso).split('-').reverse().slice(0,2).join('/')} alle ${ora(i.impiantiLettoIso)}`;return `Letto ${l} (ora della fonte: ${q})${sera}`;}
+  return `Dato ${diOggi?'delle':'del'} ${q}${sera}`;
 };
 fetch('riepilogo.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   $('upd').textContent=d.aggiornatoCompleto&&d.aggiornatoCompleto!==d.aggiornato?`Impianti aggiornati ${d.aggiornato} · meteo e valanghe ${d.aggiornatoCompleto}`:'Aggiornato '+d.aggiornato;

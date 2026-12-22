@@ -170,7 +170,7 @@ class TestiImpianti(unittest.TestCase):
     def test_ora_del_dato_presente(self):
         imp = dict(self.BASE, fonte="Skilife", aggiornatoFonte="venerdì 18/12, ore 8:30", letto="venerdì 18/12, ore 20:26")
         t = A.descr_ora_impianti(imp)
-        self.assertEqual(t, "dato del venerdì 18/12, ore 8:30")
+        self.assertEqual(t, "ora indicata dalla fonte: venerdì 18/12, ore 8:30, letto venerdì 18/12, ore 20:26")
 
     def test_ora_del_dato_assente(self):
         imp = dict(self.BASE, fonte="bormioski.eu", aggiornatoFonte=None, letto="venerdì 18/12, ore 20:26")
@@ -214,6 +214,60 @@ class Valanghe(unittest.TestCase):
         self.assertEqual(v["max"], 4)
         self.assertEqual(v["validoFino"], "sabato 19/12, ore 17:00")
         self.assertEqual(sorted(v["zoneNelBollettino"]), ["Due", "Tre", "Uno"])
+
+
+    def test_limite_del_bosco(self):
+        bul = {"dangerRatings": [{"mainValue": "low", "elevation": {"upperBound": "treeline"}},
+                                 {"mainValue": "moderate", "elevation": {"lowerBound": "2200"}}]}
+        self.assertEqual(A.descrivi(bul), (2, "1 debole sotto il limite del bosco; 2 moderato sopra 2200 m"))
+
+
+class StatiPiste(unittest.TestCase):
+    def test_riservata_nd_e_nomi_doppi(self):
+        r = [("CIELO ALTO", "16", "Chiuso"), ("CIELO ALTO", "16BI", "Aperto"), ("DEL MONTE", "C11", "Aperto riservata"),
+             ("X", "1", "N/D"), ("Y", "2", "Aperto")]
+        self.assertEqual(A.stati_piste(r), (["CIELO ALTO (16)"], ["DEL MONTE"], ["X"]))
+
+
+class ChiusuraSerale(unittest.TestCase):
+    def imp(self, ora, aperti):
+        iso = f"{ora}+01:00"
+        return {"aperti": aperti, "totale": 15, "piste": {"aperte": aperti * 2, "totale": 50}, "listaAperti": ["a"] * aperti,
+                "listaChiusi": [], "pisteChiuse": [], "telecabinaAperta": None, "aggiornatoFonte": ora,
+                "aggiornatoFonteIso": iso, "letto": "l", "lettoIso": iso}
+
+    def test_sera_mostra_la_giornata(self):
+        g = A.con_giornata(self.imp("2026-12-21T14:49", 14), None)
+        self.assertIsNone(g["serale"])
+        s = A.con_giornata(self.imp("2026-12-21T16:49", 1), g)
+        self.assertEqual((s["aperti"], s["serale"]["aperti"], s["aggiornatoFonte"]), (14, 1, "2026-12-21T14:49"))
+        s2 = A.con_giornata(self.imp("2026-12-21T16:49", 1), s)  # riletto dopo mezzanotte: la fonte dà ancora ieri
+        self.assertEqual((s2["aperti"], s2["serale"]["aperti"]), (14, 1))
+
+    def test_nuovo_giorno_e_chiusure_vere(self):
+        g = A.con_giornata(self.imp("2026-12-21T14:49", 14), None)
+        n = A.con_giornata(self.imp("2026-12-22T09:03", 8), g)
+        self.assertEqual((n["aperti"], n["serale"]), (8, None))
+        v = A.con_giornata(self.imp("2026-12-21T15:10", 3), g)  # calo prima delle 16 (es. vento): resta il dato vero
+        self.assertEqual((v["aperti"], v["serale"]), (3, None))
+        z = A.con_giornata(self.imp("2026-12-22T17:00", 1), g)  # giornata di un altro giorno: non si usa
+        self.assertEqual((z["aperti"], z["serale"]), (1, None))
+
+    def test_primo_avvio_usa_il_dato_vecchio(self):
+        s = A.con_giornata(self.imp("2026-12-21T16:49", 1), self.imp("2026-12-21T14:49", 14))
+        self.assertEqual(s["aperti"], 14)
+
+
+class NotteInCorso(unittest.TestCase):
+    def test_ore_da_mezzanotte_alle_6(self):
+        per, ist = A.periodi_openmeteo(hourly_openmeteo("2026-12-20", 100, neve=lambda h: 1.0))
+        g = A.giorni_da(per, ist, ora("2026-12-20", 0) + timedelta(minutes=46))
+        self.assertEqual((g[0]["data"], g[0]["neveCm"], g[0]["oggiDaAdesso"]), ("2026-12-19", 6.0, True))
+        self.assertEqual(g[0]["finestra"], "dalle 0:00 alle 6 di oggi")
+        self.assertEqual(g[1]["data"], "2026-12-20")
+        self.assertFalse(g[1]["oggiDaAdesso"])
+        g = A.giorni_da(per, ist, ora("2026-12-20", 6) + timedelta(minutes=20))
+        self.assertEqual(g[0]["data"], "2026-12-20")
 
 
 class Configurazione(unittest.TestCase):

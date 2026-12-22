@@ -202,12 +202,14 @@ def aggrega_giorno(day, periodi, istanti, adesso, indice=0):
     else:
         zero = None
     oggi = d0.date() == adesso.date()
+    notte_in_corso = d0.date() == adesso.date() - timedelta(days=1) and adesso.hour < 6
     return {
         "giorno": f"{GIORNI[d0.weekday()]} {d0.day}",
         "data": day,
-        "finestra": f"dalle {taglio.hour}:00 di oggi alle 6 di domani" if oggi and taglio > d0 + timedelta(hours=6)
+        "finestra": f"dalle {taglio.hour}:00 alle 6 di oggi" if notte_in_corso
+                    else f"dalle {taglio.hour}:00 di oggi alle 6 di domani" if oggi and taglio > d0 + timedelta(hours=6)
                     else f"dalle 6 di {GIORNI[d0.weekday()].lower()} alle 6 del giorno dopo",
-        "oggiDaAdesso": oggi and taglio > d0 + timedelta(hours=6),
+        "oggiDaAdesso": notte_in_corso or (oggi and taglio > d0 + timedelta(hours=6)),
         "codice": codice,
         "min": round(min(temps)) if temps else None,
         "max": round(max(temps)) if temps else None,
@@ -227,7 +229,10 @@ def giorni_da(periodi, istanti, adesso, primo_giorno=None):
     """Applica aggrega_giorno ai giorni da oggi (o primo_giorno) in avanti."""
     g0 = primo_giorno or adesso.date()
     out = []
-    for i in range(GIORNI_METEO):
+    # Prima delle 6 la notte in corso appartiene alla finestra 6-6 del giorno prima: senza quella riga
+    # le ore da adesso alle 6 non comparirebbero da nessuna parte.
+    inizio = -1 if adesso.hour < 6 and primo_giorno is None else 0
+    for i in range(inizio, GIORNI_METEO):
         day = (g0 + timedelta(days=i)).isoformat()
         g = aggrega_giorno(day, periodi, istanti, adesso, i)
         if g:
@@ -419,6 +424,11 @@ def bollettino(giorno, regione):
     return _BOLLETTINI[chiave]
 
 
+def limite_quota(v):
+    """Il formato EAWS dà una quota in metri oppure "treeline" (limite del bosco)."""
+    return "il limite del bosco" if str(v).strip().lower() == "treeline" else f"{v} m"
+
+
 def descrivi(bul):
     ratings = bul.get("dangerRatings", [])
     gmax = max((GRADI.get(r.get("mainValue"), 0) for r in ratings), default=0)
@@ -429,9 +439,9 @@ def descrivi(bul):
             continue
         el = r.get("elevation") or {}
         if el.get("lowerBound"):
-            q = f"sopra {el['lowerBound']} m"
+            q = f"sopra {limite_quota(el['lowerBound'])}"
         elif el.get("upperBound"):
-            q = f"sotto {el['upperBound']} m"
+            q = f"sotto {limite_quota(el['upperBound'])}"
         else:
             q = "a tutte le quote"
         per = {"earlier": " (mattina)", "later": " (pomeriggio)"}.get(r.get("validTimePeriod"), "")
@@ -492,6 +502,24 @@ def testo(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+def stati_piste(righe):
+    """Divide le piste (nome, numero, stato) in chiuse, riservate e senza stato; le altre sono aperte.
+    Se due piste hanno lo stesso nome (Cervinia 16 e 16BI) il numero va nel nome, per distinguerle."""
+    nomi = [n for n, _, _ in righe]
+    chiuse, riservate, nd = [], [], []
+    for nome, num, stato in righe:
+        if nomi.count(nome) > 1:
+            nome = f"{nome} ({num})"
+        st = stato.lower()
+        if "riservat" in st:
+            riservate.append(nome)
+        elif st.startswith(("chius", "fuori servizio")):
+            chiuse.append(nome)
+        elif not st.startswith("apert"):
+            nd.append(nome)
+    return chiuse, riservate, nd
+
+
 def skilife_area(slug, cerca=None):
     page = get(f"https://www.skilife.ski/{slug}/piste-e-impianti/")
     t = testo(page)
@@ -520,14 +548,15 @@ def skilife_area(slug, cerca=None):
             (aperti if stato.startswith("aperto") else chiusi).append(nome)
 
     # Tabella piste (versione desktop, prima del blocco impianti)
-    piste_chiuse = []
+    righe = []
     slope = page.split('id="cdh-slope"', 1)
     if len(slope) == 2:
         desk = slope[1].split("cdh-table-mobile", 1)[0]
         for riga in re.findall(r"<tr>(.*?)</tr>", desk, re.S):
             celle = re.findall(r"<td[^>]*>(.*?)</td>", riga, re.S)
-            if len(celle) >= 3 and testo(celle[2]).lower().startswith("chiuso"):
-                piste_chiuse.append(testo(celle[0]))
+            if len(celle) >= 3:
+                righe.append((testo(celle[0]), testo(celle[1]), testo(celle[2])))
+    piste_chiuse, piste_riservate, piste_nd = stati_piste(righe)
 
     if len(aperti) + len(chiusi) != it:
         print(f"avviso: elenco impianti {len(aperti)}+{len(chiusi)} diverso dal totale {it}", file=sys.stderr)
@@ -538,7 +567,7 @@ def skilife_area(slug, cerca=None):
         "aperti": ia, "totale": it,
         "piste": {"aperte": pa, "totale": pt},
         "listaAperti": aperti, "listaChiusi": chiusi,
-        "pisteChiuse": piste_chiuse,
+        "pisteChiuse": piste_chiuse, "pisteRiservate": piste_riservate, "pisteNd": piste_nd,
         "neveSuoloCm": int(neve.group(1)) if neve else None,
         "telecabinaAperta": (tele in aperti) if tele else None,
         "agg": agg,
@@ -552,7 +581,8 @@ def impianti_skilife(c):
     multi = len(parti) > 1
 
     def pref(a, lista):
-        return [f"{a['nome']}: {x}" for x in lista] if multi else lista
+        # prefisso: false = area principale, i nomi restano come su Skilife
+        return [f"{a['nome']}: {x}" for x in lista] if multi and a.get("prefisso", True) else lista
 
     date = [d["agg"] for _, d in parti if d["agg"]]
     neve = [(a["nome"], d["neveSuoloCm"]) for a, d in parti if d["neveSuoloCm"] is not None]
@@ -564,10 +594,14 @@ def impianti_skilife(c):
         "listaAperti": [x for a, d in parti for x in pref(a, d["listaAperti"])],
         "listaChiusi": [x for a, d in parti for x in pref(a, d["listaChiusi"])],
         "pisteChiuse": [x for a, d in parti for x in pref(a, d["pisteChiuse"])],
-        "neveSuoloCm": min(v for _, v in neve) if neve else None,
+        "pisteRiservate": [x for a, d in parti for x in pref(a, d["pisteRiservate"])],
+        "pisteNd": [x for a, d in parti for x in pref(a, d["pisteNd"])],
+        "neveSuoloCm": next((d["neveSuoloCm"] for a, d in parti if a.get("prefisso") is False and d["neveSuoloCm"] is not None),
+                            min(v for _, v in neve) if neve else None),
         "telecabinaAperta": parti[0][1]["telecabinaAperta"],
         "aggiornatoFonte": fmt_ora(min(date)) if date else None,
         "aggiornatoFonteIso": min(date).isoformat(timespec="minutes") if date else None,
+        "ultimaOraFonteIso": max(date).isoformat(timespec="minutes") if date else None,
         "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"),
         "vecchio": bool(date and NOW - min(date) > timedelta(hours=20)),
     }
@@ -593,18 +627,19 @@ def impianti_bormio(c):
     aperti, chiusi = [], []
     for m in re.finditer(r"(Aperto|Chiuso) (\d+) (.+?) " + tipi, lift):
         (aperti if m.group(1) == "Aperto" else chiusi).append(f"{m.group(3).strip(' -')} ({m.group(4).lower()})")
-    piste_ap, piste_ch = [], []
+    piste_ap, piste_ch, piste_nd = [], [], []
     for m in re.finditer(r"([A-Z]\d?) (.+?) (Blu|Rossa|Nera) (\S+) (Bormio|S\. Colombano) ", t):
         if m.group(5) != "Bormio":
             continue
         nome = f"{m.group(1)} {m.group(2)}"
-        (piste_ap if m.group(4) == "Aperto" else piste_ch).append(nome)
-    if len(aperti) + len(chiusi) < 5 or len(piste_ap) + len(piste_ch) < 10:
+        # altri valori (es. "N/D"): la fonte non dà lo stato, non vanno letti come chiusura
+        {"Aperto": piste_ap, "Chiuso": piste_ch}.get(m.group(4), piste_nd).append(nome)
+    if len(aperti) + len(chiusi) < 5 or len(piste_ap) + len(piste_ch) + len(piste_nd) < 10:
         raise RuntimeError("struttura della pagina bormioski.eu cambiata")
     return {
         "fonte": "bormioski.eu", "aperti": len(aperti), "totale": len(aperti) + len(chiusi),
-        "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
-        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
+        "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch) + len(piste_nd)},
+        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch, "pisteRiservate": [], "pisteNd": piste_nd,
         "neveSuoloCm": None, "telecabinaAperta": None,
         "aggiornatoFonte": None, "aggiornatoFonteIso": None, "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"), "vecchio": False,
     }
@@ -633,7 +668,7 @@ def impianti_san_domenico(c):
     return {
         "fonte": "san-domenico.com", "aperti": len(aperti), "totale": len(aperti) + len(chiusi),
         "piste": {"aperte": len(piste_ap), "totale": len(piste_ap) + len(piste_ch)},
-        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch,
+        "listaAperti": aperti, "listaChiusi": chiusi, "pisteChiuse": piste_ch, "pisteRiservate": [], "pisteNd": [],
         "neveSuoloCm": None, "telecabinaAperta": None,
         "aggiornatoFonte": None, "aggiornatoFonteIso": None, "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"), "vecchio": False,
     }
@@ -648,6 +683,44 @@ def impianti(c):
     return FONTI_IMPIANTI[c["impiantiUfficiali"]](c)
 
 
+# ---------- Chiusura serale ----------
+ORA_SERA = 16  # da quest'ora un calo degli impianti aperti è la chiusura di fine giornata
+CAMPI_GIORNATA = ("aperti", "totale", "piste", "listaAperti", "listaChiusi", "pisteChiuse", "pisteRiservate", "pisteNd",
+                  "telecabinaAperta", "perArea", "aggiornatoFonte", "aggiornatoFonteIso", "letto", "lettoIso")
+
+
+def istante_dato(imp):
+    iso = imp.get("ultimaOraFonteIso") or imp.get("aggiornatoFonteIso") or imp.get("lettoIso")
+    return datetime.fromisoformat(iso).astimezone(TZ) if iso else None
+
+
+def fotografia(imp):
+    """Stato di giornata (dato prima delle 16 con almeno un impianto aperto), altrimenti None."""
+    t = istante_dato(imp)
+    if not t or t.hour >= ORA_SERA or not imp.get("aperti"):
+        return None
+    return {"data": t.date().isoformat(), **{k: imp[k] for k in CAMPI_GIORNATA if k in imp}}
+
+
+def con_giornata(nuovo, vecchio):
+    """Alcune fonti (Cervinia su Skilife) la sera segnano tutto chiuso: letto così sembrerebbe chiuso tutto il giorno.
+    In quel caso i numeri restano quelli dell'ultima lettura di giornata e "serale" dice la chiusura della fonte."""
+    vecchio = vecchio or {}
+    foto = fotografia(nuovo)
+    if foto:
+        return {**nuovo, "giornata": foto, "serale": None}
+    t = istante_dato(nuovo)
+    foto = vecchio.get("giornata") or (fotografia(vecchio) if vecchio.get("lettoIso") else None)
+    if not t or not foto or foto["data"] != t.date().isoformat():
+        return {**nuovo, "giornata": None, "serale": None}
+    if nuovo["aperti"] >= foto["aperti"]:
+        return {**nuovo, "giornata": foto, "serale": None}
+    serale = {"aperti": nuovo["aperti"], "ora": fmt_ora(t), "oraIso": t.isoformat(timespec="minutes"),
+              "letto": nuovo["letto"], "lettoIso": nuovo["lettoIso"],
+              "listaAperti": nuovo["listaAperti"], "pisteChiuse": nuovo["pisteChiuse"]}
+    return {**nuovo, **{k: v for k, v in foto.items() if k != "data"}, "giornata": foto, "serale": serale}
+
+
 def ha_impianti(c):
     return bool(c.get("skilife") or c.get("impiantiUfficiali"))
 
@@ -656,7 +729,8 @@ def ha_impianti(c):
 def descr_ora_impianti(imp):
     """Testo sull'ora del dato impianti: separa l'ora del dato (se la fonte la dà) dall'ora di lettura."""
     if imp.get("aggiornatoFonte"):
-        return f"dato del {imp['aggiornatoFonte']}"
+        letto = f", letto {imp['letto']}" if imp.get("letto") else ""
+        return f"ora indicata dalla fonte: {imp['aggiornatoFonte']}{letto}"
     return f"letto il {imp.get('letto', 'n.d.')}, ora del dato non indicata dalla fonte"
 
 
@@ -664,8 +738,11 @@ def sintesi(c, imp, val, giorni=None):
     """Solo impianti e valanghe: la neve prevista la scrive la pagina secondo la fonte selezionata."""
     frasi = []
     if imp:
-        frasi.append(f"Impianti aperti {imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su "
+        serale = imp.get("serale")
+        frasi.append(f"Impianti aperti {'in giornata ' if serale else ''}{imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su "
                      f"{imp['piste']['totale']} ({imp.get('fonte', 'Skilife')}, {descr_ora_impianti(imp)}).")
+        if serale:
+            frasi.append(f"Chiusura serale segnata dalla fonte: {serale['ora']}.")
         if imp.get("telecabinaAperta") is not None:
             frasi.append(c["telecabina"]["nome"] + (" aperta." if imp["telecabinaAperta"] else " chiusa."))
     elif not ha_impianti(c):
@@ -708,7 +785,7 @@ def intestazione(completo):
 def leggi_impianti(c, old):
     """Stato impianti; se la fonte non risponde resta il dato precedente, segnalato."""
     try:
-        return {"impianti": impianti(c), "impiantiOra": fmt_ora(NOW), "impiantiErrore": None}, True
+        return {"impianti": con_giornata(impianti(c), old.get("impianti")), "impiantiOra": fmt_ora(NOW), "impiantiErrore": None}, True
     except Exception as e:
         print(f"errore {c['id']} impianti: {e}", file=sys.stderr)
         ora = old.get("impiantiOra")
@@ -801,10 +878,13 @@ def somma_neve(giorni, n):
 def scheda_home(c, d):
     imp = d.get("impianti") or None
     oggi = NOW.date().isoformat()
-    giorni = [g for g in (d.get("meteo") or []) if g.get("data", "") >= oggi]
+    # Prima delle 6 la notte in corso sta nella riga del giorno prima
+    da = oggi if NOW.hour >= 6 else (NOW.date() - timedelta(days=1)).isoformat()
+    giorni = [g for g in (d.get("meteo") or []) if g.get("data", "") >= da]
     val = next((v for v in (d.get("valanghe") or []) if v.get("data") == oggi), None)
-    n3, f3 = somma_neve(giorni, 3)
-    n7, f7 = somma_neve(giorni, 7)
+    notte = 1 if giorni and giorni[0]["data"] < oggi else 0
+    n3, f3 = somma_neve(giorni, 3 + notte)
+    n7, f7 = somma_neve(giorni, 7 + notte)
     return {
         "id": c["id"], "nome": c["nome"], "sottotitolo": c.get("sottotitolo"), "zona": c["zona"],
         "quota": c["quota"], "url": c["cartella"] + "/", "puntoMeteo": c.get("puntoMeteo"),
@@ -816,6 +896,7 @@ def scheda_home(c, d):
         "impiantiLetto": imp.get("letto") if imp else None,
         "impiantiOraDatoIso": imp.get("aggiornatoFonteIso") if imp else None,
         "impiantiLettoIso": imp.get("lettoIso") if imp else None,
+        "impiantiSerale": (imp.get("serale") or {}).get("oraIso") if imp else None,
         "fonteImpianti": imp.get("fonte", "Skilife") if imp else None,
         "impiantiErrore": d.get("impiantiErrore"),
         "neve3gg": n3, "neve3ggFinestra": f3,

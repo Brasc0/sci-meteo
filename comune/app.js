@@ -24,8 +24,9 @@ const oraImpianti=(i)=>{
   if(!i.aggiornatoFonteIso)return `<b>Ora del dato non indicata dalla fonte</b> · ${letto}`;
   const t=new Date(i.aggiornatoFonteIso),rif=i.lettoIso?new Date(i.lettoIso):new Date();
   const diOggi=giornoIso(i.aggiornatoFonteIso)===oggiIso();
-  return (rif-t>2*3600e3?`<b>Ultimo dato disponibile: ${diOggi?'ore '+ora(i.aggiornatoFonteIso):esc(i.aggiornatoFonte)}</b>`
-    :`<b>Dato ${diOggi?'delle '+ora(i.aggiornatoFonteIso):'del '+esc(i.aggiornatoFonte)}</b>`)+` · ${letto}`;
+  // Skilife può cambiare i numeri senza spostare la sua ora (visto a Pila il 22/12): conta anche l'ora di lettura
+  return (diOggi&&rif-t>2*3600e3?`<b>${letto.charAt(0).toUpperCase()+letto.slice(1)}</b> · ora indicata dalla fonte: ${ora(i.aggiornatoFonteIso)}, i numeri possono essere più recenti`
+    :`<b>Dato ${diOggi?'delle '+ora(i.aggiornatoFonteIso):'del '+esc(i.aggiornatoFonte)}</b> · ${letto}`);
 };
 // Icone meteo disegnate qui (SVG originali, nessuna immagine esterna), dal codice WMO della fascia.
 const CIELO={0:'Sereno',1:'Poco nuvoloso',2:'Parzialmente nuvoloso',3:'Coperto',45:'Nebbia',48:'Nebbia con brina',51:'Pioviggine debole',53:'Pioviggine',55:'Pioviggine intensa',56:'Pioviggine gelata',57:'Pioviggine gelata',61:'Pioggia debole',63:'Pioggia',65:'Pioggia forte',66:'Pioggia mista a neve o gelata',67:'Pioggia mista a neve o gelata',71:'Neve debole',73:'Neve moderata',75:'Neve forte',77:'Granelli di neve',80:'Rovesci deboli',81:'Rovesci',82:'Rovesci forti',85:'Rovesci di neve deboli',86:'Rovesci di neve forti',95:'Temporale',96:'Temporale con grandine',99:'Temporale con grandine'};
@@ -63,7 +64,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     $('impbar').style.width=pct(i.aperti,i.totale);
     const att=attesa(i.aggiornatoFonteIso,i.lettoIso);
     for(const id of ['imp','impbar','piste','pistebar','tele'])if($(id))$(id).classList.toggle('ieri',!!att);
-    $('impnota').innerHTML=(att?`<span class="attesa">${att}</span>`:'')+'Fonte '+esc(i.fonte||'Skilife')+': '+oraImpianti(i);
+    $('impnota').innerHTML=(att?`<span class="attesa">${att}</span>`:'')+'Fonte '+esc(i.fonte||'Skilife')+': '+oraImpianti(i)
+      +(i.serale?`<br>Numeri della giornata: alle ${ora(i.serale.oraIso)} ${esc(i.fonte)} segna la chiusura serale (${esc(i.serale.aperti)} su ${esc(i.totale)}).`:'');
     $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
     $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
     $('suolo').textContent=i.neveSuoloTesto||(i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'Non indicata da '+(i.fonte||'la fonte'));
@@ -75,7 +77,11 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   }else if($('imp')){$('imp').textContent='n.d.';$('impnota').textContent='Dato impianti non disponibile.';}
   if($('iErr'))$('iErr').textContent=[i?attesa(i.aggiornatoFonteIso,i.lettoIso):'',d.impiantiErrore].filter(Boolean).join('. ');
   const oggi=oggiIso();
-  const giorniDi=lista=>(lista||[]).filter(x=>!x.data||x.data>=oggi);
+  // Prima delle 6 la notte in corso sta nella riga del giorno prima (giornate dalle 6 alle 6).
+  const primaDelle6=+new Date().toLocaleTimeString('sv',{timeZone:'Europe/Rome',hour:'2-digit'}).slice(0,2)<6;
+  const daData=primaDelle6?new Date(Date.parse(oggi)-864e5).toISOString().slice(0,10):oggi;
+  const notteOra=x=>!!x.data&&x.data<oggi;
+  const giorniDi=lista=>(lista||[]).filter(x=>!x.data||x.data>=daData);
   const GG={Lunedì:'Lun',Martedì:'Mar',Mercoledì:'Mer',Giovedì:'Gio',Venerdì:'Ven',Sabato:'Sab',Domenica:'Dom'};
   const corto=g=>g.replace(/^\S+/,w=>GG[w]||w);
   // Una cella per fascia: cm di neve, sotto la probabilità (o la pioggia); passata e mancante senza numeri.
@@ -92,7 +98,7 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     const g=giorniDi(lista);
     if(!g.length)return '<div class="mute">Nessun giorno disponibile.</div>';
     const righe=g.map(x=>{const f=Array.isArray(x.fasce)?x.fasce:[];const c=x.tendenza?' tend':'';
-      return `<div class="gd${c}">${esc(corto(x.giorno))}${x.oggiDaAdesso?'<span class="tag">da adesso</span>':''}${x.tendenza?'<span class="tag">tendenza</span>':''}</div>`
+      return `<div class="gd${c}">${esc(corto(x.giorno))}${notteOra(x)?'<span class="tag">notte in corso</span>':x.oggiDaAdesso?'<span class="tag">da adesso</span>':''}${x.tendenza?'<span class="tag">tendenza</span>':''}</div>`
       +f.map(y=>cella(y,src).replace('<div class="','<div class="'+c.trim()+' ')).join('')
       +`<div class="tot${c}"><span class="v">${x.neveTracce?'tr.':dec(x.neveCm)}</span>${x.pioggiaMm>0?`<span class="r">+${dec(x.pioggiaMm)} mm</span>`:''}</div>`
       +`<div class="${c.trim()}"><span class="v">${x.min??'n.d.'}/${x.max??'n.d.'}</span></div>`
@@ -125,9 +131,9 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   // Riepilogo neve della fonte scelta: stessa finestra delle schede sotto.
   const sintMeteo=k=>{
     if(k==='cf')return 'Neve prevista: il bollettino della Regione VdA è un testo e non dà quantità; vedi sotto.';
-    const g=giorniDi(fonti[k].lista).slice(0,3);
+    const tutti=giorniDi(fonti[k].lista),g=tutti.slice(0,tutti[0]&&notteOra(tutti[0])?4:3);
     if(!g.length)return `Neve prevista secondo ${NOMI[k]}: n.d.`;
-    return `Neve prevista secondo ${NOMI[k]} (${quota}): `+g.map(x=>`${x.oggiDaAdesso?'oggi da adesso':x.giorno.toLowerCase()} ${x.neveTracce?'tracce':dec(x.neveCm)+' cm'}`).join(', ')+' (giorni dalle 6 alle 6).';
+    return `Neve prevista secondo ${NOMI[k]} (${quota}): `+g.map(x=>`${notteOra(x)?'notte in corso':x.oggiDaAdesso?'oggi da adesso':x.giorno.toLowerCase()} ${x.neveTracce?'tracce':dec(x.neveCm)+' cm'}`).join(', ')+' (giorni dalle 6 alle 6).';
   };
   const ha=k=>!!document.querySelector(`.tabs button[data-src="${k}"]`);
   let avvisi=null,kAtt='om';
@@ -154,7 +160,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   avvisi=k=>{const a=[],f=fonti[k],g=giorniDi(f.lista);
     a.push(`${NOMI[k]}: ${k==='cf'?'bollettino emesso '+esc(d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'):'previsione letta il '+esc({om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k]||'n.d.')}.`);
     if(f.err)a.push(NOMI[k]+': '+esc(f.err.charAt(0).toLowerCase()+f.err.slice(1))+'.');
-    if(g[0]&&g[0].oggiDaAdesso)a.push(`Oggi conta solo ${esc(g[0].finestra)}.`);
+    if(g[0]&&notteOra(g[0]))a.push('La prima riga è la notte in corso, fino alle 6 di oggi.');
+    else if(g[0]&&g[0].oggiDaAdesso)a.push(`Oggi conta solo ${esc(g[0].finestra)}.`);
     const inc=g.filter(x=>(x.fasce||[]).some(y=>y.stato==='incompleta'||y.stato==='mancante'));
     if(inc.length)a.push(`Dati incompleti per ${inc.map(x=>esc(corto(x.giorno))).join(', ')}: la fonte non arriva a coprire tutte le ore.`);
     const t=g.find(x=>x.tendenza);if(t)a.push(`Da ${esc(corto(t.giorno))} in poi è una tendenza, meno affidabile.`);
@@ -162,7 +169,7 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     if(k!=='cf'&&g.length&&g.length<7)a.push(`${NOMI[k]} arriva solo a ${g.length} giorni.`);
     if(i){const att=attesa(i.aggiornatoFonteIso,i.lettoIso);if(att)a.push(`Impianti (${esc(i.fonte)}): ${att.charAt(0).toLowerCase()+att.slice(1)}.`);
       if(!i.aggiornatoFonteIso)a.push(`Impianti (${esc(i.fonte)}): la fonte non indica l'ora del dato.`);
-      else if(i.lettoIso&&new Date(i.lettoIso)-new Date(i.aggiornatoFonteIso)>2*3600e3)a.push(`Impianti (${esc(i.fonte)}): ultimo dato disponibile del ${esc(i.aggiornatoFonte)}.`);}
+      else if(!att&&i.lettoIso&&new Date(i.lettoIso)-new Date(i.aggiornatoFonteIso)>2*3600e3)a.push(`Impianti (${esc(i.fonte)}): la fonte indica ${esc(i.aggiornatoFonte)}, ma i numeri possono cambiare senza che cambi l'ora; letto ${esc(i.letto)}.`);}
     if(d.impiantiErrore)a.push('Impianti: '+esc(d.impiantiErrore.charAt(0).toLowerCase()+d.impiantiErrore.slice(1))+'.');
     if(d.valangheErrore)a.push('Valanghe: '+esc(d.valangheErrore.charAt(0).toLowerCase()+d.valangheErrore.slice(1))+'.');
     if(v.length&&v[v.length-1].data<=oggi)a.push('Il bollettino valanghe di domani non è ancora uscito (di solito arriva nel pomeriggio).');

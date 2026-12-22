@@ -20,7 +20,7 @@ AREE = {
    ('Pancheron (C)', 'C - PANCHERON', [49885289]), ('Cretaz (E)', 'E - CRETAZ', [22341549]), ('Laghi Cime Bianche - Plateau Rosa (F)', "F - LAGHI CIME BIANCHE - PLATEAU ROSA'", [22341544]), ('Cielo Alto (G)', 'G - CIELO ALTO', [50249647]),
    ('Campetto (H)', 'H - CAMPETTO', [29997875]), ('Plan Maison (N)', 'N - PLAN MAISON', [22341545]), ('Fornet (O)', 'O - FORNET', [22341546]), ('Bontadini (P)', 'P - BONTADINI', [22341547]), ('Tappeto Plan Maison', 'PLAN-MAISON - PLAN-MAISON', [322784409]),
    ('Plan Maison - Laghi Cime Bianche (T)', 'T - PLAN MAISON - LAGHI CIME BIANCHE', [322784212]), ('Tappeto Cretaz', 'T-CAMPETTO - TAPPETO CAMPETTO', [49884628]), ('Lago Goillet (Z)', 'Z - LAGO GOILLET', [102661014]),
-   ('Salette (Valtournenche)', None, [30833737]), ('Motta (Valtournenche)', None, [30833738]), ("Becca d'Aran (Valtournenche)", None, [93487599]), ('Bec Carré (Valtournenche)', None, [30833739]), ('Du Col (Valtournenche)', None, [30833740]), ('Gran Sometta (Valtournenche)', None, [30833742])]),
+   ('Salette (Valtournenche)', 'Valtournenche: D - Salette', [30833737]), ('Motta (Valtournenche)', 'Valtournenche: E - Segg. La Motta', [30833738]), ("Becca d'Aran (Valtournenche)", "Valtournenche: C - Segg. Becca d'Aran", [93487599]), ('Bec Carré (Valtournenche)', 'Valtournenche: F - Segg. Bec Carre', [30833739]), ('Du Col (Valtournenche)', 'Valtournenche: G - Segg. DuCol', [30833740]), ('Gran Sometta (Valtournenche)', 'Valtournenche: H - SG h GRAN SOMETTA', [30833742])]),
  'alagna': dict(titolo='MONTEROSA 3D', nome='Alagna e Monterosa Ski', riq=(45.800, 45.945, 7.690, 7.965), cella=60, osm=['monterosa2'], uff=['sl-alagna', 'sl-gressoney', 'sl-champoluc'], zona=(45.822, 7.722, 45.893, 7.948),
   vista=[300, 6300, 10300], alza=2400, luoghi=[('Alagna', 45.8533, 7.9351), ('Passo dei Salati', 45.8780, 7.8695), ('Stafal', 45.8579, 7.8120), ('Gressoney-La-Trinité', 45.8319, 7.8233), ('Champoluc', 45.8366, 7.7315), ('Frachey', 45.8547, 7.7335), ('Colle Bettaforca', 45.8698, 7.7807), ('Monte Rosa', 45.9369, 7.8668)],
   impianti=[('Alagna - Pianalunga', 'Alagna: ALAGNA-PIANALUNGA', [33053558]), ('Pianalunga - Cimalegna - Salati', 'Alagna: PIANALUNGA-CIMALEGNA-SALAT', [33053519]), ('Cimalegna - Passo dei Salati', 'Alagna: CIMALEGNA-SALATI', [552160243]),
@@ -38,6 +38,41 @@ AREE = {
  'san-domenico': dict(titolo='SAN DOMENICO 3D', nome='San Domenico', riq=(46.235, 46.290, 8.155, 8.250), cella=30, osm=['sandomenico2'], uff=['uff-san-domenico'], zona=(46.245, 8.180, 46.277, 8.228),
   vista=[-900, 2300, 4300], alza=1850, luoghi=[('San Domenico', 46.2495, 8.1882), ('Alpe Ciamporino', 46.2605, 8.1942), ('Dosso', 46.2626, 8.2178), ('Bondolero', 46.2721, 8.2169)],
   impianti=[('San Domenico - Alpe Ciamporino', 'San Domenico – Alpe Ciamporino', [299978772]), ('Ciamporino', 'Ciamporino', [299978768]), ('Ciamporino - Dosso', 'Ciamporino – Dosso', [299978770]), ('Bondolero', 'Bondolero', [299978771]), ('Tappeto 1', 'Tappeto 1', [299978769]), ('Tappeto 2', 'Tappeto 2', [912728655])]),
+}
+# Valtournenche: nome su OpenStreetMap -> nome su Skilife, abbinati per numero e nome ("Rientro 1" solo per numero).
+# "Gran Pista di Valtournenche" non è nell'elenco di Skilife e resta senza stato.
+CHIAVI_VT = {
+ 'VT 1 Reine Bianche': 'R BLANCHE',
+ 'VT 1a Chateau': 'CHATEAU',
+ 'VT 1b Trecar': 'TRECAR',
+ 'VT 2 Campetto': 'CAMPETTO',
+ 'VT 3 Crot': 'CROTS',
+ 'VT 4 Motta': 'MOTTA',
+ 'VT 5 S. Canestrini': 'CANESTRINI',
+ 'VT 5a Canestrini bis': 'CANESTRINI BIS',
+ 'VT 6 Canalino': 'CANALINO',
+ 'VT 7 Rientro 1': '100 FONTAINE',
+ 'VT 8 Roisette': 'ROISETTE',
+ "VT 8a Becca d'Aran": "BECCA D'ARAN",
+ 'VT 8b Salette': 'SALETTE',
+ 'VT 9 Baracon': 'BARACON',
+ 'VT 10 Du Col': 'DU COL',
+ 'VT 11 Gran Sometta': 'GRAN SOMETTA',
+ 'VT 12 Gran Lago': 'GRAN LAGO',
+ 'VT 14 Tunnel': 'TUNNEL',
+ 'VT 15 E. Noussan': 'E NOUSSAN',
+ 'VT 15a Sigari': 'SIGARI',
+ 'VT 16 Gran Collet': 'GRAN COLLET',
+}
+VT_INCERTE = {'VT 7 Rientro 1'}
+VT_NON_DISEGNATE = [('VT 18', 'Parco Giochi (Valtournenche)', 'PARCO GIOCHI'), ('VT 20', 'Ski Cross (Valtournenche)', 'SKI CROSS')]
+# Impianto per salire dove la vicinanza delle stazioni non basta o sbaglia (scelto guardando tracciati e quote).
+SALITE = {
+ 'cervinia': {'7': 'Laghi Cime Bianche - Plateau Rosa (F)', '7BIS': 'Laghi Cime Bianche - Plateau Rosa (F)', '35': 'Laghi Cime Bianche - Plateau Rosa (F)', '5A': 'Breuil - Plan Maison (A)', '36': 'Lago Goillet (Z)', '37': 'Lago Goillet (Z)', '38': 'Lago Goillet (Z)', '39': 'Lago Goillet (Z)', 'VT 1 Reine Bianche': 'Bec Carré (Valtournenche)', 'VT 16 Gran Collet': 'Bec Carré (Valtournenche)', 'VT 1b Trecar': 'Bec Carré (Valtournenche)', 'VT 6 Canalino': 'Bec Carré (Valtournenche)'},
+ 'alagna': {'C7': 'Lago Ciarcerio - Belvedere', 'C8': 'Lago Ciarcerio - Belvedere', 'G3b': 'Punta Jolanda', 'G6': 'Stafal - Gabiet', 'C19': 'Champoluc - Crest', 'V14': 'Alagna - Pianalunga', 'V3': 'Pianalunga - Cimalegna - Salati'},
+ 'bormio': {'A3': 'Bormio - Bormio 2000', 'A4': 'Bormio - Bormio 2000', 'W': 'Bormio - Bormio 2000', 'V': 'Bormio - Bormio 2000', 'OSM S5 Skiweg Bormio': 'Bormio - Bormio 2000'},
+ 'san-domenico': {'Diei 3': 'Ciamporino'},
+ 'pila': {'14': 'Gorraz Gran Grimod', '23': 'La Nouva', '29': 'Aosta - Pila'},
 }
 SD_COL = {'Campo Scuola': 'blu', 'Baby': 'blu', 'Salarioli': 'blu', 'La Valletta': 'nera', 'Bondolero 1': 'nera', 'Bondolero 2': 'nera', 'La Sella': 'rossa', 'Bondolero 3': 'rossa'}
 R = sys.argv[1]
@@ -72,6 +107,12 @@ for ID in sys.argv[2:]:
             if k == 'Skia' or k == 'SB' and not v[1]: continue
             UFF[k] = {'n': k, 'nome': v[0] if ID in ('bormio', 'san-domenico') else bello(v[0]), 'colore': COL.get(v[1], 'raccordo'), 'chiave': (k + ' ' + v[0]) if ID == 'bormio' else pre + v[0]}
     if ID == 'alagna': UFF['G3b'] = {'n': 'G3b', 'sigla': 'G3', 'nome': 'Jolanda parte bassa', 'colore': 'rossa', 'chiave': 'Gressoney: JOLANDA parte bassa'}
+    if ID == 'cervinia':
+        # 16 e 16BI hanno lo stesso nome: aggiorna.py aggiunge il numero, qui serve la stessa chiave
+        nomi = [u['chiave'] for u in UFF.values()]
+        for k, u in UFF.items():
+            if nomi.count(u['chiave']) > 1: u['chiave'] += f' ({k})'
+        for n, nome, ch in VT_NON_DISEGNATE: UFF[n] = {'n': n, 'sigla': n[3:], 'nome': nome, 'colore': 'raccordo', 'chiave': 'Valtournenche: ' + ch}
     if ID == 'san-domenico':
         for u in UFF.values(): u['sigla'] = ''
     CFG = carica('cfg-' + ID); regole = CFG.get('assegna')
@@ -138,6 +179,8 @@ for ID in sys.argv[2:]:
                 if ID in ('cervinia', 'alagna') and nome and k not in ('B2', 'B8', 'G3', 'G3b', '16'): p['nome'] = re.sub(r'\s*\(.*\)$', '', nome)
             elif nome:  # tracciato con nome OSM che l'elenco ufficiale non ha o non permette di riconoscere: disegnato, senza stato
                 p = {'n': ('VT ' if ID == 'cervinia' and la < 45.918 else 'OSM ') + (ref + ' ' if ref else '') + nome, 'sigla': ref, 'nome': nome + (' (Valtournenche)' if ID == 'cervinia' and la < 45.918 else ''), 'colore': col, 'chiave': None, 'p': c}
+                if p['n'] in CHIAVI_VT: p['chiave'] = 'Valtournenche: ' + CHIAVI_VT[p['n']]
+                if p['n'] in VT_INCERTE: p['incerta'] = True
             else: p = {'n': None, 'nome': 'Raccordo', 'colore': 'raccordo', 'p': c}
             piste.append(p)
     for x in extra:
@@ -176,7 +219,7 @@ for ID in sys.argv[2:]:
              'sito': {'titolo': A['titolo'], 'nome': A['nome'], 'lat': round(LAT0, 3), 'lon': round(LON0, 3), 'vista': A['vista'], 'quotaVista': A['alza'], 'crediti': CR + ' · ' + STATO[ID], 'foto': None,
                       'luoghi': [dict(zip(('nome', 'x', 'z'), (n, *map(round, xz(la, lo))))) for n, la, lo in A['luoghi']]},
              'terreno': {'file': 'terreno.json', 'nx': nx, 'nz': nz, 'cella': CELL, 'x0': x0, 'z0': z0, 'scala': 0.1, 'zonaSci': [round(a[0]), round(a[1]), round(b[0]), round(b[1])]},
-             'piste': piste, 'impianti': imp, 'ufficiali': list(UFF.values())}
+             'piste': piste, 'impianti': imp, 'ufficiali': list(UFF.values()), 'salita': SALITE.get(ID, {})}
     vecchia = OUT + '/scena.json'
     if os.path.exists(vecchia):  # zonaSci e attribuzione della foto li decide ortofoto.py
         v = json.load(open(vecchia)); scena['terreno']['zonaSci'] = v['terreno']['zonaSci']; scena['sito']['foto'] = v['sito'].get('foto')

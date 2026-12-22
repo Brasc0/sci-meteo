@@ -126,7 +126,8 @@ dialog.p3d [hidden]{display:none!important}
 
 def link(nome, url, nota="", id_nota=""):
     attr = f' id="{id_nota}"' if id_nota else ""
-    return f'    <li><a href="{e(url)}" rel="noopener noreferrer">{e(nome)}</a><span class="mute"{attr}>{e(nota)}</span></li>\n'
+    testo = e(nota).replace("CC BY 4.0", '<a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a>')
+    return f'    <li><a href="{e(url)}" rel="noopener noreferrer">{e(nome)}</a><span class="mute"{attr}>{testo}</span></li>\n'
 
 
 def piantina(c):
@@ -177,7 +178,7 @@ def piantina3d(c):
 
 
 def piantina2d(c):
-    # con la 3D la piantina 2D non c'è più (richiesta di Riccardo, 19/12): resta solo dove la 3D manca
+    # con la 3D la piantina 2D non c'è più (dal 19/12): resta solo dove la 3D manca
     if piantina3d(c):
         return ""
     return piantina(c)

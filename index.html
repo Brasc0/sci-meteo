@@ -43,6 +43,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
 html{scroll-behavior:smooth}
 h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:12px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.src a{display:inline-block;padding:7px 0}
 .src h3{color:var(--vi);font-size:17px;margin:0 0 6px}.src ul{padding:0;margin:0}.src li{list-style:none;margin:0 0 8px}.src .mute{display:block}
 #err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
 </style>
@@ -57,8 +58,8 @@ h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid v
 <h2 class="sez" id="fonti">Fonti</h2>
 <div class="cols src">
   <div><h3>Meteo</h3><ul>
-    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. CC BY 4.0</span></li>
-    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute">Dati api.met.no, CC BY 4.0</span></li>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute">Dati api.met.no, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
     <li><a href="https://cf.regione.vda.it/it/bollettino-meteo" rel="noopener noreferrer">Centro Funzionale VdA, bollettino meteo</a><span class="mute">Pila, Cervinia e Alagna (Monterosa)</span></li>
     <li><a href="https://www.3bmeteo.com/" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano: link in ogni pagina</span></li>
   </ul></div>
@@ -72,7 +73,7 @@ h2.sez{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid v
   </ul></div>
 </div>
 <p class="mute">Ogni pagina ha l'elenco completo delle sue fonti, con l'ora di ogni dato.</p>
-<footer class="mute"><p>Tocca un comprensorio per la pagina completa: meteo da più fonti, valanghe, impianti e fonti. Impianti e piste: Skilife per Pila, Cervinia e Monterosa Ski, pagine ufficiali per Bormio e San Domenico (queste due non indicano l'ora del dato). Neve prevista: Open-Meteo alla quota indicata, sommata per giorni dalle 6 alle 6 a partire dall'ora dell'aggiornamento. Valanghe oggi: grado più alto tra le zone vicine. Dati copiati dalle fonti senza correzioni, aggiornati in automatico otto volte al giorno.</p></footer>
+<footer class="mute"><p>Tocca un comprensorio per la pagina completa: meteo da più fonti, valanghe, impianti e fonti. Impianti e piste: Skilife per Pila, Cervinia e Monterosa Ski, pagine ufficiali per Bormio e San Domenico (queste due non indicano l'ora del dato). Neve prevista: Open-Meteo alla quota indicata, sommata per giorni dalle 6 alle 6 a partire dall'ora dell'aggiornamento. Valanghe oggi: grado più alto tra le zone vicine. Dati copiati dalle fonti senza correzioni, aggiornati in automatico: impianti ogni 15 minuti dalle 7:27 alle 10, poi tutto ogni ora fino alle 18 e di nuovo alle 20:27, 0:12 e 6:20 (di solito con 30-60 minuti di ritardo).</p></footer>
 </main>
 <script src="home.js"></script>
 </body>

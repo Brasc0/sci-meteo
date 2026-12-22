@@ -17,7 +17,7 @@
    },
    "piantina3d": "3d/",
    "piantina": {
-    "nota": "Disegnate 30 piste su 32: Fun Park Chacard e Fun Slope non sono su OpenStreetMap. Numeri e colori dall'elenco piste Skilife. Tracciati approssimativi.",
+    "nota": "Skilife conta 37 piste e 15 impianti, compresi 5 raccordi, le piste 28 e 30 (Fun Park Chacard e Fun Slope) e l'impianto Fun Park Chacard, che non hanno un tracciato: per questo nel 3D i totali sono 30 piste e 14 impianti. Numeri e colori dall'elenco piste Skilife. Tracciati approssimativi.",
     "mappaUfficiale": "https://pila.it/en/ski-area/ski-map/",
     "mappaUfficialeNome": "mappa ufficiale di Pila"
    },
@@ -49,8 +49,18 @@
    "lat": 45.9336,
    "lon": 7.6297,
    "quota": 2500,
-   "skilife": "cervinia",
-   "notaImpianti": "Solo il lato italiano (Breuil-Cervinia), senza Zermatt.",
+   "skilife": [
+    {
+     "slug": "cervinia",
+     "nome": "Breuil-Cervinia",
+     "prefisso": false
+    },
+    {
+     "slug": "valtournenche",
+     "nome": "Valtournenche"
+    }
+   ],
+   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
    "valanghe": {
     "ente": "AINEVA Valle d'Aosta",
     "link": "https://bollettinovalanghe.regione.vda.it/home",
@@ -68,7 +78,7 @@
     "url": "https://www.cervinia.it/"
    },
    "piantina": {
-    "nota": "Solo il lato italiano. Disegnate 41 piste su 50, le altre sono in legenda come non disegnate. Sigle e colori ufficiali (Skilife e cervinia.it). La zona di Valtournenche è disegnata senza numeri. Tracciati approssimativi.",
+    "nota": "Solo il lato italiano. Disegnate le 50 piste di Breuil-Cervinia e 21 su 23 di Valtournenche. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
    },
@@ -100,7 +110,7 @@
     "url": "https://www.san-domenico.com/"
    },
    "piantina": {
-    "nota": "Disegnate 8 piste su 18 dell'elenco ufficiale. In corsivo i tracciati che su OpenStreetMap hanno un nome diverso da quello ufficiale. Tracciati approssimativi.",
+    "nota": "Disegnate tutte le 18 piste dell'elenco ufficiale. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
    },
@@ -152,7 +162,7 @@
     "url": "https://monterosaski.eu/en/experiences/check-lifts-situation-real-time-21140"
    },
    "piantina": {
-    "nota": "Tutto il comprensorio Monterosa Ski (Alagna, Gressoney e Champoluc), con la legenda divisa per settore. Disegnate 45 piste su 59: le altre non sono su OpenStreetMap e sono in legenda come non disegnate. Tracciati approssimativi.",
+    "nota": "Tutto il comprensorio Monterosa Ski (Alagna, Gressoney e Champoluc). Disegnate 56 piste su 60: di V4B, V4C, V11B e V12A manca il tracciato. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
    },
@@ -184,7 +194,7 @@
     "url": "https://www.bormioski.eu/info-impianti-e-piste/"
    },
    "piantina": {
-    "nota": "Sud in alto, come vista dal paese. Disegnate 25 piste su 30, con sigle e colori dell'elenco ufficiale bormioski.eu. Tracciati approssimativi.",
+    "nota": "Disegnate tutte le 30 piste dell'elenco ufficiale bormioski.eu, con sigle e colori. Tracciati approssimativi.",
     "mappaUfficiale": null,
     "mappaUfficialeNome": null
    },

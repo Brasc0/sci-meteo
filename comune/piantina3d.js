@@ -77,7 +77,10 @@ function leggiImpianti(d) {
   ap.forEach(n => stato.set(n, 'aperto')); ch.forEach(n => stato.set(n, 'chiuso'));
   const iso = str(i.aggiornatoFonteIso) || str(i.lettoIso);
   const t = iso ? new Date(iso) : null;
-  return { stato, pisteChiuse: new Set(pc), fonte: str(i.fonte) || 'Skilife', quando: str(i.aggiornatoFonte) || str(i.letto) || 'ora non indicata',
+  // chiusura serale segnata dalla fonte: da quell'ora valgono le liste della sera, prima (e per "oggi") quelle della giornata
+  const s = i.serale && typeof i.serale === 'object' ? i.serale : null, ts = s && str(s.oraIso) ? new Date(s.oraIso) : null;
+  const serale = ts && !isNaN(ts) ? { ...oraRoma(ts), ora: oraRoma(ts).testo, aperti: new Set(strList(s.listaAperti) || []), pisteChiuse: new Set(strList(s.pisteChiuse) || []) } : null;
+  return { stato, serale, pisteChiuse: new Set(pc), pisteRiservate: new Set(strList(i.pisteRiservate) || []), pisteNd: new Set(strList(i.pisteNd) || []), fonte: str(i.fonte) || 'Skilife', quando: str(i.aggiornatoFonte) || str(i.letto) || 'ora non indicata',
            giorno: t && !isNaN(t) ? oraRoma(t).data : null, vecchio: i.vecchio === true };
 }
 // Codici meteo WMO ammessi -> effetto grafico. Qualunque altro valore = nessun effetto.
@@ -564,6 +567,9 @@ async function creaVista(dlg, dir) {
   };
   impianti.forEach(im => posiziona(im, 0));
   // impianto per salire: quello con la stazione di monte più vicina all'inizio della pista
+  // prima gli abbinamenti dichiarati nella scena, poi quelli per vicinanza
+  const salite = scena.salita && typeof scena.salita === 'object' ? scena.salita : {};
+  for (const g of piste) if (g.n && Object.hasOwn(salite, g.n) && tronchi(salite[g.n]).length) g.salita = salite[g.n];
   const daImpianto = (raggio, sotto) => {
     for (const g of piste) {
       if (g.salita) continue;
@@ -664,11 +670,13 @@ async function creaVista(dlg, dir) {
     for (const v of (Array.isArray(o.calendario) ? o.calendario : [])) if (v && finestreOk(v.orari) && t.data >= v.dal && t.data <= v.al && (!Array.isArray(v.giorni) || v.giorni.includes(t.gs))) return v.orari;
     return finestreOk(o.orariMarVen) && t.gs >= 2 && t.gs <= 5 ? o.orariMarVen : o.orari;
   };
-  let chiCe = null;
+  let chiCe = null, datoOggi = false, ieri = '';
   function aggiornaStato() {
     const t = adesso(); statoT = t;
     const inStagione = !stag || (t.data >= stag.dal && (!stag.al || t.data <= stag.al));
-    const datoOggi = !!(imp && imp.giorno === t.data && !imp.vecchio);
+    datoOggi = !!(imp && imp.giorno === t.data && !imp.vecchio);
+    ieri = new Date(Date.parse(t.data + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+    const sera = datoOggi && imp.serale && imp.serale.data === t.data && t.min >= imp.serale.min ? imp.serale : null;
     let sd = sole(new Date(), LAT, LON);
     if (/[?&]ora=/.test(location.search)) { const d = new Date(); sd = sole(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(t.min / 60) - 1, t.min % 60)), LAT, LON); }
     const el = sd.el, az = sd.az, giorno = el > -0.035; ultimoGiorno = giorno;
@@ -692,9 +700,9 @@ async function creaVista(dlg, dir) {
     movimento = false;
     for (const im of impianti) {
       const src = imp ? (imp.stato.get(im.chiave) || null) : null, fin = finImpianto(im.nome, t);
-      const inOrario = !!fin && inStagione && dentro(fin, t.min);
+      const inOrario = !!fin && inStagione && dentro(fin, t.min) && !(sera && src === 'aperto' && !sera.aperti.has(im.chiave));
       let stato;
-      if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiuso') stato = 'chiuso'; else if (!datoOggi) stato = 'incerto'; else stato = 'funziona';
+      if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (!datoOggi) stato = 'incerto'; else if (src === 'chiuso') stato = 'chiuso'; else stato = 'funziona';
       Object.assign(im, { stato, src, fin, inOrario });
       if (stato === 'funziona') movimento = true;
     }
@@ -706,10 +714,11 @@ async function creaVista(dlg, dir) {
       const fs = g.salita ? finImpianto(g.salita, t) : null;
       if (fs) { fin = fs.map(w => [w[0], hmTesto(Math.min(hm(w[1]) + rp.minuti, 1439)).padStart(5, '0')]); fonteOr = 'orario di ' + g.salita + (rp.minuti ? ` + ${rp.minuti} minuti` : '') + ` (${String(rp.testo).slice(0, 80)})`; }
       else if (pOr) { fin = pOr.orari; fonteOr = 'orario generale delle piste'; }
-      const inOrario = !!fin && inStagione && dentro(fin, t.min);
-      const src = g.racc || g.ignota || !imp ? null : imp.pisteChiuse.has(g.chiave) ? 'chiusa' : 'aperta';
+      const src = g.racc || g.ignota || !imp || imp.pisteNd.has(g.chiave) ? null : imp.pisteChiuse.has(g.chiave) ? 'chiusa' : 'aperta';
+      const inOrario = !!fin && inStagione && dentro(fin, t.min) && !(sera && src === 'aperta' && sera.pisteChiuse.has(g.chiave));
+      g.riservata = !!imp && imp.pisteRiservate.has(g.chiave);
       let stato;
-      if (g.racc) stato = inOrario ? 'raccordo' : 'fermo'; else if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (src === 'chiusa') stato = 'chiusa'; else if (!datoOggi) stato = 'incerto'; else stato = 'aperta';
+      if (g.racc) stato = inOrario ? 'raccordo' : 'fermo'; else if (!fin) stato = 'nd'; else if (!inOrario) stato = 'fermo'; else if (!src) stato = 'nd'; else if (!datoOggi) stato = 'incerto'; else if (src === 'chiusa') stato = 'chiusa'; else stato = 'aperta';
       Object.assign(g, { stato, src, fin, fonteOr, lum });
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) movimento = false;
@@ -766,14 +775,17 @@ async function creaVista(dlg, dir) {
 
   // --- elenco (cassetto in basso) ---
   let scheda = 'p', soloAperte = false;
-  const etStato = { funziona: 'In funzione', fermo: 'Fermo', chiuso: 'Chiuso oggi', nd: 'Stato n.d.', incerto: 'Dato non di oggi', aperta: 'Aperta ora', chiusa: 'Chiusa oggi', raccordo: 'Collegamento' };
-  function pillola(stato, src, femminile) {
+  // con un dato non di oggi non si scrive mai "oggi": si dice di quale giorno è
+  const giornoDato = () => imp && imp.giorno === ieri ? 'ieri' : imp && imp.giorno ? 'il ' + imp.giorno.slice(8) + '/' + imp.giorno.slice(5, 7) : 'data non nota';
+  const quando = () => datoOggi ? 'oggi' : giornoDato();
+  function pillola(stato, src, femminile, riservata) {
     const s = document.createElement('span'); s.className = 'p3d-pill';
-    if (stato === 'funziona' || stato === 'aperta') { s.classList.add('on'); s.textContent = femminile ? 'Aperta ora' : 'In funzione'; }
-    else if (stato === 'fermo' && (src === 'aperto' || src === 'aperta')) { s.classList.add('oggi'); s.textContent = femminile ? 'Aperta oggi · fuori orario' : 'Aperto oggi · fermo ora'; }
-    else if (stato === 'chiuso' || stato === 'chiusa' || src === 'chiuso' || src === 'chiusa') { s.classList.add('off'); s.textContent = femminile ? 'Chiusa oggi' : 'Chiuso oggi'; }
-    else if (stato === 'incerto') { s.classList.add('oggi'); s.textContent = 'Dato non di oggi'; }
-    else { s.textContent = 'Stato n.d.'; }
+    const ap = femminile ? 'Aperta' : 'Aperto', ch = femminile ? 'Chiusa' : 'Chiuso', aperto = src === 'aperto' || src === 'aperta', ris = riservata ? ' · riservata' : '';
+    if (!src) s.textContent = 'Stato n.d.';
+    else if (!datoOggi) s.textContent = `${aperto ? ap : ch} ${giornoDato()}${aperto ? ris : ''}`;
+    else if (!aperto) { s.classList.add('off'); s.textContent = ch + ' oggi'; }
+    else if (stato === 'funziona' || stato === 'aperta') { s.classList.add('on'); s.textContent = femminile ? 'Aperta ora' + ris : 'In funzione'; }
+    else { s.classList.add('oggi'); s.textContent = ap + ' oggi' + (ris || (stato === 'fermo' ? (femminile ? ' · fuori orario' : ' · fermo ora') : '')); }
     return s;
   }
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -793,25 +805,26 @@ async function creaVista(dlg, dir) {
     const ap = g => g.src === 'aperta';
     if (scheda === 'p') {
       const numerate = piste.filter(g => g.n).sort((a, b) => a.n.localeCompare(b.n, 'it', { numeric: true })), note = numerate.filter(g => !g.ignota);
-      const rigaPista = g => voce(g.sigla || '●', COLORI[g.colore], g.nome, `${km(g.prof.lun)} · ${mt(g.prof.alto[2] - g.prof.basso[2])} di dislivello`, pillola(g.stato, g.src, true), () => seleziona({ k: 'p', o: g }, true), g.src === 'chiusa');
+      const rigaPista = g => voce(g.sigla || '●', COLORI[g.colore], g.nome, `${km(g.prof.lun)} · ${mt(g.prof.alto[2] - g.prof.basso[2])} di dislivello`, pillola(g.stato, g.src, true, g.riservata), () => seleziona({ k: 'p', o: g }, true), g.src === 'chiusa');
       for (const [col, tit] of [['blu', 'Piste blu · facili'], ['rossa', 'Piste rosse · medie'], ['nera', 'Piste nere · difficili']]) {
         const righe = note.filter(g => g.colore === col && (!soloAperte || ap(g)));
         if (!righe.length) continue;
         const tutte = note.filter(g => g.colore === col);
-        L.append(el('div', 'p3d-grp', `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte oggi`));
+        L.append(el('div', 'p3d-grp', `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte ${quando()}`));
         righe.forEach(g => L.append(rigaPista(g)));
       }
       const senzaStato = soloAperte ? [] : numerate.filter(g => g.ignota);
       if (senzaStato.length) { L.append(el('div', 'p3d-grp', 'Altre piste · stato non disponibile')); senzaStato.forEach(g => L.append(rigaPista(g))); }
       // piste ufficiali non disegnate (mancano su OpenStreetMap)
       const disegnate = new Set(numerate.map(g => g.n));
+      const srcM = u => { const k = String(u.chiave || u.nome); return !imp || imp.pisteNd.has(k) ? null : imp.pisteChiuse.has(k) ? 'chiusa' : 'aperta'; };
       const mancanti = (Array.isArray(scena.ufficiali) ? scena.ufficiali : []).filter(u => u && typeof u.n === 'string' && !disegnate.has(u.n));
-      const righeM = mancanti.filter(u => !soloAperte || (imp && !imp.pisteChiuse.has(String(u.chiave || u.nome))));
+      const righeM = mancanti.filter(u => !soloAperte || srcM(u) === 'aperta');
       if (righeM.length) {
-        L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (mancano su OpenStreetMap)'));
-        righeM.forEach(u => { const ch = imp ? imp.pisteChiuse.has(String(u.chiave || u.nome)) : null; const pl = el('span', 'p3d-pill' + (ch === false ? ' oggi' : ch ? ' off' : ''), ch === null ? 'n.d.' : ch ? 'Chiusa oggi' : 'Aperta oggi'); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, ch)); });
+        L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (tracciato non trovato)'));
+        righeM.forEach(u => { const pl = pillola('', srcM(u), true, !!imp && imp.pisteRiservate.has(String(u.chiave || u.nome))); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, srcM(u) === 'chiusa')); });
       }
-      if (!L.children.length) L.append(el('p', 'p3d-vuoto', 'Nessuna pista aperta oggi.'));
+      if (!L.children.length) L.append(el('p', 'p3d-vuoto', `Nessuna pista aperta ${quando()}.`));
     } else if (scheda === 'r') {
       L.append(el('div', 'p3d-grp', 'Rifugi, bar e ristoranti'));
       det.rifugi.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'it')).forEach(r => L.append(voce(r.tipo[0], '#b4530f', r.nome, `${r.tipo} · ${mt(r.y)}`, null, () => seleziona({ k: 'r', o: r }, true))));
@@ -827,11 +840,12 @@ async function creaVista(dlg, dir) {
         });
       }
       const nonDis = imp ? [...imp.stato.keys()].filter(n => !impianti.some(im => im.chiave === n)) : [];
-      if (nonDis.length && !soloAperte) { L.append(el('div', 'p3d-grp', 'Non disegnati sul 3D')); nonDis.forEach(n => L.append(voce('·', '#555', n, 'manca su OpenStreetMap', el('span', 'p3d-pill' + (imp.stato.get(n) === 'aperto' ? ' oggi' : ' off'), imp.stato.get(n) === 'aperto' ? 'Aperto oggi' : 'Chiuso oggi'), null, imp.stato.get(n) !== 'aperto'))); }
+      if (nonDis.length && !soloAperte) { L.append(el('div', 'p3d-grp', 'Non disegnati sul 3D')); nonDis.forEach(n => L.append(voce('·', '#555', n, 'manca su OpenStreetMap', pillola('', imp.stato.get(n), false), null, imp.stato.get(n) !== 'aperto'))); }
     }
+    if (imp && imp.serale) L.append(el('p', 'p3d-fonte', `Alle ${imp.serale.ora} ${imp.fonte} segna la chiusura serale: qui resta lo stato della giornata.`));
     const nota = el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + ' · Orari: ' + (orari && orari.fonte ? `${orari.fonte}, verificati il ${orari.verificato}` : 'n.d.') + '.');
     L.append(nota);
-    ui.somma.textContent = imp ? `Oggi aperte ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n && !g.ignota).length} piste disegnate · ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.filter(n => tronchi(n)[0].chiave).length} impianti` : 'Stato di oggi non disponibile';
+    ui.somma.textContent = imp ? `Piste aperte ${quando()} ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n && !g.ignota).length} tra le disegnate · impianti ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.filter(n => tronchi(n)[0].chiave).length}` : 'Stato di oggi non disponibile';
   }
   ui.tabP.addEventListener('click', () => { scheda = 'p'; riempiElenco(); });
   ui.tabI.addEventListener('click', () => { scheda = 'i'; riempiElenco(); });
@@ -912,13 +926,14 @@ async function creaVista(dlg, dir) {
       const tt = el('div'); tt.append(el('h3', null, g.nome), el('div', 'p3d-mt', NOMECOL[g.colore] || ''));
       hd.append(bd, tt);
       S_.append(x, hd);
-      const st = el('div', 'p3d-st'); if (!g.racc) st.append(pillola(g.stato, g.src, true)); if (g.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(g.fin)));
+      const st = el('div', 'p3d-st'); if (!g.racc) st.append(pillola(g.stato, g.src, true, g.riservata)); if (g.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(g.fin)));
       S_.append(st);
       stat('Lunghezza', km(pr.lun)); stat('Dislivello', mt(pr.alto[2] - pr.basso[2])); stat('Pendenza max', '~' + Math.round(pr.pmax * 100) + '%');
       stat('Partenza', mt(pr.alto[2])); stat('Arrivo', mt(pr.basso[2])); stat('Per salire', g.salita || '—');
       S_.append(dl);
       if (pr.cat.length > 2) S_.append(disegnaProfilo(pr, COLORI[g.colore] || '#ccc'));
       if (g.fonteOr) righe.push('Orario: ' + g.fonteOr + '.');
+      if (g.riservata) righe.push('La fonte la segna "Aperta riservata": può essere occupata da gare o allenamenti (nostra lettura, la fonte non spiega).');
       righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo: approssimate.');
       if (g.ignota) righe.push('Tracciato e colore da OpenStreetMap: la fonte dello stato non ha questa pista, quindi non sappiamo se è aperta.');
     } else if (s.k === 'r') {
@@ -949,7 +964,7 @@ async function creaVista(dlg, dir) {
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
     if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, nomeSito(s.o.pagina)); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
     if (s.k === 'p' && s.o.stima) S_.append(el('p', 'p3d-fonte', 'Tracciato ricostruito, tutto o in parte: approssimativo.'));
-    if (s.k === 'p' && s.o.incerta) S_.append(el('p', 'p3d-fonte', 'Numero della pista non confermato.'));
+    if (s.k === 'p' && s.o.incerta) S_.append(el('p', 'p3d-fonte', 'Abbinamento tra tracciato e pista della fonte non confermato: lo stato può riferirsi a un\'altra pista.'));
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 
@@ -991,17 +1006,41 @@ async function creaVista(dlg, dir) {
   let mnx = Infinity, mxx = -Infinity, mnz = Infinity, mxz = -Infinity;
   for (const g of piste) if (!g.racc) for (const v of g.pts) { mnx = Math.min(mnx, v[0]); mxx = Math.max(mxx, v[0]); mnz = Math.min(mnz, v[1]); mxz = Math.max(mxz, v[1]); }
   const cx = (mnx + mxx) / 2, cz = (mnz + mxz) / 2 - Math.sign(VISTA[2]) * 500;
-  // telefono in verticale: ci si allontana finché le piste stanno nello schermo (entro un limite, altrimenti diventano minuscole)
-  const distanza0 = () => {
-    const a = ui.canvas.clientWidth / Math.max(1, ui.canvas.clientHeight); if (a >= 1) return 1;
-    const prova = new T.PerspectiveCamera(camera.fov, a, 15, 90000), v = new T.Vector3();
-    for (let d = 1.25; d < 2.2; d += 0.05) {
-      prova.position.set(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d); prova.lookAt(cx, QV, cz); prova.updateMatrixWorld();
-      if (piste.every(g => g.racc || g.pts.every((q, k) => k % 8 || Math.abs(v.set(q[0], quota(q[0], q[1]), q[1]).project(prova).x) < 0.94))) return d;
+  // telefono in verticale: ci si allontana finché le piste stanno nello schermo (entro un limite, altrimenti diventano minuscole);
+  // se si vede il bordo del rilievo si guarda più dall'alto, se un nome di località è tagliato ci si sposta di lato
+  const vista0 = () => {
+    const a = ui.canvas.clientWidth / Math.max(1, ui.canvas.clientHeight), r = Math.hypot(...VISTA), piano = Math.hypot(VISTA[0], VISTA[2]), inc0 = Math.atan2(VISTA[1], piano);
+    const crea = (d, inc, lato) => {
+      const dx = -VISTA[2] / piano * lato, dz = VISTA[0] / piano * lato, o = Math.cos(inc) * r * d / piano;
+      const tgt = new T.Vector3(cx + dx, QV, cz + dz);
+      return { tgt, cam: new T.Vector3(tgt.x + VISTA[0] * o, QV + Math.sin(inc) * r * d, tgt.z + VISTA[2] * o) };
+    };
+    if (a >= 1) return crea(1, inc0, 0);
+    const prova = new T.PerspectiveCamera(58, a, 15, 90000) /* stesso campo di misura() in verticale */, v = new T.Vector3(), nomeX = 0.25, H2 = ui.canvas.clientHeight;
+    const punta = q => { prova.position.copy(q.cam); prova.lookAt(q.tgt); prova.updateMatrixWorld(); };
+    const px = (x, y, z) => v.set(x, y, z).project(prova);
+    const dentroX = () => piste.every(g => g.racc || g.pts.every((q, k) => k % 8 || Math.abs(px(q[0], quota(q[0], q[1]), q[1]).x) < 0.94));
+    const tagliato = () => luoghi.some(l => { const p = px(l.position.x, l.position.y, l.position.z), x = Math.abs(p.x); return p.z < 1 && x > 1 - nomeX && x < 1 + nomeX; });
+    // bordo del rilievo verso chi guarda, sopra il cassetto in basso (circa 130 px)
+    const zf = z0 + (nz - 1) * cella, xf = x0 + (nx - 1) * cella, vx = VISTA[0] / piano, vz = VISTA[2] / piano, vicini = [];
+    for (let k = 0; k <= 40; k++) {
+      if (Math.abs(vx) > 0.4) vicini.push([vx > 0 ? xf : x0, z0 + (zf - z0) * k / 40]);
+      if (Math.abs(vz) > 0.4) vicini.push([x0 + (xf - x0) * k / 40, vz > 0 ? zf : z0]);
     }
-    return 2.2;
+    const bordo = () => vicini.some(q => { const p = px(q[0], quota(q[0], q[1]), q[1]); return p.z < 1 && Math.abs(p.x) < 1 && p.y > -1 + 260 / H2; });
+    let scelta = null;
+    for (let inc = inc0; inc <= Math.max(inc0, 1.0) + 0.01; inc += 0.06) {
+      let trovata = null;
+      for (let d = 1.25; d < 2.6 && !trovata; d += 0.05) for (const l of [0, 0.06, -0.06, 0.12, -0.12, 0.18, -0.18]) { const q = crea(d, inc, l * r * d); punta(q); if (dentroX() && !tagliato()) { trovata = q; break; } }
+      if (!trovata) { trovata = crea(2.6, inc, 0); punta(trovata); }
+      scelta = trovata; if (!bordo()) break;
+    }
+    // rilievo molto largo (Monterosa): se il bordo resta in vista si abbassa l'inquadratura finché finisce dietro il cassetto
+    punta(scelta);
+    const su = new T.Vector3(0, 1, 0).applyQuaternion(prova.quaternion).multiplyScalar(scelta.cam.distanceTo(scelta.tgt) * 0.03);
+    for (let k = 0; k < 20 && bordo(); k++) { scelta.cam.add(su); scelta.tgt.add(su); punta(scelta); }
+    return scelta;
   };
-  const vista0 = () => { const d = distanza0(); return { tgt: new T.Vector3(cx, QV, cz), cam: new T.Vector3(cx + VISTA[0] * d, QV + VISTA[1] * d, cz + VISTA[2] * d) }; };
   { const v = vista0(); controls.target.copy(v.tgt); camera.position.copy(v.cam); controls.update(); }
   ui.vista.addEventListener('click', () => { seleziona(null); vola(vista0()); });
 
