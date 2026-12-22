@@ -39,6 +39,7 @@ AREE = {
   vista=[-900, 2300, 4300], alza=1850, luoghi=[('San Domenico', 46.2495, 8.1882), ('Alpe Ciamporino', 46.2605, 8.1942), ('Dosso', 46.2626, 8.2178), ('Bondolero', 46.2721, 8.2169)],
   impianti=[('San Domenico - Alpe Ciamporino', 'San Domenico – Alpe Ciamporino', [299978772]), ('Ciamporino', 'Ciamporino', [299978768]), ('Ciamporino - Dosso', 'Ciamporino – Dosso', [299978770]), ('Bondolero', 'Bondolero', [299978771]), ('Tappeto 1', 'Tappeto 1', [299978769]), ('Tappeto 2', 'Tappeto 2', [912728655])]),
 }
+SD_COL = {'Campo Scuola': 'blu', 'Baby': 'blu', 'Salarioli': 'blu', 'La Valletta': 'nera', 'Bondolero 1': 'nera', 'Bondolero 2': 'nera', 'La Sella': 'rossa', 'Bondolero 3': 'rossa'}
 R = sys.argv[1]
 carica = lambda n: json.load(open(os.path.join(R, n + '.json')))
 
@@ -94,6 +95,24 @@ for ID in sys.argv[2:]:
         if k == '7': k = '7A'  # su OSM è la "Ventina Ghiacciaio"
         return k if k in UFF else None
 
+    # tracciati abbinati o ricostruiti a parte: [{n, p: [[lat, lon]...], stima, fonte, osm, osmParziale, colore, affidabilita}]
+    extra = carica('piste-extra-' + ID) if os.path.exists(os.path.join(R, f'piste-extra-{ID}.json')) else []
+    tolte = {x['osm'] for x in extra if x.get('osm') and not x.get('osmParziale')}  # vie OSM già dentro "extra": non vanno disegnate due volte
+    coperti = {}
+    for x in extra:
+        if x.get('osm') and x.get('osmParziale'):
+            v = punti(EL['way', x['osm']])  # il nodo OSM più vicino (coordinate arrotondate nel file)
+            c = [min(v, key=lambda n: math.dist((n['lat'], n['lon']), q[:2]))['id'] for q in x['p']]; coperti.setdefault(x['osm'], set()).update(frozenset(z) for z in zip(c, c[1:]))
+    def resti(w, q):
+        """Tratti della via che non stanno già in "extra"."""
+        if w['id'] not in coperti: return [q]
+        out, cur = [], [q[0]]
+        for a, b in zip(q, q[1:]):
+            if frozenset((a['id'], b['id'])) in coperti[w['id']]:
+                out.append(cur); cur = [b]
+            else: cur.append(b)
+        return [t for t in out + [cur] if len(t) > 1]
+
     piste, visti = [], set()
     for (ty, _), w in EL.items():
         t = w.get('tags', {})
@@ -103,12 +122,14 @@ for ID in sys.argv[2:]:
         la, lo = sum(p['lat'] for p in q) / len(q), sum(p['lon'] for p in q) / len(q); b = CFG['bbox']
         nome = (t.get('piste:name') or t.get('name') or '').strip(); ref = (t.get('piste:ref') or t.get('ref') or '').strip()
         if not (b[0] <= la <= b[2] and b[1] <= lo <= b[3]) or not italia(la, lo) or re.search('bikepark|progetto|stillgelegt|Matterhorn|Grenz|Furggsattel|Theodulgl|Gandegg', nome, re.I) or (ID == 'cervinia' and re.match(r'(7[1-9]|8\d)', ref)): continue
-        c = dens([xz(p['lat'], p['lon']) for p in q])
-        if alt(*c[0]) < alt(*c[-1]): c.reverse()
+        if w['id'] in tolte: continue
+        parti = [dens([xz(p['lat'], p['lon']) for p in t_]) for t_ in resti(w, q)]
+        for c in parti:
+            if alt(*c[0]) < alt(*c[-1]): c.reverse()
         k = ufficiale(w, t, nome, ref, la); col = COL.get(t.get('piste:difficulty'), 'rossa')
-        pezzi = [(k, c)]
-        if ID == 'bormio' and ref == 'C3':  # un solo tracciato OSM per C2 (sopra 2408 m) e C3 (sotto), quote dell'elenco ufficiale
-            i = next((i for i, p in enumerate(c) if alt(*p) < 2408), len(c)); pezzi = [(k, c[max(0, i - 1):] if j else c[:i]) for j, k in enumerate(('C2', 'C3'))]
+        pezzi = [(k, c) for c in parti]
+        if ID == 'bormio' and ref == 'C3' and parti:  # un solo tracciato OSM per C2 (sopra 2408 m) e C3 (sotto), quote dell'elenco ufficiale
+            c = parti[0]; i = next((i for i, p in enumerate(c) if alt(*p) < 2408), len(c)); pezzi = [(k, c[max(0, i - 1):] if j else c[:i]) for j, k in enumerate(('C2', 'C3'))]
         for k, c in pezzi:
             if len(c) < 2: continue
             if k:
@@ -119,21 +140,22 @@ for ID in sys.argv[2:]:
                 p = {'n': ('VT ' if ID == 'cervinia' and la < 45.918 else 'OSM ') + (ref + ' ' if ref else '') + nome, 'sigla': ref, 'nome': nome + (' (Valtournenche)' if ID == 'cervinia' and la < 45.918 else ''), 'colore': col, 'chiave': None, 'p': c}
             else: p = {'n': None, 'nome': 'Raccordo', 'colore': 'raccordo', 'p': c}
             piste.append(p)
-    # tracciati mancanti su OSM, cercati a parte: [{n, p: [[lat, lon]...], stima, fonte}]
-    extra = carica('piste-extra-' + ID) if os.path.exists(os.path.join(R, f'piste-extra-{ID}.json')) else []
     for x in extra:
         if x['n'] not in UFF: print('   piste-extra: chiave sconosciuta', x['n']); continue
         fuori = [q for q in x['p'] if not (S <= q[0] <= N and W <= q[1] <= E)]
         if len(x['p']) < 2 or fuori: print('   piste-extra: tracciato non valido', x['n']); continue
         c = dens([xz(*q[:2]) for q in x['p']])
         if alt(*c[0]) < alt(*c[-1]): c.reverse()
-        p = dict(UFF[x['n']], p=c); p['colore'] = 'rossa' if p['colore'] == 'raccordo' else p['colore']
+        p = dict(UFF[x['n']], p=c); p['colore'] = x.get('colore') or (COL.get(EL.get(('way', x.get('osm')), {}).get('tags', {}).get('piste:difficulty'), 'blu') if p['colore'] == 'raccordo' else p['colore'])
         if x.get('stima'): p['stima'] = True
+        elif x.get('affidabilita') == 'bassa': p['incerta'] = True
         visti.add(x['n']); piste.append(p)
     # stesso numero = stesso nome (quello del tratto più lungo)
     for k in {p['n'] for p in piste if p['n']}:
         g = [p for p in piste if p['n'] == k]; m = max(g, key=lambda p: len(p['p']))
         for p in g: p['nome'], p['colore'] = m['nome'], m['colore']
+    for p in piste:  # colori della cartina 2026-27 (il sito e OSM non li danno tutti)
+        if ID == 'san-domenico' and p.get('n') in SD_COL: p['colore'] = SD_COL[p['n']]
 
     imp = []
     for nome, chiave, vie in A['impianti']:

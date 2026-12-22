@@ -397,7 +397,7 @@ async function creaVista(dlg, dir) {
     const racc = p.colore === 'raccordo' || typeof p.n !== 'string';
     const key = racc ? 'r' + (nRacc++) : 'n' + p.n;
     if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), sigla: typeof p.sigla === 'string' ? p.sigla.slice(0, 8) : racc ? '' : p.n, chiave: p.chiave === undefined ? p.nome : p.chiave, ignota: !racc && p.chiave === null, colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
-    gruppi.get(key).tratti.push(pts); if (p.stima === true) gruppi.get(key).stima = true;
+    gruppi.get(key).tratti.push(pts); if (p.stima === true) gruppi.get(key).stima = true; if (p.incerta === true) gruppi.get(key).incerta = true;
   }
   const piste = [];
   for (const g of gruppi.values()) {
@@ -931,7 +931,8 @@ async function creaVista(dlg, dir) {
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
     if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, nomeSito(s.o.pagina)); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
-    if (s.k === 'p' && s.o.stima) S_.append(el('p', 'p3d-fonte', 'Tracciato ricostruito dalle foto dall\'alto: approssimativo.'));
+    if (s.k === 'p' && s.o.stima) S_.append(el('p', 'p3d-fonte', 'Tracciato ricostruito, tutto o in parte: approssimativo.'));
+    if (s.k === 'p' && s.o.incerta) S_.append(el('p', 'p3d-fonte', 'Numero della pista non confermato.'));
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 
