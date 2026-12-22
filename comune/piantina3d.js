@@ -121,6 +121,7 @@ const COLORI = { blu: '#2f7bff', rossa: '#ff2d46', nera: '#17171c', raccordo: '#
 const NOMECOL = { blu: 'Blu · facile', rossa: 'Rossa · media', nera: 'Nera · difficile', raccordo: 'Collegamento tra piste' };
 // nome -> parte del link (solo lettere, cifre e trattini)
 const slug = n => String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+const nomeSito = u => { const h = new URL(u).hostname.replace(/^www\./, ''); return /(^|\.)facebook\.com$/.test(h) ? 'Pagina Facebook' : /(^|\.)instagram\.com$/.test(h) ? 'Pagina Instagram' : 'Sito del locale: ' + h; };
 const km = m => (m / 1000).toFixed(1).replace('.', ',') + ' km';
 const mt = m => Math.round(m).toLocaleString('it') + ' m';
 const hmTesto = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
@@ -847,7 +848,7 @@ async function creaVista(dlg, dir) {
       const r = s.o, bd = el('span', 'p3d-bd', r.tipo[0]); bd.style.background = '#b4530f';
       const tt = el('div'); tt.append(el('h3', null, r.nome), el('div', 'p3d-mt', r.tipo)); hd.append(bd, tt); S_.append(x, hd);
       stat('Quota', mt(r.y)); S_.append(dl);
-      if (r.orari) { const o = el('p', 'p3d-orari'); o.append(el('b', null, 'Orari: '), document.createTextNode(r.orari)); S_.append(o); righe.push('Orari' + (r.fonteOrari ? ' da ' + r.fonteOrari : '') + ', letti il ' + det.data + ': possono cambiare.'); }
+      if (r.orari) { const o = el('p', 'p3d-orari'); o.append(el('b', null, 'Orari: '), document.createTextNode(r.orari)); S_.append(o); righe.push((r.fonteOrari ? 'Fonte orari: ' + r.fonteOrari : 'Orari') + ', letti il ' + det.data + ': possono cambiare.'); }
     } else {
       const tr = tronchi(s.o), im = tr[0];
       const a = tr.reduce((s2, x2) => x2.alto[2] > s2[2] ? x2.alto : s2, tr[0].alto), b = tr.reduce((s2, x2) => x2.basso[2] < s2[2] ? x2.basso : s2, tr[0].basso);
@@ -869,7 +870,7 @@ async function creaVista(dlg, dir) {
     });
     S_.append(cond);
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
-    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, 'Sito: ' + new URL(s.o.pagina).hostname.replace(/^www\./, '')); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
+    if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, nomeSito(s.o.pagina)); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 

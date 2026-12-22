@@ -29,7 +29,7 @@ def anello(p, tol=1.0):
 # locali: nome attuale su pila.it, punto OSM (da spostare sull'edificio), orari, chi li pubblica, pagina propria del locale (None se non trovata)
 LOCALI = [
     ('Alpenwood', 'rifugio', 1445, 502, 'tutti i giorni 9:00-16:30; cena mercoledì e sabato, salita in gatto delle nevi', 'pila.it', 'https://www.alpenwoodpila.it/'),  # in OSM ancora "La Baraka", sostituita a dicembre 2025
-    ('Hermitage', 'rifugio', 284, 467, 'in inverno 11:30-16:00, chiuso la sera', 'lovevda.it (stagione non indicata)', 'https://www.facebook.com/p/Hermitage-Pila-100030791426835/'),
+    ('Hermitage', 'rifugio', 284, 467, 'in inverno 11:30-16:00, chiuso la sera', 'lovevda.it', 'https://www.facebook.com/p/Hermitage-Pila-100030791426835/'),
     ('La Châtelaine', 'rifugio', 728, 978, None, None, 'https://www.facebook.com/p/La-Chatelaine-Pila-61554499494111/'),
     ('Lo Baoutson', 'rifugio', -965, 1153, '12:00-15:00', 'lovevda.it (stagione non indicata)', 'https://www.lobaoutson.com/'),
     ('Société Anonyme de Consommation', 'rifugio', 767, 1295, 'pranzo 12:00-16:00; cena 19:00-22:00 giovedì e sabato, ogni sera dal 26/12 al 9/1', 'lovevda.it (orari, stagione non indicata) e pila.it (sere)', 'https://www.ristorantesociete.it/'),
