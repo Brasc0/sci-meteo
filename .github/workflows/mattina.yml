@@ -1,0 +1,45 @@
+name: Impianti al mattino
+# Un solo avvio che resta acceso e aggiorna gli impianti ogni 15 minuti fino alle 10:00:
+# con un cron ogni 15 minuti GitHub ne saltava la maggior parte (23/12/2026: 3 avvii su 11).
+on:
+  schedule:
+    # Ora italiana. GitHub di solito parte 30-60 minuti dopo.
+    - cron: "33 6 * * *"
+      timezone: "Europe/Rome"
+    # Riserve: se il primo è già partito aspettano e poi escono subito perché sono passate le 10:00
+    - cron: "3 7 * * *"
+      timezone: "Europe/Rome"
+    - cron: "3 8 * * *"
+      timezone: "Europe/Rome"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mattina
+jobs:
+  impianti:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Aggiorna gli impianti ogni 15 minuti fino alle 10:00
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Avvio a mano o riserva fuori orario: non fa niente
+          prima_delle_10() { [ "$(TZ=Europe/Rome date +%H%M)" -lt 1000 ]; }
+          prima_delle_10 || { echo "Sono passate le 10:00, niente da fare"; exit 0; }
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # Riparte sempre da main: se il push trova main cambiato, il giro si rifà da capo
+          giro() {
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD &&
+            python3 -I aggiorna.py --solo-impianti && git add */data.json riepilogo.json || return 1
+            git diff --cached --quiet && return 0
+            git commit -q -m "Aggiorna impianti $(TZ=Europe/Rome date '+%d/%m %H:%M')" && git push -q origin HEAD:main
+          }
+          while true; do
+            giro || giro || echo "::warning::Aggiornamento non riuscito, riprovo al prossimo giro"
+            prima_delle_10 || break
+            sleep $((900 - $(date +%s) % 900))
+          done

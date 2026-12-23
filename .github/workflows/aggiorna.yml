@@ -1,13 +1,8 @@
 name: Aggiorna dati comprensori
 on:
   schedule:
-    # Orari italiani, da tenere uguali a ORARI_IMPIANTI e ORARI_COMPLETI in aggiorna.py.
+    # Orari italiani, da tenere uguali a ORARI_COMPLETI in aggiorna.py. Al mattino gli impianti li segue mattina.yml.
     # GitHub di solito parte 30-60 minuti dopo l'orario scritto qui.
-    # Mattina, ogni 15 minuti dalle 7:27 alle 9:57: solo impianti
-    - cron: "27,42,57 7 * * *"
-      timezone: "Europe/Rome"
-    - cron: "12,27,42,57 8-9 * * *"
-      timezone: "Europe/Rome"
     # Aggiornamento completo: ogni ora dalle 10:12 alle 18:12, poi 20:27, 0:12 e 6:20
     - cron: "12 10-18 * * *"
       timezone: "Europe/Rome"
@@ -44,8 +39,7 @@ jobs:
       - name: Aggiorna i dati
         working-directory: repo
         env:
-          # I due cron della mattina (devono essere scritti come sopra) o la scelta fatta a mano
-          SOLO_IMPIANTI: ${{ github.event.schedule == '27,42,57 7 * * *' || github.event.schedule == '12,27,42,57 8-9 * * *' || inputs.solo_impianti == true }}
+          SOLO_IMPIANTI: ${{ inputs.solo_impianti == true }}
         run: |
           if [ "$SOLO_IMPIANTI" = "true" ]; then
             python3 -I aggiorna.py --solo-impianti

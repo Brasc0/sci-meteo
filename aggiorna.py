@@ -31,8 +31,9 @@ OUT = "data.json"
 # MET Norway chiede un User-Agent con nome dell'app e un contatto (qui il sito del progetto)
 UA = "sci-meteo/1.0 https://github.com/Brasc0/sci-meteo"
 
-# Orari previsti dei run (ora italiana), devono corrispondere ai cron del workflow (c'è un test che lo controlla)
-ORARI_IMPIANTI = [(7, 27), (7, 42), (7, 57)] + [(h, m) for h in (8, 9) for m in (12, 27, 42, 57)]
+# Orari previsti (ora italiana): impianti ogni quarto d'ora fino alle 10:00 (mattina.yml), completi come i cron di
+# aggiorna.yml (c'è un test che lo controlla)
+ORARI_IMPIANTI = [(7, 30), (7, 45)] + [(h, m) for h in (8, 9) for m in (0, 15, 30, 45)] + [(10, 0)]
 ORARI_COMPLETI = [(0, 12), (6, 20)] + [(h, 12) for h in range(10, 19)] + [(20, 27)]
 ORARI = sorted(ORARI_IMPIANTI + ORARI_COMPLETI)
 

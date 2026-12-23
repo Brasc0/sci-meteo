@@ -56,7 +56,7 @@ const icona=(c,notte)=>{
 const nonCaricato=()=>{for(const id of ['days','val','avvisi'])if($(id))$(id).innerHTML='<div class="day mute">Dati non caricati.</div>';};
 fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   const soloImp=d.aggiornatoCompleto&&d.aggiornatoCompleto!==d.aggiornato;
-  $('upd').textContent=(soloImp?'Impianti aggiornati '+d.aggiornato+' · meteo e valanghe '+d.aggiornatoCompleto:'Pagina aggiornata '+d.aggiornato)+' · prossimo previsto: '+d.prossimo+', spesso con 30-60 minuti di ritardo';
+  $('upd').textContent=(soloImp?'Impianti aggiornati '+d.aggiornato+' · meteo e valanghe '+d.aggiornatoCompleto:'Pagina aggiornata '+d.aggiornato)+' · prossimo previsto: '+d.prossimo+' (può tardare)';
   $('sint').textContent=d.sintesi;
   const i=d.impianti;
   if(i){

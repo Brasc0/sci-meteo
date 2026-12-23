@@ -346,13 +346,10 @@ class Orari(unittest.TestCase):
             testo = f.read()
         cron = re.findall(r'- cron: "([\d,]+) ([\d-]+) \* \* \*"\n\s+timezone: "Europe/Rome"', testo)
         self.assertEqual(len(cron), testo.count("cron:"))
-        veloci, completi = [], []
+        completi = []
         for minuti, ore in cron:
             a, _, b = ore.partition("-")
-            orari = [(h, int(m)) for h in range(int(a), int(b or a) + 1) for m in minuti.split(",")]
-            solo = f"github.event.schedule == '{minuti} {ore} * * *'" in testo
-            (veloci if solo else completi).extend(orari)
-        self.assertEqual(sorted(veloci), sorted(A.ORARI_IMPIANTI))
+            completi += [(h, int(m)) for h in range(int(a), int(b or a) + 1) for m in minuti.split(",")]
         self.assertEqual(sorted(completi), sorted(A.ORARI_COMPLETI))
 
 
