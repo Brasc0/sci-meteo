@@ -1,8 +1,8 @@
 {
- "aggiornato": "mercoledì 23/12, ore 10:56",
- "aggiornatoIso": "2026-12-23T10:56:53+01:00",
- "aggiornatoCompleto": "mercoledì 23/12, ore 10:56",
- "prossimo": "mercoledì 23/12, ore 11:12",
+ "aggiornato": "mercoledì 23/12, ore 11:54",
+ "aggiornatoIso": "2026-12-23T11:54:33+01:00",
+ "aggiornatoCompleto": "mercoledì 23/12, ore 11:54",
+ "prossimo": "mercoledì 23/12, ore 12:12",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,12 +12,12 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 11 su 15, piste 20 su 37 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 8:00, letto mercoledì 23/12, ore 10:56). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 2 moderato.",
+ "sintesi": "Impianti aperti 13 su 15, piste 21 su 37 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 8:00, letto mercoledì 23/12, ore 11:54). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 2 moderato.",
  "meteo": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -4,
@@ -27,17 +27,17 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "1600-2000 m",
-   "zeroOre": "10-18",
-   "raffiche": 36,
+   "zeroOre": "11-18",
+   "raffiche": 39,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -89,7 +89,7 @@
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2300-2600 m",
    "zeroOre": "6-18",
-   "raffiche": 49,
+   "raffiche": 54,
    "tendenza": false,
    "fasce": [
     {
@@ -104,7 +104,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 2,
-     "codice": 2
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -118,7 +118,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 5,
-     "codice": 1
+     "codice": 3
     },
     {
      "nome": "Notte",
@@ -132,7 +132,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 20,
      "tMedia": 4,
-     "codice": 3
+     "codice": 2
     }
    ]
   },
@@ -142,15 +142,15 @@
    "finestra": "dalle 6 di venerdì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": 4,
+   "min": 5,
    "max": 9,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2700-3100 m",
+   "zero": "2600-3000 m",
    "zeroOre": "6-18",
-   "raffiche": 40,
+   "raffiche": 37,
    "tendenza": false,
    "fasce": [
     {
@@ -178,8 +178,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 9,
-     "codice": 2
+     "tMedia": 8,
+     "codice": 3
     },
     {
      "nome": "Notte",
@@ -203,15 +203,15 @@
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": 3,
-   "max": 11,
+   "min": 5,
+   "max": 12,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "3500-3600 m",
    "zeroOre": "6-18",
-   "raffiche": 23,
+   "raffiche": 25,
    "tendenza": false,
    "fasce": [
     {
@@ -253,8 +253,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 6,
-     "codice": 3
+     "tMedia": 7,
+     "codice": 2
     }
    ]
   },
@@ -264,15 +264,15 @@
    "finestra": "dalle 6 di domenica alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": -4,
-   "max": 2,
-   "neveCm": 0.2,
+   "min": 2,
+   "max": 4,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1500-2100 m",
+   "zero": "2200-2700 m",
    "zeroOre": "6-18",
-   "raffiche": 28,
+   "raffiche": 26,
    "tendenza": true,
    "fasce": [
     {
@@ -282,12 +282,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 9,
-     "tMedia": 0,
-     "codice": 3
+     "tMedia": 3,
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -296,12 +296,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": -2,
-     "codice": 3
+     "tMedia": 4,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -314,8 +314,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 8,
-     "tMedia": -3,
-     "codice": 2
+     "tMedia": 2,
+     "codice": 3
     }
    ]
   },
@@ -325,13 +325,13 @@
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": -3,
+   "min": -2,
    "max": 3,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1500-2300 m",
+   "zero": "1700-3100 m",
    "zeroOre": "6-18",
    "raffiche": 35,
    "tendenza": true,
@@ -347,7 +347,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 6,
-     "tMedia": -2,
+     "tMedia": 0,
      "codice": 1
     },
     {
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "mercoledì 23/12, ore 10:56",
+ "meteoOra": "mercoledì 23/12, ore 11:54",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -9,
@@ -466,14 +466,14 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -3,
+     "tMedia": -2,
      "codice": 3
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "mercoledì 23/12, ore 10:56",
+ "meteoEcmwfOra": "mercoledì 23/12, ore 11:54",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -1,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2000 m",
-   "zeroOre": "10-18",
+   "zeroOre": "11-18",
    "raffiche": 36,
    "tendenza": false,
    "fasce": [
@@ -897,9 +897,9 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,21 +1243,21 @@
    ]
   }
  ],
- "meteoCh2Ora": "mercoledì 23/12, ore 10:56",
+ "meteoCh2Ora": "mercoledì 23/12, ore 11:54",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 45,
+   "codice": 3,
    "min": -8,
    "max": 1,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: nebbia",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1267,15 +1267,15 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -2,
-     "codice": 45
+     "tMedia": -1,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "mercoledì 23/12, ore 10:56",
+ "meteoYrOra": "mercoledì 23/12, ore 11:54",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1692,7 +1692,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-23/2026-12-23-IT-23.json"
   }
  ],
- "valangheOra": "mercoledì 23/12, ore 10:56",
+ "valangheOra": "mercoledì 23/12, ore 11:54",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Mercoledì 23 Dicembre 2026 alle 10:13",
@@ -1779,14 +1779,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "mercoledì 23/12, ore 10:56",
+ "cfvdaOra": "mercoledì 23/12, ore 11:54",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 11,
+  "aperti": 13,
   "totale": 15,
   "piste": {
-   "aperte": 20,
+   "aperte": 21,
    "totale": 37
   },
   "listaAperti": [
@@ -1799,14 +1799,14 @@
    "Gorraz - Couis",
    "Couis - Platta de Grevon",
    "Baby Gorraz",
+   "Baby Pila 1",
+   "Baby Pila 2",
    "Chamolé",
    "La Nouva"
   ],
   "listaChiusi": [
    "Grimondet",
-   "Fun Park Chacard",
-   "Baby Pila 1",
-   "Baby Pila 2"
+   "Fun Park Chacard"
   ],
   "pisteChiuse": [
    "Chamolé",
@@ -1818,7 +1818,6 @@
    "Resselin",
    "Raccordo 15-14",
    "Variante Grimondet",
-   "Baby Pila",
    "Snowpark",
    "Plan Praz",
    "Platta de Grevon",
@@ -1834,15 +1833,15 @@
   "aggiornatoFonte": "mercoledì 23/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-23T08:00+01:00",
   "ultimaOraFonteIso": "2026-12-23T08:00+01:00",
-  "letto": "mercoledì 23/12, ore 10:56",
-  "lettoIso": "2026-12-23T10:56+01:00",
+  "letto": "mercoledì 23/12, ore 11:54",
+  "lettoIso": "2026-12-23T11:54+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-23",
-   "aperti": 11,
+   "aperti": 13,
    "totale": 15,
    "piste": {
-    "aperte": 20,
+    "aperte": 21,
     "totale": 37
    },
    "listaAperti": [
@@ -1855,14 +1854,14 @@
     "Gorraz - Couis",
     "Couis - Platta de Grevon",
     "Baby Gorraz",
+    "Baby Pila 1",
+    "Baby Pila 2",
     "Chamolé",
     "La Nouva"
    ],
    "listaChiusi": [
     "Grimondet",
-    "Fun Park Chacard",
-    "Baby Pila 1",
-    "Baby Pila 2"
+    "Fun Park Chacard"
    ],
    "pisteChiuse": [
     "Chamolé",
@@ -1874,7 +1873,6 @@
     "Resselin",
     "Raccordo 15-14",
     "Variante Grimondet",
-    "Baby Pila",
     "Snowpark",
     "Plan Praz",
     "Platta de Grevon",
@@ -1888,12 +1886,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "mercoledì 23/12, ore 8:00",
    "aggiornatoFonteIso": "2026-12-23T08:00+01:00",
-   "letto": "mercoledì 23/12, ore 10:56",
-   "lettoIso": "2026-12-23T10:56+01:00"
+   "letto": "mercoledì 23/12, ore 11:54",
+   "lettoIso": "2026-12-23T11:54+01:00"
   },
   "serale": null
  },
- "impiantiOra": "mercoledì 23/12, ore 10:56",
+ "impiantiOra": "mercoledì 23/12, ore 11:54",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
