@@ -1,8 +1,8 @@
 {
- "aggiornato": "mercoledì 23/12, ore 16:56",
- "aggiornatoIso": "2026-12-23T16:56:08+01:00",
- "aggiornatoCompleto": "mercoledì 23/12, ore 16:56",
- "prossimo": "mercoledì 23/12, ore 17:12",
+ "aggiornato": "mercoledì 23/12, ore 17:57",
+ "aggiornatoIso": "2026-12-23T17:57:22+01:00",
+ "aggiornatoCompleto": "mercoledì 23/12, ore 17:57",
+ "prossimo": "mercoledì 23/12, ore 18:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,12 +12,12 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 14 su 28, piste 21 su 63 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 8:40, letto mercoledì 23/12, ore 16:56). Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 3 marcato.",
+ "sintesi": "Impianti aperti 0 su 28, piste 0 su 63 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 17:00, letto mercoledì 23/12, ore 17:57). Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 3 marcato; giovedì 24 3 marcato.",
  "meteo": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -26,9 +26,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1800-1900 m",
-   "zeroOre": "16-18",
-   "raffiche": 15,
+   "zero": "1800 m",
+   "zeroOre": "17-18",
+   "raffiche": 16,
    "tendenza": false,
    "fasce": [
     {
@@ -49,15 +49,15 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -2,
-     "codice": 1
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -87,9 +87,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2700-3000 m",
+   "zero": "2800-3000 m",
    "zeroOre": "6-18",
-   "raffiche": 36,
+   "raffiche": 34,
    "tendenza": false,
    "fasce": [
     {
@@ -117,7 +117,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 4,
+     "tMedia": 5,
      "codice": 3
     },
     {
@@ -132,7 +132,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 15,
      "tMedia": 4,
-     "codice": 3
+     "codice": 2
     }
    ]
   },
@@ -143,14 +143,14 @@
    "oggiDaAdesso": false,
    "codice": 3,
    "min": 6,
-   "max": 9,
+   "max": 8,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "3100-3300 m",
+   "zero": "3100-3400 m",
    "zeroOre": "6-18",
-   "raffiche": 18,
+   "raffiche": 26,
    "tendenza": false,
    "fasce": [
     {
@@ -164,7 +164,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": 6,
+     "tMedia": 7,
      "codice": 1
     },
     {
@@ -346,7 +346,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 6,
+     "probabilita": 0,
      "tMedia": 1,
      "codice": 2
     },
@@ -360,7 +360,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 9,
+     "probabilita": 0,
      "tMedia": 2,
      "codice": 2
     },
@@ -374,7 +374,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 0,
      "tMedia": 1,
      "codice": 3
     }
@@ -407,7 +407,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 3,
+     "probabilita": 0,
      "tMedia": 0,
      "codice": 1
     },
@@ -421,7 +421,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 4,
+     "probabilita": 0,
      "tMedia": 1,
      "codice": 1
     },
@@ -435,24 +435,24 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 4,
      "tMedia": -3,
      "codice": 3
     }
    ]
   }
  ],
- "meteoOra": "mercoledì 23/12, ore 16:56",
+ "meteoOra": "mercoledì 23/12, ore 17:57",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -10,
-   "max": -3,
+   "max": -5,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -5,
+     "tMedia": -7,
      "codice": 45
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "mercoledì 23/12, ore 16:56",
+ "meteoEcmwfOra": "mercoledì 23/12, ore 17:57",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2100 m",
-   "zeroOre": "16-18",
+   "zeroOre": "17-18",
    "raffiche": 18,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "mercoledì 23/12, ore 16:56",
+ "meteoCh2Ora": "mercoledì 23/12, ore 17:57",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -11,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -7,
+     "tMedia": -8,
      "codice": 45
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "mercoledì 23/12, ore 16:56",
+ "meteoYrOra": "mercoledì 23/12, ore 17:57",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1692,9 +1692,25 @@
     "Testata Val d'Ayas-Saint-Jacques"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-23/2026-12-23-IT-21.json"
+  },
+  {
+   "giorno": "Giovedì 24",
+   "data": "2026-12-24",
+   "max": 3,
+   "dettaglio": "Alpi Pennine di confine (Alagna): 2 moderato sotto 2300 m; 3 marcato sopra 2300 m · Alta Valle di Gressoney e Media Valle del Lys e Media Val d'Ayas-Brusson e Testata Val d'Ayas-Saint-Jacques: 1 debole sotto il limite del bosco; 2 moderato sopra il limite del bosco",
+   "pubblicato": "mercoledì 23/12, ore 17:00",
+   "validoFino": "venerdì 25/12, ore 0:00",
+   "zoneNelBollettino": [
+    "Alpi Pennine di confine (Alagna)",
+    "Alta Valle di Gressoney",
+    "Media Valle del Lys",
+    "Media Val d'Ayas-Brusson",
+    "Testata Val d'Ayas-Saint-Jacques"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2026-12-24/2026-12-24-IT-21.json"
   }
  ],
- "valangheOra": "mercoledì 23/12, ore 16:56",
+ "valangheOra": "mercoledì 23/12, ore 17:57",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Mercoledì 23 Dicembre 2026 alle 10:13",
@@ -1781,20 +1797,23 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "mercoledì 23/12, ore 16:56",
+ "cfvdaOra": "mercoledì 23/12, ore 17:57",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 14,
+  "aperti": 0,
   "totale": 28,
   "piste": {
-   "aperte": 21,
+   "aperte": 0,
    "totale": 63
   },
-  "listaAperti": [
+  "listaAperti": [],
+  "listaChiusi": [
    "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
    "Alagna: ALAGNA-PIANALUNGA",
    "Alagna: PIANALUNGA-BOCCHETTA",
+   "Alagna: WOLD 2",
+   "Alagna: TAPIS ROULANT WOLD",
    "Alagna: TAPIS ROULANT PIANALUNGA",
    "Alagna: CIMALEGNA-SALATI",
    "Gressoney: SANTANNA-BETTAFORCA",
@@ -1805,12 +1824,8 @@
    "Gressoney: STAFAL-GABIET",
    "Gressoney: GABIET-LAGO",
    "Gressoney: BEDEMIE-SEEHORN",
-   "Gressoney: GABIET-PASSO DEI SALATI"
-  ],
-  "listaChiusi": [
-   "Alagna: WOLD 2",
-   "Alagna: TAPIS ROULANT WOLD",
    "Gressoney: PUNTA JOLANDA",
+   "Gressoney: GABIET-PASSO DEI SALATI",
    "Gressoney: PASSO DEI SALATI-INDREN",
    "Champoluc: CHAMPOLUC-CREST",
    "Champoluc: BETTAFORCA",
@@ -1831,11 +1846,16 @@
    "Alagna: CANALONE",
    "Alagna: CANALONE VARIANTE",
    "Alagna: CAMPO SCUOLA WOLD",
+   "Alagna: OLEN",
+   "Alagna: CIMALEGNA",
+   "Alagna: BODWITCH",
    "Alagna: VARIANTE BODWITCH",
    "Alagna: VARIANTE LAGHETTI",
    "Alagna: MULLERO VARIANTE",
+   "Gressoney: PISTONE BETTA",
    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
    "Gressoney: BETTA 1",
+   "Gressoney: NERA",
    "Gressoney: DELLE MARMOTTE",
    "Gressoney: FUN SLOPE Parte Alta",
    "Gressoney: FUN SLOPE Parte Bassa",
@@ -1845,23 +1865,37 @@
    "Gressoney: JOLANDA parte alta",
    "Gressoney: JOLANDA parte bassa",
    "Gressoney: JOLANDA 1",
+   "Gressoney: SALATI",
+   "Gressoney: SALATI VARIANTE",
    "Gressoney: SALATI 1",
    "Gressoney: MURMELTIER",
+   "Gressoney: COLLE BETTA",
+   "Gressoney: PASSO DEI SALATI",
    "Champoluc: DEL COLLE",
    "Champoluc: PIAN DE LA SAL",
    "Champoluc: SW CREST",
    "Champoluc: OSTAFA 2",
+   "Champoluc: SAREZZA",
    "Champoluc: SAREZZA VARIANTE",
    "Champoluc: SAREZZA-CONTENERY",
    "Champoluc: BELVEDERE",
    "Champoluc: CIOSAL",
    "Champoluc: COLLE BETTAFORCA"
   ],
-  "pisteRiservate": [
-   "Alagna: MULLERO COMPETITION",
-   "Alagna: RACCORDO COMPETITION"
-  ],
+  "pisteRiservate": [],
   "pisteNd": [
+   "Alagna: RACCORDO CIMALEGNA",
+   "Alagna: CAMPO SCUOLA PIANALUNGA",
+   "Alagna: MULLERO",
+   "Alagna: MULLERO COMPETITION",
+   "Alagna: RACCORDO COMPETITION",
+   "Gressoney: SANT'ANNA VILLAGE",
+   "Gressoney: DIRETTA STAFAL",
+   "Gressoney: COLLEGAMENTO GABIET",
+   "Gressoney: COLLEGAMENTO RICKA",
+   "Gressoney: ALPE RICKA",
+   "Gressoney: MOOS",
+   "Gressoney: SNOW PARK CASTORE",
    "Champoluc: DEL BOSCO",
    "Champoluc: DEL LAGO",
    "Champoluc: DEL MONTE",
@@ -1870,34 +1904,33 @@
    "Champoluc: BABY CIARCERIO",
    "Champoluc: CAMPO SCUOLA CREST",
    "Champoluc: OSTAFA 1",
-   "Champoluc: SAREZZA",
    "Champoluc: CONTENERY"
   ],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "mercoledì 23/12, ore 8:40",
-  "aggiornatoFonteIso": "2026-12-23T08:40+01:00",
-  "ultimaOraFonteIso": "2026-12-24T10:20+01:00",
-  "letto": "mercoledì 23/12, ore 16:56",
-  "lettoIso": "2026-12-23T16:56+01:00",
+  "aggiornatoFonte": "mercoledì 23/12, ore 17:00",
+  "aggiornatoFonteIso": "2026-12-23T17:00+01:00",
+  "ultimaOraFonteIso": "2026-12-23T17:00+01:00",
+  "letto": "mercoledì 23/12, ore 17:57",
+  "lettoIso": "2026-12-23T17:57+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Alagna",
-    "aperti": 5,
+    "aperti": 0,
     "totale": 7,
     "piste": {
-     "aperte": 8,
+     "aperte": 0,
      "totale": 18
     },
     "neveSuoloCm": 50
    },
    {
     "nome": "Gressoney",
-    "aperti": 9,
+    "aperti": 0,
     "totale": 11,
     "piste": {
-     "aperte": 13,
+     "aperte": 0,
      "totale": 26
     },
     "neveSuoloCm": 50
@@ -1914,137 +1947,10 @@
    }
   ],
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
-  "giornata": {
-   "data": "2026-12-24",
-   "aperti": 14,
-   "totale": 28,
-   "piste": {
-    "aperte": 21,
-    "totale": 63
-   },
-   "listaAperti": [
-    "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
-    "Alagna: ALAGNA-PIANALUNGA",
-    "Alagna: PIANALUNGA-BOCCHETTA",
-    "Alagna: TAPIS ROULANT PIANALUNGA",
-    "Alagna: CIMALEGNA-SALATI",
-    "Gressoney: SANTANNA-BETTAFORCA",
-    "Gressoney: TAPIS ROULANT SANTANNA 1",
-    "Gressoney: TAPIS ROULANT SANTANNA 2",
-    "Gressoney: STAFAL-SANTANNA",
-    "Gressoney: MOOS",
-    "Gressoney: STAFAL-GABIET",
-    "Gressoney: GABIET-LAGO",
-    "Gressoney: BEDEMIE-SEEHORN",
-    "Gressoney: GABIET-PASSO DEI SALATI"
-   ],
-   "listaChiusi": [
-    "Alagna: WOLD 2",
-    "Alagna: TAPIS ROULANT WOLD",
-    "Gressoney: PUNTA JOLANDA",
-    "Gressoney: PASSO DEI SALATI-INDREN",
-    "Champoluc: CHAMPOLUC-CREST",
-    "Champoluc: BETTAFORCA",
-    "Champoluc: FONTANEY 1",
-    "Champoluc: FONTANEY 2",
-    "Champoluc: CREST-ALPE OSTAFA III",
-    "Champoluc: ALPE OSTAFA-COLLE SAREZZA II",
-    "Champoluc: LAGO CIARCERIO-ALPE BELVEDERE",
-    "Champoluc: FRACHEY-ALPE CIARCERIO",
-    "Champoluc: ALPE CIARCERIO",
-    "Champoluc: ALPE MANDRIA"
-   ],
-   "pisteChiuse": [
-    "Alagna: ALAGNA",
-    "Alagna: BAITE",
-    "Alagna: BAITE VARIANTE 1",
-    "Alagna: BAITE VARIANTE 2",
-    "Alagna: CANALONE",
-    "Alagna: CANALONE VARIANTE",
-    "Alagna: CAMPO SCUOLA WOLD",
-    "Alagna: VARIANTE BODWITCH",
-    "Alagna: VARIANTE LAGHETTI",
-    "Alagna: MULLERO VARIANTE",
-    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
-    "Gressoney: BETTA 1",
-    "Gressoney: DELLE MARMOTTE",
-    "Gressoney: FUN SLOPE Parte Alta",
-    "Gressoney: FUN SLOPE Parte Bassa",
-    "Gressoney: CHAMOIS",
-    "Gressoney: SEEHORN",
-    "Gressoney: SALATI 2",
-    "Gressoney: JOLANDA parte alta",
-    "Gressoney: JOLANDA parte bassa",
-    "Gressoney: JOLANDA 1",
-    "Gressoney: SALATI 1",
-    "Gressoney: MURMELTIER",
-    "Champoluc: DEL COLLE",
-    "Champoluc: PIAN DE LA SAL",
-    "Champoluc: SW CREST",
-    "Champoluc: OSTAFA 2",
-    "Champoluc: SAREZZA VARIANTE",
-    "Champoluc: SAREZZA-CONTENERY",
-    "Champoluc: BELVEDERE",
-    "Champoluc: CIOSAL",
-    "Champoluc: COLLE BETTAFORCA"
-   ],
-   "pisteRiservate": [
-    "Alagna: MULLERO COMPETITION",
-    "Alagna: RACCORDO COMPETITION"
-   ],
-   "pisteNd": [
-    "Champoluc: DEL BOSCO",
-    "Champoluc: DEL LAGO",
-    "Champoluc: DEL MONTE",
-    "Champoluc: LIAISON",
-    "Champoluc: DEI LARICI",
-    "Champoluc: BABY CIARCERIO",
-    "Champoluc: CAMPO SCUOLA CREST",
-    "Champoluc: OSTAFA 1",
-    "Champoluc: SAREZZA",
-    "Champoluc: CONTENERY"
-   ],
-   "telecabinaAperta": null,
-   "perArea": [
-    {
-     "nome": "Alagna",
-     "aperti": 5,
-     "totale": 7,
-     "piste": {
-      "aperte": 8,
-      "totale": 18
-     },
-     "neveSuoloCm": 50
-    },
-    {
-     "nome": "Gressoney",
-     "aperti": 9,
-     "totale": 11,
-     "piste": {
-      "aperte": 13,
-      "totale": 26
-     },
-     "neveSuoloCm": 50
-    },
-    {
-     "nome": "Champoluc",
-     "aperti": 0,
-     "totale": 10,
-     "piste": {
-      "aperte": 0,
-      "totale": 19
-     },
-     "neveSuoloCm": 35
-    }
-   ],
-   "aggiornatoFonte": "mercoledì 23/12, ore 8:40",
-   "aggiornatoFonteIso": "2026-12-23T08:40+01:00",
-   "letto": "mercoledì 23/12, ore 16:56",
-   "lettoIso": "2026-12-23T16:56+01:00"
-  },
+  "giornata": null,
   "serale": null
  },
- "impiantiOra": "mercoledì 23/12, ore 16:56",
+ "impiantiOra": "mercoledì 23/12, ore 17:57",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",

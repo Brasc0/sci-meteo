@@ -1,8 +1,8 @@
 {
- "aggiornato": "mercoledì 23/12, ore 16:56",
- "aggiornatoIso": "2026-12-23T16:56:08+01:00",
- "aggiornatoCompleto": "mercoledì 23/12, ore 16:56",
- "prossimo": "mercoledì 23/12, ore 17:12",
+ "aggiornato": "mercoledì 23/12, ore 17:57",
+ "aggiornatoIso": "2026-12-23T17:57:22+01:00",
+ "aggiornatoCompleto": "mercoledì 23/12, ore 17:57",
+ "prossimo": "mercoledì 23/12, ore 18:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,23 +12,23 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti in giornata 21 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 9:19, letto mercoledì 23/12, ore 16:02). Chiusura serale segnata dalla fonte: mercoledì 23/12, ore 16:48. Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 2 moderato.",
+ "sintesi": "Impianti aperti in giornata 21 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: mercoledì 23/12, ore 9:19, letto mercoledì 23/12, ore 16:02). Chiusura serale segnata dalla fonte: mercoledì 23/12, ore 16:48. Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 23 2 moderato; giovedì 24 2 moderato.",
  "meteo": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 85,
+   "codice": 2,
    "min": -4,
    "max": -2,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "2200-2300 m",
-   "zeroOre": "16-18",
-   "raffiche": 104,
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "2200 m",
+   "zeroOre": "17-18",
+   "raffiche": 107,
    "tendenza": false,
    "fasce": [
     {
@@ -49,9 +49,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -71,7 +71,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 5,
      "tMedia": -3,
-     "codice": 85
+     "codice": 2
     }
    ]
   },
@@ -82,14 +82,14 @@
    "oggiDaAdesso": false,
    "codice": 85,
    "min": -2,
-   "max": -1,
-   "neveCm": 0.8,
+   "max": 0,
+   "neveCm": 0.4,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "2300-2400 m",
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "zero": "2400-2500 m",
    "zeroOre": "6-18",
-   "raffiche": 115,
+   "raffiche": 112,
    "tendenza": false,
    "fasce": [
     {
@@ -104,7 +104,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 3,
      "tMedia": -2,
-     "codice": 85
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -118,7 +118,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 8,
      "tMedia": -1,
-     "codice": 1
+     "codice": 3
     },
     {
      "nome": "Notte",
@@ -127,7 +127,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.8,
+     "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 58,
@@ -144,13 +144,13 @@
    "codice": 85,
    "min": 0,
    "max": 4,
-   "neveCm": 0.3,
+   "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "2700-3000 m",
+   "zero": "2800-3000 m",
    "zeroOre": "6-18",
-   "raffiche": 86,
+   "raffiche": 103,
    "tendenza": false,
    "fasce": [
     {
@@ -160,7 +160,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.3,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 50,
@@ -179,7 +179,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 3,
-     "codice": 3
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -346,7 +346,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 2,
+     "probabilita": 0,
      "tMedia": -2,
      "codice": 3
     },
@@ -360,7 +360,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 3,
+     "probabilita": 0,
      "tMedia": -2,
      "codice": 3
     },
@@ -374,7 +374,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 3,
+     "probabilita": 0,
      "tMedia": -2,
      "codice": 2
     }
@@ -407,7 +407,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 0,
      "tMedia": -2,
      "codice": 2
     },
@@ -421,7 +421,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 8,
+     "probabilita": 2,
      "tMedia": -1,
      "codice": 1
     },
@@ -435,20 +435,20 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 18,
+     "probabilita": 15,
      "tMedia": -4,
      "codice": 3
     }
    ]
   }
  ],
- "meteoOra": "mercoledì 23/12, ore 16:56",
+ "meteoOra": "mercoledì 23/12, ore 17:57",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -12,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -9,
+     "tMedia": -10,
      "codice": 45
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "mercoledì 23/12, ore 16:56",
+ "meteoEcmwfOra": "mercoledì 23/12, ore 17:57",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -6,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2200 m",
-   "zeroOre": "16-18",
+   "zeroOre": "17-18",
    "raffiche": 67,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "mercoledì 23/12, ore 16:56",
+ "meteoCh2Ora": "mercoledì 23/12, ore 17:57",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Mercoledì 23",
    "data": "2026-12-23",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -12,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -10,
+     "tMedia": -11,
      "codice": 45
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "mercoledì 23/12, ore 16:56",
+ "meteoYrOra": "mercoledì 23/12, ore 17:57",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1689,9 +1689,22 @@
     "Valtournenche"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-23/2026-12-23-IT-23.json"
+  },
+  {
+   "giorno": "Giovedì 24",
+   "data": "2026-12-24",
+   "max": 2,
+   "dettaglio": "1 debole sotto il limite del bosco; 2 moderato sopra il limite del bosco",
+   "pubblicato": "mercoledì 23/12, ore 17:00",
+   "validoFino": "venerdì 25/12, ore 0:00",
+   "zoneNelBollettino": [
+    "Cervinia e Alta Valpelline",
+    "Valtournenche"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2026-12-24/2026-12-24-IT-23.json"
   }
  ],
- "valangheOra": "mercoledì 23/12, ore 16:56",
+ "valangheOra": "mercoledì 23/12, ore 17:57",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Mercoledì 23 Dicembre 2026 alle 10:13",
@@ -1778,7 +1791,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "mercoledì 23/12, ore 16:56",
+ "cfvdaOra": "mercoledì 23/12, ore 17:57",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1967,8 +1980,8 @@
    "aperti": 1,
    "ora": "mercoledì 23/12, ore 16:48",
    "oraIso": "2026-12-23T16:48+01:00",
-   "letto": "mercoledì 23/12, ore 16:56",
-   "lettoIso": "2026-12-23T16:56+01:00",
+   "letto": "mercoledì 23/12, ore 17:57",
+   "lettoIso": "2026-12-23T17:57+01:00",
    "listaAperti": [
     "T - PLAN MAISON - LAGHI CIME BIANCHE"
    ],
@@ -2048,7 +2061,7 @@
    ]
   }
  },
- "impiantiOra": "mercoledì 23/12, ore 16:56",
+ "impiantiOra": "mercoledì 23/12, ore 17:57",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
