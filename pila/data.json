@@ -1,8 +1,8 @@
 {
- "aggiornato": "giovedì 24/12, ore 16:56",
- "aggiornatoIso": "2026-12-24T16:56:02+01:00",
- "aggiornatoCompleto": "giovedì 24/12, ore 16:56",
- "prossimo": "giovedì 24/12, ore 17:12",
+ "aggiornato": "giovedì 24/12, ore 17:55",
+ "aggiornatoIso": "2026-12-24T17:55:36+01:00",
+ "aggiornatoCompleto": "giovedì 24/12, ore 17:55",
+ "prossimo": "giovedì 24/12, ore 18:12",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,23 +12,23 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 13 su 15, piste 20 su 37 (Skilife, ora indicata dalla fonte: giovedì 24/12, ore 13:20, letto giovedì 24/12, ore 16:56). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: giovedì 24 2 moderato.",
+ "sintesi": "Impianti aperti 13 su 15, piste 22 su 37 (Skilife, ora indicata dalla fonte: giovedì 24/12, ore 13:20, letto giovedì 24/12, ore 17:55). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: giovedì 24 2 moderato; venerdì 25 2 moderato.",
  "meteo": [
   {
    "giorno": "Giovedì 24",
    "data": "2026-12-24",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
-   "min": 4,
+   "min": 3,
    "max": 6,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2600-2700 m",
-   "zeroOre": "16-18",
-   "raffiche": 54,
+   "zero": "2600 m",
+   "zeroOre": "17-18",
+   "raffiche": 47,
    "tendenza": false,
    "fasce": [
     {
@@ -49,9 +49,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -70,7 +70,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 30,
-     "tMedia": 5,
+     "tMedia": 4,
      "codice": 3
     }
    ]
@@ -89,7 +89,7 @@
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2600-3300 m",
    "zeroOre": "6-18",
-   "raffiche": 39,
+   "raffiche": 38,
    "tendenza": false,
    "fasce": [
     {
@@ -148,7 +148,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: poco nuvoloso",
-   "zero": "3600-3800 m",
+   "zero": "3600-3700 m",
    "zeroOre": "6-18",
    "raffiche": 18,
    "tendenza": false,
@@ -178,7 +178,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 11,
+     "tMedia": 10,
      "codice": 0
     },
     {
@@ -374,7 +374,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 3,
+     "probabilita": 12,
      "tMedia": -4,
      "codice": 2
     }
@@ -407,7 +407,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 11,
+     "probabilita": 32,
      "tMedia": -8,
      "codice": 3
     },
@@ -421,7 +421,7 @@
      "neveCm": 1.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 29,
+     "probabilita": 52,
      "tMedia": -4,
      "codice": 71
     },
@@ -435,31 +435,31 @@
      "neveCm": 2.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 52,
+     "probabilita": 68,
      "tMedia": -3,
      "codice": 71
     }
    ]
   }
  ],
- "meteoOra": "giovedì 24/12, ore 16:56",
+ "meteoOra": "giovedì 24/12, ore 17:55",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Giovedì 24",
    "data": "2026-12-24",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 73,
    "min": -5,
-   "max": 4,
+   "max": 2,
    "neveCm": 0.6,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 45,
+   "raffiche": 42,
    "tendenza": false,
    "fasce": [
     {
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 3,
+     "tMedia": 2,
      "codice": 3
     },
     {
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "giovedì 24/12, ore 16:56",
+ "meteoEcmwfOra": "giovedì 24/12, ore 17:55",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Giovedì 24",
    "data": "2026-12-24",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 2,
-   "max": 6,
+   "max": 5,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2700 m",
-   "zeroOre": "16-18",
+   "zeroOre": "17-18",
    "raffiche": 76,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "giovedì 24/12, ore 16:56",
+ "meteoCh2Ora": "giovedì 24/12, ore 17:55",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Giovedì 24",
    "data": "2026-12-24",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -4,
-   "max": 5,
+   "max": 3,
    "neveCm": 0.4,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": 4,
+     "tMedia": 3,
      "codice": 3
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "giovedì 24/12, ore 16:56",
+ "meteoYrOra": "giovedì 24/12, ore 17:55",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,9 +1690,23 @@
     "Introd-Arvier"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-24/2026-12-24-IT-23.json"
+  },
+  {
+   "giorno": "Venerdì 25",
+   "data": "2026-12-25",
+   "max": 2,
+   "dettaglio": "1 debole sotto il limite del bosco; 2 moderato sopra il limite del bosco",
+   "pubblicato": "giovedì 24/12, ore 17:00",
+   "validoFino": "sabato 26/12, ore 0:00",
+   "zoneNelBollettino": [
+    "Pollein-Saint-Marcel",
+    "Val di Cogne-Aymavilles",
+    "Introd-Arvier"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2026-12-25/2026-12-25-IT-23.json"
   }
  ],
- "valangheOra": "giovedì 24/12, ore 16:56",
+ "valangheOra": "giovedì 24/12, ore 17:55",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Giovedì 24 Dicembre 2026 alle 10:21",
@@ -1779,14 +1793,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "giovedì 24/12, ore 16:56",
+ "cfvdaOra": "giovedì 24/12, ore 17:55",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
   "aperti": 13,
   "totale": 15,
   "piste": {
-   "aperte": 20,
+   "aperte": 22,
    "totale": 37
   },
   "listaAperti": [
@@ -1816,8 +1830,6 @@
    "Plan Perdu",
    "La Nouva",
    "Plan de L'Eve",
-   "Tsa Creuisa",
-   "Couis 1",
    "Resselin",
    "Raccordo 15-14",
    "Variante Grimondet",
@@ -1834,15 +1846,15 @@
   "aggiornatoFonte": "giovedì 24/12, ore 13:20",
   "aggiornatoFonteIso": "2026-12-24T13:20+01:00",
   "ultimaOraFonteIso": "2026-12-24T13:20+01:00",
-  "letto": "giovedì 24/12, ore 16:56",
-  "lettoIso": "2026-12-24T16:56+01:00",
+  "letto": "giovedì 24/12, ore 17:55",
+  "lettoIso": "2026-12-24T17:55+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-24",
    "aperti": 13,
    "totale": 15,
    "piste": {
-    "aperte": 20,
+    "aperte": 22,
     "totale": 37
    },
    "listaAperti": [
@@ -1872,8 +1884,6 @@
     "Plan Perdu",
     "La Nouva",
     "Plan de L'Eve",
-    "Tsa Creuisa",
-    "Couis 1",
     "Resselin",
     "Raccordo 15-14",
     "Variante Grimondet",
@@ -1888,12 +1898,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "giovedì 24/12, ore 13:20",
    "aggiornatoFonteIso": "2026-12-24T13:20+01:00",
-   "letto": "giovedì 24/12, ore 16:56",
-   "lettoIso": "2026-12-24T16:56+01:00"
+   "letto": "giovedì 24/12, ore 17:55",
+   "lettoIso": "2026-12-24T17:55+01:00"
   },
   "serale": null
  },
- "impiantiOra": "giovedì 24/12, ore 16:56",
+ "impiantiOra": "giovedì 24/12, ore 17:55",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
