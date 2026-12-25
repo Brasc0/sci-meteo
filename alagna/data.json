@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 25/12, ore 9:13",
- "aggiornatoIso": "2026-12-25T09:13:20+01:00",
+ "aggiornato": "venerdì 25/12, ore 10:08",
+ "aggiornatoIso": "2026-12-25T10:08:52+01:00",
  "aggiornatoCompleto": "venerdì 25/12, ore 7:11",
- "prossimo": "venerdì 25/12, ore 9:27",
+ "prossimo": "venerdì 25/12, ore 10:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 5 su 28, piste 2 su 63 (Skilife, ora indicata dalla fonte: venerdì 25/12, ore 8:40, letto venerdì 25/12, ore 9:13). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 25 3 marcato.",
+ "sintesi": "Impianti aperti 5 su 28, piste 3 su 63 (Skilife, ora indicata dalla fonte: venerdì 25/12, ore 8:40, letto venerdì 25/12, ore 10:08). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 25 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 25",
@@ -1708,7 +1708,7 @@
   "aperti": 5,
   "totale": 28,
   "piste": {
-   "aperte": 2,
+   "aperte": 3,
    "totale": 63
   },
   "listaAperti": [
@@ -1752,11 +1752,15 @@
    "Alagna: CANALONE VARIANTE",
    "Alagna: CAMPO SCUOLA WOLD",
    "Alagna: RACCORDO CIMALEGNA",
+   "Alagna: CAMPO SCUOLA PIANALUNGA",
+   "Alagna: MULLERO",
    "Alagna: OLEN",
    "Alagna: CIMALEGNA",
    "Alagna: BODWITCH",
    "Alagna: VARIANTE BODWITCH",
    "Alagna: VARIANTE LAGHETTI",
+   "Alagna: MULLERO COMPETITION",
+   "Alagna: RACCORDO COMPETITION",
    "Alagna: MULLERO VARIANTE",
    "Gressoney: PISTONE BETTA",
    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
@@ -1787,6 +1791,7 @@
    "Champoluc: PIAN DE LA SAL",
    "Champoluc: SW CREST",
    "Champoluc: OSTAFA 2",
+   "Champoluc: SAREZZA",
    "Champoluc: SAREZZA VARIANTE",
    "Champoluc: SAREZZA-CONTENERY",
    "Champoluc: BELVEDERE",
@@ -1796,26 +1801,20 @@
   ],
   "pisteRiservate": [],
   "pisteNd": [
-   "Alagna: CAMPO SCUOLA PIANALUNGA",
-   "Alagna: MULLERO",
-   "Alagna: MULLERO COMPETITION",
-   "Alagna: RACCORDO COMPETITION",
    "Gressoney: SANT'ANNA VILLAGE",
    "Gressoney: DIRETTA STAFAL",
    "Gressoney: MOOS",
    "Champoluc: DEL LAGO",
    "Champoluc: DEL MONTE",
-   "Champoluc: BABY CIARCERIO",
-   "Champoluc: CAMPO SCUOLA CREST",
-   "Champoluc: SAREZZA"
+   "Champoluc: BABY CIARCERIO"
   ],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
   "aggiornatoFonte": "venerdì 25/12, ore 8:40",
   "aggiornatoFonteIso": "2026-12-25T08:40+01:00",
-  "ultimaOraFonteIso": "2026-12-25T09:00+01:00",
-  "letto": "venerdì 25/12, ore 9:13",
-  "lettoIso": "2026-12-25T09:13+01:00",
+  "ultimaOraFonteIso": "2026-12-25T09:20+01:00",
+  "letto": "venerdì 25/12, ore 10:08",
+  "lettoIso": "2026-12-25T10:08+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1843,7 +1842,7 @@
     "aperti": 5,
     "totale": 10,
     "piste": {
-     "aperte": 2,
+     "aperte": 3,
      "totale": 19
     },
     "neveSuoloCm": 35
@@ -1855,7 +1854,7 @@
    "aperti": 5,
    "totale": 28,
    "piste": {
-    "aperte": 2,
+    "aperte": 3,
     "totale": 63
    },
    "listaAperti": [
@@ -1899,11 +1898,15 @@
     "Alagna: CANALONE VARIANTE",
     "Alagna: CAMPO SCUOLA WOLD",
     "Alagna: RACCORDO CIMALEGNA",
+    "Alagna: CAMPO SCUOLA PIANALUNGA",
+    "Alagna: MULLERO",
     "Alagna: OLEN",
     "Alagna: CIMALEGNA",
     "Alagna: BODWITCH",
     "Alagna: VARIANTE BODWITCH",
     "Alagna: VARIANTE LAGHETTI",
+    "Alagna: MULLERO COMPETITION",
+    "Alagna: RACCORDO COMPETITION",
     "Alagna: MULLERO VARIANTE",
     "Gressoney: PISTONE BETTA",
     "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
@@ -1934,6 +1937,7 @@
     "Champoluc: PIAN DE LA SAL",
     "Champoluc: SW CREST",
     "Champoluc: OSTAFA 2",
+    "Champoluc: SAREZZA",
     "Champoluc: SAREZZA VARIANTE",
     "Champoluc: SAREZZA-CONTENERY",
     "Champoluc: BELVEDERE",
@@ -1943,18 +1947,12 @@
    ],
    "pisteRiservate": [],
    "pisteNd": [
-    "Alagna: CAMPO SCUOLA PIANALUNGA",
-    "Alagna: MULLERO",
-    "Alagna: MULLERO COMPETITION",
-    "Alagna: RACCORDO COMPETITION",
     "Gressoney: SANT'ANNA VILLAGE",
     "Gressoney: DIRETTA STAFAL",
     "Gressoney: MOOS",
     "Champoluc: DEL LAGO",
     "Champoluc: DEL MONTE",
-    "Champoluc: BABY CIARCERIO",
-    "Champoluc: CAMPO SCUOLA CREST",
-    "Champoluc: SAREZZA"
+    "Champoluc: BABY CIARCERIO"
    ],
    "telecabinaAperta": null,
    "perArea": [
@@ -1983,7 +1981,7 @@
      "aperti": 5,
      "totale": 10,
      "piste": {
-      "aperte": 2,
+      "aperte": 3,
       "totale": 19
      },
      "neveSuoloCm": 35
@@ -1991,12 +1989,12 @@
    ],
    "aggiornatoFonte": "venerdì 25/12, ore 8:40",
    "aggiornatoFonteIso": "2026-12-25T08:40+01:00",
-   "letto": "venerdì 25/12, ore 9:13",
-   "lettoIso": "2026-12-25T09:13+01:00"
+   "letto": "venerdì 25/12, ore 10:08",
+   "lettoIso": "2026-12-25T10:08+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 25/12, ore 9:13",
+ "impiantiOra": "venerdì 25/12, ore 10:08",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
