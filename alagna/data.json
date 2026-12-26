@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 26/12, ore 8:57",
- "aggiornatoIso": "2026-12-26T08:57:22+01:00",
+ "aggiornato": "sabato 26/12, ore 9:48",
+ "aggiornatoIso": "2026-12-26T09:48:10+01:00",
  "aggiornatoCompleto": "sabato 26/12, ore 6:58",
- "prossimo": "sabato 26/12, ore 9:12",
+ "prossimo": "sabato 26/12, ore 9:57",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 23 su 28, piste 32 su 63 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 8:00, letto sabato 26/12, ore 8:57). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
+ "sintesi": "Impianti aperti 23 su 28, piste 31 su 63 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 8:00, letto sabato 26/12, ore 9:48). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 26",
@@ -1708,7 +1708,7 @@
   "aperti": 23,
   "totale": 28,
   "piste": {
-   "aperte": 32,
+   "aperte": 31,
    "totale": 63
   },
   "listaAperti": [
@@ -1716,6 +1716,7 @@
    "Alagna: ALAGNA-PIANALUNGA",
    "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
+   "Alagna: CIMALEGNA-SALATI",
    "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
    "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1723,7 +1724,6 @@
    "Gressoney: MOOS",
    "Gressoney: STAFAL-GABIET",
    "Gressoney: GABIET-LAGO",
-   "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: GABIET-PASSO DEI SALATI",
    "Champoluc: CHAMPOLUC-CREST",
    "Champoluc: BETTAFORCA",
@@ -1739,7 +1739,7 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
-   "Alagna: CIMALEGNA-SALATI",
+   "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
    "Gressoney: PASSO DEI SALATI-INDREN"
   ],
@@ -1774,6 +1774,7 @@
    "Champoluc: OSTAFA 2"
   ],
   "pisteNd": [
+   "Alagna: OLEN",
    "Gressoney: NERA",
    "Gressoney: COLLEGAMENTO GABIET",
    "Gressoney: COLLEGAMENTO RICKA",
@@ -1787,24 +1788,24 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "sabato 26/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-26T08:00+01:00",
-  "ultimaOraFonteIso": "2026-12-26T08:00+01:00",
-  "letto": "sabato 26/12, ore 8:57",
-  "lettoIso": "2026-12-26T08:57+01:00",
+  "ultimaOraFonteIso": "2026-12-26T09:30+01:00",
+  "letto": "sabato 26/12, ore 9:48",
+  "lettoIso": "2026-12-26T09:48+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Alagna",
-    "aperti": 4,
+    "aperti": 5,
     "totale": 7,
     "piste": {
-     "aperte": 7,
+     "aperte": 6,
      "totale": 18
     },
     "neveSuoloCm": 50
    },
    {
     "nome": "Gressoney",
-    "aperti": 9,
+    "aperti": 8,
     "totale": 11,
     "piste": {
      "aperte": 11,
@@ -1829,7 +1830,7 @@
    "aperti": 23,
    "totale": 28,
    "piste": {
-    "aperte": 32,
+    "aperte": 31,
     "totale": 63
    },
    "listaAperti": [
@@ -1837,6 +1838,7 @@
     "Alagna: ALAGNA-PIANALUNGA",
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
+    "Alagna: CIMALEGNA-SALATI",
     "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1844,7 +1846,6 @@
     "Gressoney: MOOS",
     "Gressoney: STAFAL-GABIET",
     "Gressoney: GABIET-LAGO",
-    "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: GABIET-PASSO DEI SALATI",
     "Champoluc: CHAMPOLUC-CREST",
     "Champoluc: BETTAFORCA",
@@ -1860,7 +1861,7 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
-    "Alagna: CIMALEGNA-SALATI",
+    "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
     "Gressoney: PASSO DEI SALATI-INDREN"
    ],
@@ -1895,6 +1896,7 @@
     "Champoluc: OSTAFA 2"
    ],
    "pisteNd": [
+    "Alagna: OLEN",
     "Gressoney: NERA",
     "Gressoney: COLLEGAMENTO GABIET",
     "Gressoney: COLLEGAMENTO RICKA",
@@ -1908,17 +1910,17 @@
    "perArea": [
     {
      "nome": "Alagna",
-     "aperti": 4,
+     "aperti": 5,
      "totale": 7,
      "piste": {
-      "aperte": 7,
+      "aperte": 6,
       "totale": 18
      },
      "neveSuoloCm": 50
     },
     {
      "nome": "Gressoney",
-     "aperti": 9,
+     "aperti": 8,
      "totale": 11,
      "piste": {
       "aperte": 11,
@@ -1939,12 +1941,12 @@
    ],
    "aggiornatoFonte": "sabato 26/12, ore 8:00",
    "aggiornatoFonteIso": "2026-12-26T08:00+01:00",
-   "letto": "sabato 26/12, ore 8:57",
-   "lettoIso": "2026-12-26T08:57+01:00"
+   "letto": "sabato 26/12, ore 9:48",
+   "lettoIso": "2026-12-26T09:48+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 26/12, ore 8:57",
+ "impiantiOra": "sabato 26/12, ore 9:48",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
