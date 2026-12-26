@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 26/12, ore 8:29",
- "aggiornatoIso": "2026-12-26T08:29:39+01:00",
+ "aggiornato": "sabato 26/12, ore 8:57",
+ "aggiornatoIso": "2026-12-26T08:57:22+01:00",
  "aggiornatoCompleto": "sabato 26/12, ore 6:58",
- "prossimo": "sabato 26/12, ore 8:42",
+ "prossimo": "sabato 26/12, ore 9:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,7 +12,7 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 7 su 12, piste 9 su 30 (bormioski.eu, letto il sabato 26/12, ore 8:29, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
+ "sintesi": "Impianti aperti 10 su 12, piste 20 su 30 (bormioski.eu, letto il sabato 26/12, ore 8:57, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 26",
@@ -1633,118 +1633,98 @@
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
-  "aperti": 7,
+  "aperti": 10,
   "totale": 12,
   "piste": {
-   "aperte": 9,
+   "aperte": 20,
    "totale": 30
   },
   "listaAperti": [
    "Bormio - Bormio 2000 (cabinovia)",
+   "Bormio 2000 - Cima Bianca (funivia)",
+   "Bormio 2000 - Cimino (seggiovia 4 posti)",
    "Pian dei Larici (seggiovia 3 posti)",
    "Marmotta (tappeto)",
    "Scoiattoli 1 (sciovia)",
    "Scoiattoli 2 (sciovia)",
    "Gipeto (tappeto)",
-   "Ciuk - Laghetti (seggiovia 4 posti)"
+   "Ciuk - Laghetti (seggiovia 4 posti)",
+   "Valbella - 3000 (seggiovia 4 posti)"
   ],
   "listaChiusi": [
-   "Bormio 2000 - Cima Bianca (funivia)",
-   "Bormio 2000 - Cimino (seggiovia 4 posti)",
    "Lepre Bianca (tappeto)",
-   "The Jungle (sciovia)",
-   "Valbella - 3000 (seggiovia 4 posti)"
+   "The Jungle (sciovia)"
   ],
   "pisteChiuse": [
    "A1 Stelvio",
    "A2 Stelvio",
    "A3 Stelvio",
-   "B1 Heaven 3000",
-   "B2 Muro Heaven 3000",
-   "C1 Bimbi al Sole",
-   "C2 Bimbi al Sole",
-   "C3 Bimbi al Sole",
    "D Cevedale",
-   "E Ortles",
-   "F1 Praimont",
-   "F2 Praimont",
-   "F3 Praimont",
-   "G Variante Praimont 1",
    "H Variante Praimont 2",
-   "I Variante Praimont 3",
-   "J S. Ambrogio",
    "K Muro Stella Alpina",
-   "M Betulle",
-   "N Panoramica",
-   "S Canalino Fontanalonga"
+   "M Betulle"
   ],
   "pisteRiservate": [],
-  "pisteNd": [],
+  "pisteNd": [
+   "L Stella Alpina",
+   "N Panoramica",
+   "W Bosco Basso"
+  ],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "sabato 26/12, ore 8:29",
-  "lettoIso": "2026-12-26T08:29+01:00",
+  "letto": "sabato 26/12, ore 8:57",
+  "lettoIso": "2026-12-26T08:57+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-26",
-   "aperti": 7,
+   "aperti": 10,
    "totale": 12,
    "piste": {
-    "aperte": 9,
+    "aperte": 20,
     "totale": 30
    },
    "listaAperti": [
     "Bormio - Bormio 2000 (cabinovia)",
+    "Bormio 2000 - Cima Bianca (funivia)",
+    "Bormio 2000 - Cimino (seggiovia 4 posti)",
     "Pian dei Larici (seggiovia 3 posti)",
     "Marmotta (tappeto)",
     "Scoiattoli 1 (sciovia)",
     "Scoiattoli 2 (sciovia)",
     "Gipeto (tappeto)",
-    "Ciuk - Laghetti (seggiovia 4 posti)"
+    "Ciuk - Laghetti (seggiovia 4 posti)",
+    "Valbella - 3000 (seggiovia 4 posti)"
    ],
    "listaChiusi": [
-    "Bormio 2000 - Cima Bianca (funivia)",
-    "Bormio 2000 - Cimino (seggiovia 4 posti)",
     "Lepre Bianca (tappeto)",
-    "The Jungle (sciovia)",
-    "Valbella - 3000 (seggiovia 4 posti)"
+    "The Jungle (sciovia)"
    ],
    "pisteChiuse": [
     "A1 Stelvio",
     "A2 Stelvio",
     "A3 Stelvio",
-    "B1 Heaven 3000",
-    "B2 Muro Heaven 3000",
-    "C1 Bimbi al Sole",
-    "C2 Bimbi al Sole",
-    "C3 Bimbi al Sole",
     "D Cevedale",
-    "E Ortles",
-    "F1 Praimont",
-    "F2 Praimont",
-    "F3 Praimont",
-    "G Variante Praimont 1",
     "H Variante Praimont 2",
-    "I Variante Praimont 3",
-    "J S. Ambrogio",
     "K Muro Stella Alpina",
-    "M Betulle",
-    "N Panoramica",
-    "S Canalino Fontanalonga"
+    "M Betulle"
    ],
    "pisteRiservate": [],
-   "pisteNd": [],
+   "pisteNd": [
+    "L Stella Alpina",
+    "N Panoramica",
+    "W Bosco Basso"
+   ],
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "sabato 26/12, ore 8:29",
-   "lettoIso": "2026-12-26T08:29+01:00"
+   "letto": "sabato 26/12, ore 8:57",
+   "lettoIso": "2026-12-26T08:57+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 26/12, ore 8:29",
+ "impiantiOra": "sabato 26/12, ore 8:57",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
