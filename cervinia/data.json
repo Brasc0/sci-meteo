@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 26/12, ore 13:55",
- "aggiornatoIso": "2026-12-26T13:55:51+01:00",
- "aggiornatoCompleto": "sabato 26/12, ore 13:55",
- "prossimo": "sabato 26/12, ore 14:12",
+ "aggiornato": "sabato 26/12, ore 14:50",
+ "aggiornatoIso": "2026-12-26T14:50:31+01:00",
+ "aggiornatoCompleto": "sabato 26/12, ore 14:50",
+ "prossimo": "sabato 26/12, ore 15:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,12 +12,12 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 21 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 11:00, letto sabato 26/12, ore 13:55). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 2 moderato.",
+ "sintesi": "Impianti aperti 21 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 14:30, letto sabato 26/12, ore 14:50). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 2 moderato.",
  "meteo": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 13:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 2,
@@ -27,7 +27,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "3700 m",
-   "zeroOre": "13-18",
+   "zeroOre": "14-18",
    "raffiche": 18,
    "tendenza": false,
    "fasce": [
@@ -49,14 +49,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 13,
-     "oreConDati": 5,
-     "oreAttese": 5,
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 6,
+     "tMedia": 7,
      "codice": 0
     },
     {
@@ -83,13 +83,13 @@
    "codice": 71,
    "min": -6,
    "max": 0,
-   "neveCm": 0.1,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve debole",
    "zero": "2100-2800 m",
    "zeroOre": "6-18",
-   "raffiche": 94,
+   "raffiche": 95,
    "tendenza": false,
    "fasce": [
     {
@@ -127,12 +127,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 20,
      "tMedia": -4,
-     "codice": 71
+     "codice": 3
     }
    ]
   },
@@ -144,13 +144,13 @@
    "codice": 71,
    "min": -2,
    "max": 0,
-   "neveCm": 0.5,
+   "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve debole",
-   "zero": "2400-2600 m",
+   "neve": "Fenomeno più intenso: neve debole",
+   "zero": "2400-2500 m",
    "zeroOre": "6-18",
-   "raffiche": 72,
+   "raffiche": 78,
    "tendenza": false,
    "fasce": [
     {
@@ -160,7 +160,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.5,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 26,
@@ -179,7 +179,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 3,
      "tMedia": 0,
-     "codice": 0
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "sabato 26/12, ore 13:55",
+ "meteoOra": "sabato 26/12, ore 14:50",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 13:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -5,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 13,
-     "oreConDati": 5,
-     "oreAttese": 5,
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 3,
+     "tMedia": 2,
      "codice": 0
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 26/12, ore 13:55",
+ "meteoEcmwfOra": "sabato 26/12, ore 14:50",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 13:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 1,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "3600-3700 m",
-   "zeroOre": "13-18",
+   "zeroOre": "14-18",
    "raffiche": 34,
    "tendenza": false,
    "fasce": [
@@ -911,14 +911,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 13,
-     "oreConDati": 5,
-     "oreAttese": 5,
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 6,
+     "tMedia": 5,
      "codice": 0
     },
     {
@@ -1243,16 +1243,16 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 26/12, ore 13:55",
+ "meteoCh2Ora": "sabato 26/12, ore 14:50",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 13:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 2,
-   "min": -6,
+   "min": -7,
    "max": 4,
    "neveCm": 0,
    "neveTracce": false,
@@ -1281,9 +1281,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 13,
-     "oreConDati": 5,
-     "oreAttese": 5,
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1315,10 +1315,10 @@
    "codice": 71,
    "min": -10,
    "max": -6,
-   "neveCm": 0.9,
+   "neveCm": 0.6,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio. Fenomeno più intenso: neve debole",
+   "neve": "Fenomeno più intenso: neve debole",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1331,11 +1331,11 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.4,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -8,
+     "tMedia": -7,
      "codice": 71
     },
     {
@@ -1345,7 +1345,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.5,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1359,12 +1359,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.0,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -8,
-     "codice": 45
+     "codice": 71
     }
    ]
   },
@@ -1374,7 +1374,7 @@
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 71,
-   "min": -10,
+   "min": -11,
    "max": -2,
    "neveCm": 0.1,
    "neveTracce": false,
@@ -1424,7 +1424,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -9,
+     "tMedia": -10,
      "codice": 45
     }
    ]
@@ -1434,13 +1434,13 @@
    "data": "2026-12-29",
    "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 0,
-   "min": -10,
+   "codice": 3,
+   "min": -9,
    "max": -2,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: sereno",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1457,8 +1457,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -10,
-     "codice": 0
+     "tMedia": -9,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 26/12, ore 13:55",
+ "meteoYrOra": "sabato 26/12, ore 14:50",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1691,7 +1691,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-26/2026-12-26-IT-23.json"
   }
  ],
- "valangheOra": "sabato 26/12, ore 13:55",
+ "valangheOra": "sabato 26/12, ore 14:50",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Sabato 26 Dicembre 2026 alle 12:55",
@@ -1778,7 +1778,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 26/12, ore 13:55",
+ "cfvdaOra": "sabato 26/12, ore 14:50",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1844,11 +1844,11 @@
   "pisteNd": [],
   "neveSuoloCm": 110,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "sabato 26/12, ore 11:00",
-  "aggiornatoFonteIso": "2026-12-26T11:00+01:00",
-  "ultimaOraFonteIso": "2026-12-26T11:00+01:00",
-  "letto": "sabato 26/12, ore 13:55",
-  "lettoIso": "2026-12-26T13:55+01:00",
+  "aggiornatoFonte": "sabato 26/12, ore 14:30",
+  "aggiornatoFonteIso": "2026-12-26T14:30+01:00",
+  "ultimaOraFonteIso": "2026-12-26T14:30+01:00",
+  "letto": "sabato 26/12, ore 14:50",
+  "lettoIso": "2026-12-26T14:50+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1958,14 +1958,14 @@
      "neveSuoloCm": 15
     }
    ],
-   "aggiornatoFonte": "sabato 26/12, ore 11:00",
-   "aggiornatoFonteIso": "2026-12-26T11:00+01:00",
-   "letto": "sabato 26/12, ore 13:55",
-   "lettoIso": "2026-12-26T13:55+01:00"
+   "aggiornatoFonte": "sabato 26/12, ore 14:30",
+   "aggiornatoFonteIso": "2026-12-26T14:30+01:00",
+   "letto": "sabato 26/12, ore 14:50",
+   "lettoIso": "2026-12-26T14:50+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 26/12, ore 13:55",
+ "impiantiOra": "sabato 26/12, ore 14:50",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
