@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 26/12, ore 10:45",
- "aggiornatoIso": "2026-12-26T10:45:54+01:00",
- "aggiornatoCompleto": "sabato 26/12, ore 10:45",
- "prossimo": "sabato 26/12, ore 11:12",
+ "aggiornato": "sabato 26/12, ore 11:42",
+ "aggiornatoIso": "2026-12-26T11:42:49+01:00",
+ "aggiornatoCompleto": "sabato 26/12, ore 11:42",
+ "prossimo": "sabato 26/12, ore 12:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,12 +12,12 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 11 su 12, piste 21 su 30 (bormioski.eu, letto il sabato 26/12, ore 10:45, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
+ "sintesi": "Impianti aperti 11 su 12, piste 24 su 30 (bormioski.eu, letto il sabato 26/12, ore 11:42, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 1,
@@ -26,18 +26,18 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2800-3500 m",
-   "zeroOre": "10-18",
-   "raffiche": 26,
+   "zero": "2900-3500 m",
+   "zeroOre": "11-18",
+   "raffiche": 24,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -81,15 +81,15 @@
    "finestra": "dalle 6 di domenica alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 71,
-   "min": -6,
+   "min": -7,
    "max": 1,
-   "neveCm": 0.8,
+   "neveCm": 0.7,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio. Fenomeno più intenso: neve debole",
    "zero": "1800-2900 m",
    "zeroOre": "6-18",
-   "raffiche": 33,
+   "raffiche": 31,
    "tendenza": false,
    "fasce": [
     {
@@ -100,11 +100,11 @@
      "oreConDati": 6,
      "oreAttese": 6,
      "neveCm": 0.0,
-     "neveTracce": true,
+     "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": 1,
-     "codice": 71
+     "tMedia": 0,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -113,7 +113,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.8,
+     "neveCm": 0.7,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 38,
@@ -142,13 +142,13 @@
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 3,
-   "min": -8,
+   "min": -5,
    "max": 1,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1400-2200 m",
+   "zero": "1600-2200 m",
    "zeroOre": "6-18",
    "raffiche": 39,
    "tendenza": false,
@@ -164,7 +164,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 25,
-     "tMedia": -6,
+     "tMedia": -5,
      "codice": 3
     },
     {
@@ -266,7 +266,7 @@
    "codice": 73,
    "min": -5,
    "max": -2,
-   "neveCm": 6.2,
+   "neveCm": 6.4,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
@@ -310,7 +310,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 6.2,
+     "neveCm": 6.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 97,
@@ -327,7 +327,7 @@
    "codice": 73,
    "min": -11,
    "max": -2,
-   "neveCm": 4.2,
+   "neveCm": 4.3,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve moderata",
@@ -343,7 +343,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 3.9,
+     "neveCm": 4.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 96,
@@ -442,39 +442,39 @@
    ]
   }
  ],
- "meteoOra": "sabato 26/12, ore 10:45",
+ "meteoOra": "sabato 26/12, ore 11:42",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 45,
+   "codice": 3,
    "min": -5,
    "max": 4,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: nebbia",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 45,
+   "raffiche": 40,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 0,
-     "codice": 45
+     "tMedia": 1,
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 26/12, ore 10:45",
+ "meteoEcmwfOra": "sabato 26/12, ore 11:42",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 2,
@@ -888,8 +888,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "3200-3500 m",
-   "zeroOre": "10-18",
+   "zero": "3300-3500 m",
+   "zeroOre": "11-18",
    "raffiche": 18,
    "tendenza": false,
    "fasce": [
@@ -897,9 +897,9 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 26/12, ore 10:45",
+ "meteoCh2Ora": "sabato 26/12, ore 11:42",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 2,
    "min": -3,
@@ -1267,15 +1267,15 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -1,
-     "codice": 2
+     "tMedia": 0,
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 26/12, ore 10:45",
+ "meteoYrOra": "sabato 26/12, ore 11:42",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,14 +1690,14 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-26/2026-12-26-IT-25.json"
   }
  ],
- "valangheOra": "sabato 26/12, ore 10:45",
+ "valangheOra": "sabato 26/12, ore 11:42",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
   "aperti": 11,
   "totale": 12,
   "piste": {
-   "aperte": 21,
+   "aperte": 24,
    "totale": 30
   },
   "listaAperti": [
@@ -1720,29 +1720,25 @@
    "A1 Stelvio",
    "A2 Stelvio",
    "A3 Stelvio",
-   "D Cevedale",
    "H Variante Praimont 2",
    "K Muro Stella Alpina",
    "M Betulle"
   ],
   "pisteRiservate": [],
-  "pisteNd": [
-   "L Stella Alpina",
-   "N Panoramica"
-  ],
+  "pisteNd": [],
   "neveSuoloCm": null,
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "sabato 26/12, ore 10:45",
-  "lettoIso": "2026-12-26T10:45+01:00",
+  "letto": "sabato 26/12, ore 11:42",
+  "lettoIso": "2026-12-26T11:42+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-26",
    "aperti": 11,
    "totale": 12,
    "piste": {
-    "aperte": 21,
+    "aperte": 24,
     "totale": 30
    },
    "listaAperti": [
@@ -1765,25 +1761,21 @@
     "A1 Stelvio",
     "A2 Stelvio",
     "A3 Stelvio",
-    "D Cevedale",
     "H Variante Praimont 2",
     "K Muro Stella Alpina",
     "M Betulle"
    ],
    "pisteRiservate": [],
-   "pisteNd": [
-    "L Stella Alpina",
-    "N Panoramica"
-   ],
+   "pisteNd": [],
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "sabato 26/12, ore 10:45",
-   "lettoIso": "2026-12-26T10:45+01:00"
+   "letto": "sabato 26/12, ore 11:42",
+   "lettoIso": "2026-12-26T11:42+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 26/12, ore 10:45",
+ "impiantiOra": "sabato 26/12, ore 11:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"

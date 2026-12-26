@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 26/12, ore 10:45",
- "aggiornatoIso": "2026-12-26T10:45:54+01:00",
- "aggiornatoCompleto": "sabato 26/12, ore 10:45",
- "prossimo": "sabato 26/12, ore 11:12",
+ "aggiornato": "sabato 26/12, ore 11:42",
+ "aggiornatoIso": "2026-12-26T11:42:49+01:00",
+ "aggiornatoCompleto": "sabato 26/12, ore 11:42",
+ "prossimo": "sabato 26/12, ore 12:12",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,32 +12,32 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 9:00, letto sabato 26/12, ore 10:45). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 2 moderato.",
+ "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: sabato 26/12, ore 9:00, letto sabato 26/12, ore 11:42). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 26 2 moderato.",
  "meteo": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
-   "min": 4,
+   "min": 5,
    "max": 11,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "3700-3800 m",
-   "zeroOre": "10-18",
-   "raffiche": 17,
+   "zeroOre": "11-18",
+   "raffiche": 14,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -82,14 +82,14 @@
    "oggiDaAdesso": false,
    "codice": 3,
    "min": -1,
-   "max": 3,
+   "max": 4,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "1800-2500 m",
    "zeroOre": "6-18",
-   "raffiche": 38,
+   "raffiche": 37,
    "tendenza": false,
    "fasce": [
     {
@@ -131,7 +131,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 8,
-     "tMedia": 1,
+     "tMedia": 0,
      "codice": 3
     }
    ]
@@ -148,7 +148,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2200-2400 m",
+   "zero": "2200-2500 m",
    "zeroOre": "6-18",
    "raffiche": 35,
    "tendenza": false,
@@ -164,7 +164,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": 2,
+     "tMedia": 3,
      "codice": 2
     },
     {
@@ -266,13 +266,13 @@
    "codice": 73,
    "min": -4,
    "max": 0,
-   "neveCm": 5.0,
+   "neveCm": 5.5,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": "1500-2700 m",
    "zeroOre": "6-18",
-   "raffiche": 29,
+   "raffiche": 27,
    "tendenza": true,
    "fasce": [
     {
@@ -310,7 +310,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 5.0,
+     "neveCm": 5.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 83,
@@ -327,10 +327,10 @@
    "codice": 71,
    "min": -7,
    "max": -2,
-   "neveCm": 1.0,
+   "neveCm": 1.4,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio. Fenomeno più intenso: neve debole",
+   "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: neve debole",
    "zero": "1400-1600 m",
    "zeroOre": "6-18",
    "raffiche": 36,
@@ -343,7 +343,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.2,
+     "neveCm": 0.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 79,
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "sabato 26/12, ore 10:45",
+ "meteoOra": "sabato 26/12, ore 11:42",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -466,14 +466,14 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 6,
+     "tMedia": 8,
      "codice": 0
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 26/12, ore 10:45",
+ "meteoEcmwfOra": "sabato 26/12, ore 11:42",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 5,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "3700-3800 m",
-   "zeroOre": "10-18",
+   "zeroOre": "11-18",
    "raffiche": 36,
    "tendenza": false,
    "fasce": [
@@ -897,9 +897,9 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 26/12, ore 10:45",
+ "meteoCh2Ora": "sabato 26/12, ore 11:42",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Sabato 26",
    "data": "2026-12-26",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 2,
    "min": -1,
@@ -1267,14 +1267,14 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": 7,
+     "tMedia": 8,
      "codice": 0
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 26/12, ore 10:45",
+ "meteoYrOra": "sabato 26/12, ore 11:42",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1692,57 +1692,76 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-26/2026-12-26-IT-23.json"
   }
  ],
- "valangheOra": "sabato 26/12, ore 10:45",
+ "valangheOra": "sabato 26/12, ore 11:42",
  "valangheErrore": null,
  "cfvda": {
-  "emesso": "Venerdì 25 Dicembre 2026 alle 10:37",
-  "situazione": "L'Europa è ancora contesa da un vasto anticiclone atlantico a W e una saccatura a E, con conseguenti correnti settentrionali anche forti, qualche addensamento specie sulla dorsale e temperature piuttosto elevate dovute in quota alla massa di aria legata alla prima struttura, e nelle valli per l'effetto del foehn. Domani la giornata sarà ancora all'insegna della stabilità, mentre domenica un minimo barico in moto retrogrado legato alla citata depressione, transiterà tra Mar Ligure e Sardegna, e il suo esatto posizionamento ancora incerto determinerà un calo dell'attendibilità previsionale.",
+  "emesso": "Sabato 26 Dicembre 2026 alle 11:40",
+  "situazione": "Un campo anticiclonico cerca di mantenere la propria posizione sull'Europa: nonostante un'incursione debolmente perturbata che porta vento e qualche fiocco sui confini esteri domani, l'aria che affluisce verso la Valle d'Aosta oggi e tra lunedì e martedì resta stabile e abbastanza mite. Da mercoledì la massa d'aria che predomina è quella polare, con qualche sistema frontale di passaggio da W verso E e temperature in ulteriore calo.",
   "giorni": [
    {
     "giorno": "Sabato 26",
     "data": "2026-12-26",
-    "previsione": "Sereno o poco nuvoloso.",
-    "temperature": "in aumento, specie le minime in montagna.",
-    "venti": "3000 m moderati dai quadranti settentrionali, in rotazione da W a fine giornata; episodi di foehn da NW da deboli e moderati nelle valli.",
-    "zeroTermico": "3300 m → 3600 m",
-    "temp1500": "10°C → 14°C",
-    "temp3000": "2°C → 4°C",
+    "previsione": "Cielo sereno con nuvole alte di passaggio, soprattutto dalla serata.",
+    "temperature": "In rialzo in quota.",
+    "venti": "3000 m moderati da NE in indebolimento e graduale rotazione da NW; nelle valli qualche residuo episodio di foehn altrimenti brezze.",
+    "zeroTermico": "3200 m → 3700 m",
+    "temp1500": "4°C → 13°C",
+    "temp3000": "2°C → 6°C",
     "aosta": {
-     "min": 13,
-     "max": 15
+     "min": 3,
+     "max": 12
     },
     "cogne": {
-     "min": 5,
-     "max": 11
+     "min": 4,
+     "max": 7
     },
     "segnalazioni": null
    },
    {
     "giorno": "Domenica 27",
     "data": "2026-12-27",
-    "previsione": "Nuvolosità irregolare per transito di banchi di nubi medio-alte con addensamenti a ridosso della dorsale, interessata da un po' di nevischio nelle ore centrali della giornata, alternata a schiarite, più ampie sulla media e bassa valle.",
-    "temperature": "in calo, più sensibile nelle valori massimi.",
-    "venti": "3000 m moderati occidentali al mattino, in progressiva rotazione da N/NW da metà giornata e poi in indebolimento nel pomeriggio fino a deboli da NE e E a fine giornata; episodi di foehn da NW da deboli a moderati nelle valli in indebolimento serale fino a deboli.",
-    "zeroTermico": "3200 m → 1800 m",
-    "temp1500": "10°C → 3°C",
-    "temp3000": "2°C → -8°C",
+    "previsione": "Velature sempre più spesse, fino a cielo molto nuvoloso o coperto a NW con addensamenti medio-bassi sulle zone di confine estero e con precipitazioni deboli in montagna, in bufere di neve oltre 1300/1600 m, o fiocchi portati dal vento fin sulle testate vallive. Altrove cielo nuvoloso o molto nuvoloso con fiocchi in montagna. Schiarite ovunque dal tardo-pomeriggio sera.",
+    "temperature": "In forte calo.",
+    "venti": "3000 m da moderati a forti/molto forti da NW; foehn che diventa intenso e rafficato nelle valli.",
+    "zeroTermico": "2000 m → 2200 m",
+    "temp1500": "0°C → 6°C",
+    "temp3000": "-10°C → -7°C",
     "aosta": {
      "min": 10,
      "max": 11
     },
     "cogne": {
-     "min": 3,
-     "max": 2
+     "min": 2,
+     "max": 1
     },
     "segnalazioni": null
    },
    {
     "giorno": "Lunedì 28",
     "data": "2026-12-28",
-    "previsione": "Prevalentemente soleggiato con qualche temporaneo addensamento medio-alto mattutino.",
-    "temperature": "minime in calo, massime in aumento, specie in quota.",
-    "venti": "3000 m N/NW tra deboli e moderati; generalmente deboli dai quadranti nord-occidentali.",
-    "zeroTermico": "1600 m → 2400 m",
+    "previsione": "Qualche nuvola sui confini esteri, e nuvole alte di passaggio a tratti in banchi estesi.",
+    "temperature": "In ripresa.",
+    "venti": "3000 m da forti a moderati da N/NW; foehn intenso nelle valli.",
+    "zeroTermico": "2200 m → 3000 m",
+    "temp1500": "4°C → 10°C",
+    "temp3000": "-5°C → -1°C",
+    "aosta": {
+     "min": 7,
+     "max": 17
+    },
+    "cogne": {
+     "min": 1,
+     "max": 8
+    },
+    "segnalazioni": null
+   },
+   {
+    "giorno": "Martedì 29",
+    "data": "2026-12-29",
+    "previsione": "Cielo sereno o poco nuvoloso per qualche nuvola alta e sottile di passaggio. Nuvole basse in arrivo da SE nella notte.",
+    "temperature": "Ancora in ripresa tranne le massime nei fondovalle.",
+    "venti": "3000 m deboli da N/NW, in rotazione dai quadranti W e rinforzo serale; nelle valli foehn al mattino, poi venti deboli da SE.",
+    "zeroTermico": "2500 m → 2700 m",
     "temp1500": null,
     "temp3000": null,
     "aosta": null,
@@ -1752,15 +1771,15 @@
   ],
   "tendenza": {
    "giorni": [
-    "Mar 29 Dic 2026",
     "Mer 30 Dic 2026",
-    "Gio 31 Dic 2026"
+    "Gio 31 Dic 2026",
+    "Ven 01 Gen 2027"
    ],
-   "testo": "Prevalentemente soleggiato martedì; nei giorni a seguire aumento della nuvolosità con qualche debole precipitazione, specialmente sul settore nord-occidentale, con la possibilità di valori più forti tra venerdì e sabato."
+   "testo": "Mercoledì nuvolosità in aumento, giovedì e venerdì precipitazioni, deboli o localmente moderate giovedì, neve indicativamente a 1000 m. Temperature in calo."
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 26/12, ore 10:45",
+ "cfvdaOra": "sabato 26/12, ore 11:42",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1809,8 +1828,8 @@
   "aggiornatoFonte": "sabato 26/12, ore 9:00",
   "aggiornatoFonteIso": "2026-12-26T09:00+01:00",
   "ultimaOraFonteIso": "2026-12-26T09:00+01:00",
-  "letto": "sabato 26/12, ore 10:45",
-  "lettoIso": "2026-12-26T10:45+01:00",
+  "letto": "sabato 26/12, ore 11:42",
+  "lettoIso": "2026-12-26T11:42+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-26",
@@ -1857,12 +1876,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "sabato 26/12, ore 9:00",
    "aggiornatoFonteIso": "2026-12-26T09:00+01:00",
-   "letto": "sabato 26/12, ore 10:45",
-   "lettoIso": "2026-12-26T10:45+01:00"
+   "letto": "sabato 26/12, ore 11:42",
+   "lettoIso": "2026-12-26T11:42+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 26/12, ore 10:45",
+ "impiantiOra": "sabato 26/12, ore 11:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
