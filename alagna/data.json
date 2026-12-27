@@ -1,8 +1,8 @@
 {
- "aggiornato": "domenica 27/12, ore 12:47",
- "aggiornatoIso": "2026-12-27T12:47:04+01:00",
- "aggiornatoCompleto": "domenica 27/12, ore 12:47",
- "prossimo": "domenica 27/12, ore 13:12",
+ "aggiornato": "domenica 27/12, ore 13:57",
+ "aggiornatoIso": "2026-12-27T13:57:28+01:00",
+ "aggiornatoCompleto": "domenica 27/12, ore 13:57",
+ "prossimo": "domenica 27/12, ore 14:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,12 +12,12 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 25 su 28, piste 41 su 63 (Skilife, ora indicata dalla fonte: domenica 27/12, ore 8:00, letto domenica 27/12, ore 12:47). Pericolo valanghe, grado massimo tra le zone vicine: domenica 27 2 moderato.",
+ "sintesi": "Impianti aperti 22 su 28, piste 28 su 63 (Skilife, ora indicata dalla fonte: domenica 27/12, ore 8:00, letto domenica 27/12, ore 13:57). Pericolo valanghe, grado massimo tra le zone vicine: domenica 27 2 moderato.",
  "meteo": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 13:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -26,9 +26,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2200-2400 m",
-   "zeroOre": "12-18",
-   "raffiche": 19,
+   "zero": "2200-2300 m",
+   "zeroOre": "13-18",
+   "raffiche": 18,
    "tendenza": false,
    "fasce": [
     {
@@ -48,15 +48,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 13,
+     "oreConDati": 5,
+     "oreAttese": 5,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 2,
+     "tMedia": 1,
      "codice": 3
     },
     {
@@ -272,7 +272,7 @@
    "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: neve moderata",
    "zero": "1600-1800 m",
    "zeroOre": "6-18",
-   "raffiche": 20,
+   "raffiche": 23,
    "tendenza": true,
    "fasce": [
     {
@@ -442,24 +442,24 @@
    ]
   }
  ],
- "meteoOra": "domenica 27/12, ore 12:47",
+ "meteoOra": "domenica 27/12, ore 13:57",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 13:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -8,
-   "max": 3,
+   "max": 2,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 30,
+   "raffiche": 28,
    "tendenza": false,
    "fasce": [
     {
@@ -479,10 +479,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 13,
+     "oreConDati": 5,
+     "oreAttese": 5,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "domenica 27/12, ore 12:47",
+ "meteoEcmwfOra": "domenica 27/12, ore 13:57",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 13:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -3,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2200-2400 m",
-   "zeroOre": "12-18",
+   "zeroOre": "13-18",
    "raffiche": 26,
    "tendenza": false,
    "fasce": [
@@ -910,15 +910,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 13,
+     "oreConDati": 5,
+     "oreAttese": 5,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 2,
+     "tMedia": 1,
      "codice": 3
     },
     {
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "domenica 27/12, ore 12:47",
+ "meteoCh2Ora": "domenica 27/12, ore 13:57",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 13:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -8,
-   "max": 0,
+   "max": -1,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1280,15 +1280,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 13,
+     "oreConDati": 5,
+     "oreAttese": 5,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -2,
+     "tMedia": -3,
      "codice": 45
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "domenica 27/12, ore 12:47",
+ "meteoYrOra": "domenica 27/12, ore 13:57",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1694,7 +1694,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-27/2026-12-27-IT-21.json"
   }
  ],
- "valangheOra": "domenica 27/12, ore 12:47",
+ "valangheOra": "domenica 27/12, ore 13:57",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Domenica 27 Dicembre 2026 alle 11:23",
@@ -1781,14 +1781,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "domenica 27/12, ore 12:47",
+ "cfvdaOra": "domenica 27/12, ore 13:57",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 25,
+  "aperti": 22,
   "totale": 28,
   "piste": {
-   "aperte": 41,
+   "aperte": 28,
    "totale": 63
   },
   "listaAperti": [
@@ -1797,16 +1797,13 @@
    "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
    "Alagna: CIMALEGNA-SALATI",
-   "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
    "Gressoney: TAPIS ROULANT SANTANNA 2",
    "Gressoney: STAFAL-SANTANNA",
    "Gressoney: MOOS",
    "Gressoney: STAFAL-GABIET",
    "Gressoney: GABIET-LAGO",
-   "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
-   "Gressoney: GABIET-PASSO DEI SALATI",
    "Champoluc: CHAMPOLUC-CREST",
    "Champoluc: BETTAFORCA",
    "Champoluc: FONTANEY 1",
@@ -1821,6 +1818,9 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
+   "Gressoney: SANTANNA-BETTAFORCA",
+   "Gressoney: BEDEMIE-SEEHORN",
+   "Gressoney: GABIET-PASSO DEI SALATI",
    "Gressoney: PASSO DEI SALATI-INDREN"
   ],
   "pisteChiuse": [
@@ -1835,12 +1835,25 @@
    "Alagna: VARIANTE BODWITCH",
    "Alagna: VARIANTE LAGHETTI",
    "Alagna: MULLERO VARIANTE",
+   "Gressoney: PISTONE BETTA",
    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
+   "Gressoney: BETTA 1",
+   "Gressoney: NERA",
    "Gressoney: DELLE MARMOTTE",
+   "Gressoney: FUN SLOPE Parte Alta",
+   "Gressoney: FUN SLOPE Parte Bassa",
    "Gressoney: CHAMOIS",
+   "Gressoney: COLLEGAMENTO GABIET",
+   "Gressoney: COLLEGAMENTO RICKA",
    "Gressoney: SEEHORN",
    "Gressoney: SALATI 2",
+   "Gressoney: JOLANDA 1",
+   "Gressoney: ALPE RICKA",
+   "Gressoney: SALATI",
+   "Gressoney: SALATI VARIANTE",
    "Gressoney: SALATI 1",
+   "Gressoney: COLLE BETTA",
+   "Gressoney: PASSO DEI SALATI",
    "Champoluc: PIAN DE LA SAL",
    "Champoluc: SW CREST",
    "Champoluc: SAREZZA VARIANTE",
@@ -1849,17 +1862,16 @@
   ],
   "pisteRiservate": [
    "Alagna: MULLERO COMPETITION",
-   "Alagna: RACCORDO COMPETITION",
-   "Gressoney: JOLANDA 1"
+   "Alagna: RACCORDO COMPETITION"
   ],
   "pisteNd": [],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
   "aggiornatoFonte": "domenica 27/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-27T08:00+01:00",
-  "ultimaOraFonteIso": "2026-12-27T08:00+01:00",
-  "letto": "domenica 27/12, ore 12:47",
-  "lettoIso": "2026-12-27T12:47+01:00",
+  "ultimaOraFonteIso": "2026-12-27T13:50+01:00",
+  "letto": "domenica 27/12, ore 13:57",
+  "lettoIso": "2026-12-27T13:57+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1874,10 +1886,10 @@
    },
    {
     "nome": "Gressoney",
-    "aperti": 10,
+    "aperti": 7,
     "totale": 11,
     "piste": {
-     "aperte": 20,
+     "aperte": 7,
      "totale": 26
     },
     "neveSuoloCm": 50
@@ -1896,10 +1908,10 @@
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
    "data": "2026-12-27",
-   "aperti": 25,
+   "aperti": 22,
    "totale": 28,
    "piste": {
-    "aperte": 41,
+    "aperte": 28,
     "totale": 63
    },
    "listaAperti": [
@@ -1908,16 +1920,13 @@
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
     "Alagna: CIMALEGNA-SALATI",
-    "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
     "Gressoney: STAFAL-SANTANNA",
     "Gressoney: MOOS",
     "Gressoney: STAFAL-GABIET",
     "Gressoney: GABIET-LAGO",
-    "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
-    "Gressoney: GABIET-PASSO DEI SALATI",
     "Champoluc: CHAMPOLUC-CREST",
     "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
@@ -1932,6 +1941,9 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
+    "Gressoney: SANTANNA-BETTAFORCA",
+    "Gressoney: BEDEMIE-SEEHORN",
+    "Gressoney: GABIET-PASSO DEI SALATI",
     "Gressoney: PASSO DEI SALATI-INDREN"
    ],
    "pisteChiuse": [
@@ -1946,12 +1958,25 @@
     "Alagna: VARIANTE BODWITCH",
     "Alagna: VARIANTE LAGHETTI",
     "Alagna: MULLERO VARIANTE",
+    "Gressoney: PISTONE BETTA",
     "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
+    "Gressoney: BETTA 1",
+    "Gressoney: NERA",
     "Gressoney: DELLE MARMOTTE",
+    "Gressoney: FUN SLOPE Parte Alta",
+    "Gressoney: FUN SLOPE Parte Bassa",
     "Gressoney: CHAMOIS",
+    "Gressoney: COLLEGAMENTO GABIET",
+    "Gressoney: COLLEGAMENTO RICKA",
     "Gressoney: SEEHORN",
     "Gressoney: SALATI 2",
+    "Gressoney: JOLANDA 1",
+    "Gressoney: ALPE RICKA",
+    "Gressoney: SALATI",
+    "Gressoney: SALATI VARIANTE",
     "Gressoney: SALATI 1",
+    "Gressoney: COLLE BETTA",
+    "Gressoney: PASSO DEI SALATI",
     "Champoluc: PIAN DE LA SAL",
     "Champoluc: SW CREST",
     "Champoluc: SAREZZA VARIANTE",
@@ -1960,8 +1985,7 @@
    ],
    "pisteRiservate": [
     "Alagna: MULLERO COMPETITION",
-    "Alagna: RACCORDO COMPETITION",
-    "Gressoney: JOLANDA 1"
+    "Alagna: RACCORDO COMPETITION"
    ],
    "pisteNd": [],
    "telecabinaAperta": null,
@@ -1978,10 +2002,10 @@
     },
     {
      "nome": "Gressoney",
-     "aperti": 10,
+     "aperti": 7,
      "totale": 11,
      "piste": {
-      "aperte": 20,
+      "aperte": 7,
       "totale": 26
      },
      "neveSuoloCm": 50
@@ -1999,12 +2023,12 @@
    ],
    "aggiornatoFonte": "domenica 27/12, ore 8:00",
    "aggiornatoFonteIso": "2026-12-27T08:00+01:00",
-   "letto": "domenica 27/12, ore 12:47",
-   "lettoIso": "2026-12-27T12:47+01:00"
+   "letto": "domenica 27/12, ore 13:57",
+   "lettoIso": "2026-12-27T13:57+01:00"
   },
   "serale": null
  },
- "impiantiOra": "domenica 27/12, ore 12:47",
+ "impiantiOra": "domenica 27/12, ore 13:57",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
