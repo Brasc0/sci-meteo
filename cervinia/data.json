@@ -1,8 +1,8 @@
 {
- "aggiornato": "domenica 27/12, ore 17:45",
- "aggiornatoIso": "2026-12-27T17:45:01+01:00",
- "aggiornatoCompleto": "domenica 27/12, ore 17:45",
- "prossimo": "domenica 27/12, ore 18:12",
+ "aggiornato": "domenica 27/12, ore 18:39",
+ "aggiornatoIso": "2026-12-27T18:39:41+01:00",
+ "aggiornatoCompleto": "domenica 27/12, ore 18:39",
+ "prossimo": "domenica 27/12, ore 20:27",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -17,7 +17,7 @@
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -5,
@@ -26,9 +26,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve debole",
-   "zero": "2200 m",
-   "zeroOre": "17-18",
-   "raffiche": 79,
+   "zero": "2100-2400 m",
+   "zeroOre": "dalle 18 alle 6",
+   "raffiche": 66,
    "tendenza": false,
    "fasce": [
     {
@@ -48,16 +48,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -5,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -132,7 +132,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 0,
-     "codice": 1
+     "codice": 0
     }
    ]
   },
@@ -442,18 +442,18 @@
    ]
   }
  ],
- "meteoOra": "domenica 27/12, ore 17:45",
+ "meteoOra": "domenica 27/12, ore 18:39",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -9,
    "max": -6,
-   "neveCm": 0.2,
+   "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0.2,
    "neve": "Fenomeno più intenso: neve debole",
@@ -479,16 +479,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.1,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 100,
-     "tMedia": -6,
-     "codice": 71
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "domenica 27/12, ore 17:45",
+ "meteoEcmwfOra": "domenica 27/12, ore 18:39",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 71,
+   "codice": 2,
    "min": -6,
    "max": -2,
-   "neveCm": 0.1,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: neve debole",
-   "zero": "2100 m",
-   "zeroOre": "17-18",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "2100-2300 m",
+   "zeroOre": "dalle 18 alle 6",
    "raffiche": 77,
    "tendenza": false,
    "fasce": [
@@ -910,16 +910,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.1,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 38,
-     "tMedia": -6,
-     "codice": 71
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "domenica 27/12, ore 17:45",
+ "meteoCh2Ora": "domenica 27/12, ore 18:39",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Domenica 27",
    "data": "2026-12-27",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -9,
    "max": -7,
-   "neveCm": 0.3,
+   "neveCm": 0.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve debole",
@@ -1280,16 +1280,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.1,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": null,
      "probabilita": null,
-     "tMedia": -8,
-     "codice": 71
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "domenica 27/12, ore 17:45",
+ "meteoYrOra": "domenica 27/12, ore 18:39",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1704,7 +1704,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-28/2026-12-28-IT-23.json"
   }
  ],
- "valangheOra": "domenica 27/12, ore 17:45",
+ "valangheOra": "domenica 27/12, ore 18:39",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Domenica 27 Dicembre 2026 alle 11:23",
@@ -1791,7 +1791,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "domenica 27/12, ore 17:45",
+ "cfvdaOra": "domenica 27/12, ore 18:39",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -2006,8 +2006,8 @@
    "aperti": 1,
    "ora": "domenica 27/12, ore 16:50",
    "oraIso": "2026-12-27T16:50+01:00",
-   "letto": "domenica 27/12, ore 17:45",
-   "lettoIso": "2026-12-27T17:45+01:00",
+   "letto": "domenica 27/12, ore 18:39",
+   "lettoIso": "2026-12-27T18:39+01:00",
    "listaAperti": [
     "T - PLAN MAISON - LAGHI CIME BIANCHE"
    ],
@@ -2087,7 +2087,7 @@
    ]
   }
  },
- "impiantiOra": "domenica 27/12, ore 17:45",
+ "impiantiOra": "domenica 27/12, ore 18:39",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
