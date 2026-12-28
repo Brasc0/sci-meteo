@@ -1,8 +1,8 @@
 {
- "aggiornato": "lunedì 28/12, ore 8:55",
- "aggiornatoIso": "2026-12-28T08:55:18+01:00",
+ "aggiornato": "lunedì 28/12, ore 9:30",
+ "aggiornatoIso": "2026-12-28T09:30:02+01:00",
  "aggiornatoCompleto": "lunedì 28/12, ore 7:20",
- "prossimo": "lunedì 28/12, ore 8:57",
+ "prossimo": "lunedì 28/12, ore 9:42",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,7 +12,7 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 4 su 23, piste 9 su 73 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 8:44, letto lunedì 28/12, ore 8:55). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
+ "sintesi": "Impianti aperti 12 su 23, piste 22 su 73 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 9:03, letto lunedì 28/12, ore 9:30). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
  "meteo": [
   {
    "giorno": "Lunedì 28",
@@ -1702,35 +1702,35 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 4,
+  "aperti": 12,
   "totale": 23,
   "piste": {
-   "aperte": 9,
+   "aperte": 22,
    "totale": 73
   },
   "listaAperti": [
+   "B - LA VIEILLE",
    "B - BREUIL - PLAN MAISON II",
+   "C - PANCHERON",
+   "E - CRETAZ",
    "H - CAMPETTO",
+   "PLAN-MAISON - PLAN-MAISON",
    "T - PLAN MAISON - LAGHI CIME BIANCHE",
-   "Valtournenche: D - Salette"
+   "T-CAMPETTO - TAPPETO CAMPETTO",
+   "Valtournenche: C - Segg. Becca d'Aran",
+   "Valtournenche: D - Desert",
+   "Valtournenche: D - Salette",
+   "Valtournenche: E - Segg. La Motta"
   ],
   "listaChiusi": [
    "A - BREUIL - PLAN MAISON",
-   "B - LA VIEILLE",
-   "C - PANCHERON",
-   "E - CRETAZ",
    "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
    "G - CIELO ALTO",
    "N - PLAN MAISON",
    "O - FORNET",
    "P - BONTADINI",
-   "PLAN-MAISON - PLAN-MAISON",
-   "T-CAMPETTO - TAPPETO CAMPETTO",
    "Z - LAGO GOILLET",
    "Valtournenche: B - Buffalo",
-   "Valtournenche: C - Segg. Becca d'Aran",
-   "Valtournenche: D - Desert",
-   "Valtournenche: E - Segg. La Motta",
    "Valtournenche: F - Segg. Bec Carre",
    "Valtournenche: G - Segg. DuCol",
    "Valtournenche: H - SG h GRAN SOMETTA"
@@ -1761,16 +1761,11 @@
   ],
   "pisteRiservate": [],
   "pisteNd": [
-   "ALPE GIOMEIN2",
    "VENTINA CIELO",
-   "BABY CRETAZ",
    "CIELO ALTO - CERVINIA (16)",
    "CIELO ALTO - CERVINIA (16BI)",
    "CIELO ALTO 1",
-   "PANCHERON",
-   "24 TER",
    "ROCCE NERE 1",
-   "ROCCE BIANCHE",
    "RACCORDO CIELO ALTO - BARDONEY",
    "GRAN SOMETTA 1",
    "GRAN SOMETTA 3",
@@ -1787,48 +1782,40 @@
    "VENTINA - CIME BIANCHE LAGHI",
    "VENTINA GOIL",
    "VENTINA BAR",
-   "SNOWPARK",
-   "BABY VIELLE 1",
-   "BABY VIELLE 2",
    "Valtournenche: R BLANCHE",
    "Valtournenche: DU COL",
    "Valtournenche: GRAN SOMETTA",
    "Valtournenche: GRAN LAGO",
-   "Valtournenche: TUNNEL",
    "Valtournenche: E NOUSSAN",
    "Valtournenche: PARCO GIOCHI",
-   "Valtournenche: CAMPETTO",
-   "Valtournenche: MOTTA",
    "Valtournenche: CANESTRINI",
-   "Valtournenche: CANALINO",
-   "Valtournenche: 100 FONTAINE",
-   "Valtournenche: BARACON"
+   "Valtournenche: CANALINO"
   ],
   "neveSuoloCm": 110,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "lunedì 28/12, ore 8:44",
-  "aggiornatoFonteIso": "2026-12-28T08:44+01:00",
-  "ultimaOraFonteIso": "2026-12-28T08:47+01:00",
-  "letto": "lunedì 28/12, ore 8:55",
-  "lettoIso": "2026-12-28T08:55+01:00",
+  "aggiornatoFonte": "lunedì 28/12, ore 9:03",
+  "aggiornatoFonteIso": "2026-12-28T09:03+01:00",
+  "ultimaOraFonteIso": "2026-12-28T09:21+01:00",
+  "letto": "lunedì 28/12, ore 9:30",
+  "lettoIso": "2026-12-28T09:30+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Breuil-Cervinia",
-    "aperti": 3,
+    "aperti": 8,
     "totale": 15,
     "piste": {
-     "aperte": 8,
+     "aperte": 16,
      "totale": 50
     },
     "neveSuoloCm": 110
    },
    {
     "nome": "Valtournenche",
-    "aperti": 1,
+    "aperti": 4,
     "totale": 8,
     "piste": {
-     "aperte": 1,
+     "aperte": 6,
      "totale": 23
     },
     "neveSuoloCm": 15
@@ -1837,35 +1824,35 @@
   "neveSuoloTesto": "Breuil-Cervinia 110 cm, Valtournenche 15 cm",
   "giornata": {
    "data": "2026-12-28",
-   "aperti": 4,
+   "aperti": 12,
    "totale": 23,
    "piste": {
-    "aperte": 9,
+    "aperte": 22,
     "totale": 73
    },
    "listaAperti": [
+    "B - LA VIEILLE",
     "B - BREUIL - PLAN MAISON II",
+    "C - PANCHERON",
+    "E - CRETAZ",
     "H - CAMPETTO",
+    "PLAN-MAISON - PLAN-MAISON",
     "T - PLAN MAISON - LAGHI CIME BIANCHE",
-    "Valtournenche: D - Salette"
+    "T-CAMPETTO - TAPPETO CAMPETTO",
+    "Valtournenche: C - Segg. Becca d'Aran",
+    "Valtournenche: D - Desert",
+    "Valtournenche: D - Salette",
+    "Valtournenche: E - Segg. La Motta"
    ],
    "listaChiusi": [
     "A - BREUIL - PLAN MAISON",
-    "B - LA VIEILLE",
-    "C - PANCHERON",
-    "E - CRETAZ",
     "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
     "G - CIELO ALTO",
     "N - PLAN MAISON",
     "O - FORNET",
     "P - BONTADINI",
-    "PLAN-MAISON - PLAN-MAISON",
-    "T-CAMPETTO - TAPPETO CAMPETTO",
     "Z - LAGO GOILLET",
     "Valtournenche: B - Buffalo",
-    "Valtournenche: C - Segg. Becca d'Aran",
-    "Valtournenche: D - Desert",
-    "Valtournenche: E - Segg. La Motta",
     "Valtournenche: F - Segg. Bec Carre",
     "Valtournenche: G - Segg. DuCol",
     "Valtournenche: H - SG h GRAN SOMETTA"
@@ -1896,16 +1883,11 @@
    ],
    "pisteRiservate": [],
    "pisteNd": [
-    "ALPE GIOMEIN2",
     "VENTINA CIELO",
-    "BABY CRETAZ",
     "CIELO ALTO - CERVINIA (16)",
     "CIELO ALTO - CERVINIA (16BI)",
     "CIELO ALTO 1",
-    "PANCHERON",
-    "24 TER",
     "ROCCE NERE 1",
-    "ROCCE BIANCHE",
     "RACCORDO CIELO ALTO - BARDONEY",
     "GRAN SOMETTA 1",
     "GRAN SOMETTA 3",
@@ -1922,54 +1904,46 @@
     "VENTINA - CIME BIANCHE LAGHI",
     "VENTINA GOIL",
     "VENTINA BAR",
-    "SNOWPARK",
-    "BABY VIELLE 1",
-    "BABY VIELLE 2",
     "Valtournenche: R BLANCHE",
     "Valtournenche: DU COL",
     "Valtournenche: GRAN SOMETTA",
     "Valtournenche: GRAN LAGO",
-    "Valtournenche: TUNNEL",
     "Valtournenche: E NOUSSAN",
     "Valtournenche: PARCO GIOCHI",
-    "Valtournenche: CAMPETTO",
-    "Valtournenche: MOTTA",
     "Valtournenche: CANESTRINI",
-    "Valtournenche: CANALINO",
-    "Valtournenche: 100 FONTAINE",
-    "Valtournenche: BARACON"
+    "Valtournenche: CANALINO"
    ],
    "telecabinaAperta": null,
    "perArea": [
     {
      "nome": "Breuil-Cervinia",
-     "aperti": 3,
+     "aperti": 8,
      "totale": 15,
      "piste": {
-      "aperte": 8,
+      "aperte": 16,
       "totale": 50
      },
      "neveSuoloCm": 110
     },
     {
      "nome": "Valtournenche",
-     "aperti": 1,
+     "aperti": 4,
      "totale": 8,
      "piste": {
-      "aperte": 1,
+      "aperte": 6,
       "totale": 23
      },
      "neveSuoloCm": 15
     }
    ],
-   "aggiornatoFonte": "lunedì 28/12, ore 8:44",
-   "aggiornatoFonteIso": "2026-12-28T08:44+01:00",
-   "letto": "lunedì 28/12, ore 8:55",
-   "lettoIso": "2026-12-28T08:55+01:00"
+   "aggiornatoFonte": "lunedì 28/12, ore 9:03",
+   "aggiornatoFonteIso": "2026-12-28T09:03+01:00",
+   "letto": "lunedì 28/12, ore 9:30",
+   "lettoIso": "2026-12-28T09:30+01:00"
   },
   "serale": null
  },
- "impiantiOra": "lunedì 28/12, ore 8:55",
+ "impiantiOra": "lunedì 28/12, ore 9:30",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
