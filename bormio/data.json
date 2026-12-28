@@ -1,8 +1,8 @@
 {
- "aggiornato": "lunedì 28/12, ore 12:55",
- "aggiornatoIso": "2026-12-28T12:55:49+01:00",
- "aggiornatoCompleto": "lunedì 28/12, ore 12:55",
- "prossimo": "lunedì 28/12, ore 13:12",
+ "aggiornato": "lunedì 28/12, ore 14:11",
+ "aggiornatoIso": "2026-12-28T14:11:00+01:00",
+ "aggiornatoCompleto": "lunedì 28/12, ore 14:11",
+ "prossimo": "lunedì 28/12, ore 14:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,12 +12,12 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 10 su 12, piste 23 su 30 (bormioski.eu, letto il lunedì 28/12, ore 12:55, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 3 marcato.",
+ "sintesi": "Impianti aperti 10 su 12, piste 22 su 30 (bormioski.eu, letto il lunedì 28/12, ore 14:11, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 3 marcato.",
  "meteo": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 1,
    "min": -3,
@@ -26,9 +26,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: poco nuvoloso",
-   "zero": "2200-2400 m",
-   "zeroOre": "12-18",
-   "raffiche": 39,
+   "zero": "2300-2400 m",
+   "zeroOre": "14-18",
+   "raffiche": 36,
    "tendenza": false,
    "fasce": [
     {
@@ -48,10 +48,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -70,7 +70,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -2,
+     "tMedia": -1,
      "codice": 1
     }
    ]
@@ -347,7 +347,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 44,
-     "tMedia": -10,
+     "tMedia": -9,
      "codice": 3
     },
     {
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "lunedì 28/12, ore 12:55",
+ "meteoOra": "lunedì 28/12, ore 14:11",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -8,
@@ -479,15 +479,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 6,
-     "tMedia": 1,
+     "tMedia": 0,
      "codice": 3
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "lunedì 28/12, ore 12:55",
+ "meteoEcmwfOra": "lunedì 28/12, ore 14:11",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -888,8 +888,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "2100-2200 m",
-   "zeroOre": "12-18",
+   "zero": "2100 m",
+   "zeroOre": "14-18",
    "raffiche": 38,
    "tendenza": false,
    "fasce": [
@@ -910,10 +910,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "lunedì 28/12, ore 12:55",
+ "meteoCh2Ora": "lunedì 28/12, ore 14:11",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -8,
-   "max": 1,
+   "max": 0,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1280,10 +1280,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "lunedì 28/12, ore 12:55",
+ "meteoYrOra": "lunedì 28/12, ore 14:11",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,14 +1690,14 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-28/2026-12-28-IT-25.json"
   }
  ],
- "valangheOra": "lunedì 28/12, ore 12:55",
+ "valangheOra": "lunedì 28/12, ore 14:11",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
   "aperti": 10,
   "totale": 12,
   "piste": {
-   "aperte": 23,
+   "aperte": 22,
    "totale": 30
   },
   "listaAperti": [
@@ -1720,6 +1720,7 @@
    "A1 Stelvio",
    "A2 Stelvio",
    "A3 Stelvio",
+   "A4 Stelvio",
    "H Variante Praimont 2",
    "K Muro Stella Alpina",
    "M Betulle",
@@ -1731,15 +1732,15 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "lunedì 28/12, ore 12:55",
-  "lettoIso": "2026-12-28T12:55+01:00",
+  "letto": "lunedì 28/12, ore 14:11",
+  "lettoIso": "2026-12-28T14:11+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-28",
    "aperti": 10,
    "totale": 12,
    "piste": {
-    "aperte": 23,
+    "aperte": 22,
     "totale": 30
    },
    "listaAperti": [
@@ -1762,6 +1763,7 @@
     "A1 Stelvio",
     "A2 Stelvio",
     "A3 Stelvio",
+    "A4 Stelvio",
     "H Variante Praimont 2",
     "K Muro Stella Alpina",
     "M Betulle",
@@ -1772,12 +1774,12 @@
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "lunedì 28/12, ore 12:55",
-   "lettoIso": "2026-12-28T12:55+01:00"
+   "letto": "lunedì 28/12, ore 14:11",
+   "lettoIso": "2026-12-28T14:11+01:00"
   },
   "serale": null
  },
- "impiantiOra": "lunedì 28/12, ore 12:55",
+ "impiantiOra": "lunedì 28/12, ore 14:11",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"

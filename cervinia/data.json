@@ -1,8 +1,8 @@
 {
- "aggiornato": "lunedì 28/12, ore 12:55",
- "aggiornatoIso": "2026-12-28T12:55:49+01:00",
- "aggiornatoCompleto": "lunedì 28/12, ore 12:55",
- "prossimo": "lunedì 28/12, ore 13:12",
+ "aggiornato": "lunedì 28/12, ore 14:11",
+ "aggiornatoIso": "2026-12-28T14:11:00+01:00",
+ "aggiornatoCompleto": "lunedì 28/12, ore 14:11",
+ "prossimo": "lunedì 28/12, ore 14:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,12 +12,12 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 13 su 23, piste 27 su 73 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 9:03, letto lunedì 28/12, ore 12:55). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
+ "sintesi": "Impianti aperti 13 su 23, piste 27 su 73 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 13:06, letto lunedì 28/12, ore 14:11). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
  "meteo": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 0,
    "min": 0,
@@ -27,8 +27,8 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: sereno",
    "zero": "2700-2800 m",
-   "zeroOre": "12-18",
-   "raffiche": 60,
+   "zeroOre": "14-18",
+   "raffiche": 62,
    "tendenza": false,
    "fasce": [
     {
@@ -48,10 +48,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -89,7 +89,7 @@
    "neve": "Fenomeno più intenso: poco nuvoloso",
    "zero": "2800-2900 m",
    "zeroOre": "6-18",
-   "raffiche": 19,
+   "raffiche": 20,
    "tendenza": false,
    "fasce": [
     {
@@ -118,7 +118,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 1,
-     "codice": 1
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -265,14 +265,14 @@
    "oggiDaAdesso": false,
    "codice": 73,
    "min": -12,
-   "max": -7,
-   "neveCm": 14.7,
+   "max": -6,
+   "neveCm": 14.6,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
    "zero": "1600-1700 m",
    "zeroOre": "6-18",
-   "raffiche": 42,
+   "raffiche": 46,
    "tendenza": true,
    "fasce": [
     {
@@ -310,7 +310,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 14.0,
+     "neveCm": 13.9,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 77,
@@ -327,7 +327,7 @@
    "codice": 73,
    "min": -7,
    "max": -4,
-   "neveCm": 12.0,
+   "neveCm": 11.9,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: neve moderata",
@@ -343,11 +343,11 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.9,
+     "neveCm": 1.8,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 89,
-     "tMedia": -7,
+     "tMedia": -6,
      "codice": 71
     },
     {
@@ -442,21 +442,21 @@
    ]
   }
  ],
- "meteoOra": "lunedì 28/12, ore 12:55",
+ "meteoOra": "lunedì 28/12, ore 14:11",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 45,
+   "codice": 0,
    "min": -9,
    "max": 0,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: nebbia",
+   "neve": "Fenomeno più intenso: sereno",
    "zero": null,
    "zeroOre": null,
    "raffiche": 44,
@@ -479,16 +479,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -2,
-     "codice": 45
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "lunedì 28/12, ore 12:55",
+ "meteoEcmwfOra": "lunedì 28/12, ore 14:11",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 0,
    "min": -2,
@@ -889,8 +889,8 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: sereno",
    "zero": "2500-2600 m",
-   "zeroOre": "12-18",
-   "raffiche": 63,
+   "zeroOre": "14-18",
+   "raffiche": 60,
    "tendenza": false,
    "fasce": [
     {
@@ -910,15 +910,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 1,
+     "tMedia": 0,
      "codice": 0
     },
     {
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "lunedì 28/12, ore 12:55",
+ "meteoCh2Ora": "lunedì 28/12, ore 14:11",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 45,
    "min": -10,
@@ -1280,15 +1280,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -3,
+     "tMedia": -4,
      "codice": 45
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "lunedì 28/12, ore 12:55",
+ "meteoYrOra": "lunedì 28/12, ore 14:11",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1691,7 +1691,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-28/2026-12-28-IT-23.json"
   }
  ],
- "valangheOra": "lunedì 28/12, ore 12:55",
+ "valangheOra": "lunedì 28/12, ore 14:11",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Lunedì 28 Dicembre 2026 alle 08:58",
@@ -1778,7 +1778,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "lunedì 28/12, ore 12:55",
+ "cfvdaOra": "lunedì 28/12, ore 14:11",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1817,18 +1817,29 @@
   ],
   "pisteChiuse": [
    "MURO EUROPA",
+   "VENTINA CIELO",
    "CIELO ALTO 2",
    "PANCHERON 2",
    "ROCCE NERE 2",
    "CRETAZ V - PLAN TORRETTE",
    "VENTINA-COL C",
+   "GRAN SOMETTA 1",
+   "GRAN SOMETTA 3",
+   "GRAN SOMETTA 2",
+   "GASPARD",
    "FALLINIERE",
    "NERA CERVINO",
    "VALLONE",
    "GRAN ROC",
+   "PLATEAU ROSA' - TEODULO",
+   "VENTINA - CIME BIANCHE LAGHI",
+   "VENTINA GOIL",
+   "VENTINA BAR",
    "VENTINA GHIAC",
    "COPPA DEL MONDO",
    "MORENE FURGG",
+   "Valtournenche: DU COL",
+   "Valtournenche: GRAN SOMETTA",
    "Valtournenche: SIGARI",
    "Valtournenche: GRAN COLLET",
    "Valtournenche: CHATEAU",
@@ -1841,25 +1852,14 @@
   ],
   "pisteRiservate": [],
   "pisteNd": [
-   "VENTINA CIELO",
-   "GRAN SOMETTA 1",
-   "GRAN SOMETTA 3",
-   "GRAN SOMETTA 2",
-   "GASPARD",
    "PLAN TORRETTE",
    "BONTADINI 2",
    "FORNET 2",
    "TEODULO-BONTADINI",
    "FORNET 1",
    "PLAN MAIS.1",
-   "PLATEAU ROSA' - TEODULO",
    "THEOD-PLAN M",
-   "VENTINA - CIME BIANCHE LAGHI",
-   "VENTINA GOIL",
-   "VENTINA BAR",
    "Valtournenche: R BLANCHE",
-   "Valtournenche: DU COL",
-   "Valtournenche: GRAN SOMETTA",
    "Valtournenche: GRAN LAGO",
    "Valtournenche: E NOUSSAN",
    "Valtournenche: PARCO GIOCHI",
@@ -1868,11 +1868,11 @@
   ],
   "neveSuoloCm": 110,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "lunedì 28/12, ore 9:03",
-  "aggiornatoFonteIso": "2026-12-28T09:03+01:00",
-  "ultimaOraFonteIso": "2026-12-28T11:02+01:00",
-  "letto": "lunedì 28/12, ore 12:55",
-  "lettoIso": "2026-12-28T12:55+01:00",
+  "aggiornatoFonte": "lunedì 28/12, ore 13:06",
+  "aggiornatoFonteIso": "2026-12-28T13:06+01:00",
+  "ultimaOraFonteIso": "2026-12-28T13:06+01:00",
+  "letto": "lunedì 28/12, ore 14:11",
+  "lettoIso": "2026-12-28T14:11+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1934,18 +1934,29 @@
    ],
    "pisteChiuse": [
     "MURO EUROPA",
+    "VENTINA CIELO",
     "CIELO ALTO 2",
     "PANCHERON 2",
     "ROCCE NERE 2",
     "CRETAZ V - PLAN TORRETTE",
     "VENTINA-COL C",
+    "GRAN SOMETTA 1",
+    "GRAN SOMETTA 3",
+    "GRAN SOMETTA 2",
+    "GASPARD",
     "FALLINIERE",
     "NERA CERVINO",
     "VALLONE",
     "GRAN ROC",
+    "PLATEAU ROSA' - TEODULO",
+    "VENTINA - CIME BIANCHE LAGHI",
+    "VENTINA GOIL",
+    "VENTINA BAR",
     "VENTINA GHIAC",
     "COPPA DEL MONDO",
     "MORENE FURGG",
+    "Valtournenche: DU COL",
+    "Valtournenche: GRAN SOMETTA",
     "Valtournenche: SIGARI",
     "Valtournenche: GRAN COLLET",
     "Valtournenche: CHATEAU",
@@ -1958,25 +1969,14 @@
    ],
    "pisteRiservate": [],
    "pisteNd": [
-    "VENTINA CIELO",
-    "GRAN SOMETTA 1",
-    "GRAN SOMETTA 3",
-    "GRAN SOMETTA 2",
-    "GASPARD",
     "PLAN TORRETTE",
     "BONTADINI 2",
     "FORNET 2",
     "TEODULO-BONTADINI",
     "FORNET 1",
     "PLAN MAIS.1",
-    "PLATEAU ROSA' - TEODULO",
     "THEOD-PLAN M",
-    "VENTINA - CIME BIANCHE LAGHI",
-    "VENTINA GOIL",
-    "VENTINA BAR",
     "Valtournenche: R BLANCHE",
-    "Valtournenche: DU COL",
-    "Valtournenche: GRAN SOMETTA",
     "Valtournenche: GRAN LAGO",
     "Valtournenche: E NOUSSAN",
     "Valtournenche: PARCO GIOCHI",
@@ -2006,14 +2006,14 @@
      "neveSuoloCm": 15
     }
    ],
-   "aggiornatoFonte": "lunedì 28/12, ore 9:03",
-   "aggiornatoFonteIso": "2026-12-28T09:03+01:00",
-   "letto": "lunedì 28/12, ore 12:55",
-   "lettoIso": "2026-12-28T12:55+01:00"
+   "aggiornatoFonte": "lunedì 28/12, ore 13:06",
+   "aggiornatoFonteIso": "2026-12-28T13:06+01:00",
+   "letto": "lunedì 28/12, ore 14:11",
+   "lettoIso": "2026-12-28T14:11+01:00"
   },
   "serale": null
  },
- "impiantiOra": "lunedì 28/12, ore 12:55",
+ "impiantiOra": "lunedì 28/12, ore 14:11",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
