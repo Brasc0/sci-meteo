@@ -1,8 +1,8 @@
 {
- "aggiornato": "lunedì 28/12, ore 14:11",
- "aggiornatoIso": "2026-12-28T14:11:00+01:00",
- "aggiornatoCompleto": "lunedì 28/12, ore 14:11",
- "prossimo": "lunedì 28/12, ore 14:12",
+ "aggiornato": "lunedì 28/12, ore 15:21",
+ "aggiornatoIso": "2026-12-28T15:21:43+01:00",
+ "aggiornatoCompleto": "lunedì 28/12, ore 15:21",
+ "prossimo": "lunedì 28/12, ore 16:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,23 +12,23 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 24 su 28, piste 41 su 63 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 13:30, letto lunedì 28/12, ore 14:11). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
+ "sintesi": "Impianti aperti 22 su 28, piste 35 su 63 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 14:30, letto lunedì 28/12, ore 15:21). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
  "meteo": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 0,
-   "min": 1,
+   "min": 2,
    "max": 3,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: sereno",
-   "zero": "2900-3100 m",
-   "zeroOre": "14-18",
-   "raffiche": 18,
+   "zero": "3000-3100 m",
+   "zeroOre": "15-18",
+   "raffiche": 19,
    "tendenza": false,
    "fasce": [
     {
@@ -49,9 +49,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -80,13 +80,13 @@
    "data": "2026-12-29",
    "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 1,
+   "codice": 3,
    "min": -1,
    "max": 3,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: poco nuvoloso",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": "2900-3000 m",
    "zeroOre": "6-18",
    "raffiche": 16,
@@ -132,7 +132,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 0,
-     "codice": 1
+     "codice": 3
     }
    ]
   },
@@ -142,13 +142,13 @@
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 71,
-   "min": -5,
-   "max": -1,
+   "min": -4,
+   "max": -2,
    "neveCm": 0.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve debole",
-   "zero": "1600-2600 m",
+   "zero": "1700-2700 m",
    "zeroOre": "6-18",
    "raffiche": 9,
    "tendenza": false,
@@ -164,7 +164,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -3,
+     "tMedia": -2,
      "codice": 3
     },
     {
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "lunedì 28/12, ore 14:11",
+ "meteoOra": "lunedì 28/12, ore 15:21",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 0,
    "min": -5,
@@ -459,7 +459,7 @@
    "neve": "Fenomeno più intenso: sereno",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 31,
+   "raffiche": 30,
    "tendenza": false,
    "fasce": [
     {
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 2,
+     "tMedia": 1,
      "codice": 0
     },
     {
@@ -520,7 +520,7 @@
    "neve": "Fenomeno più intenso: parzialmente nuvoloso",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 17,
+   "raffiche": 18,
    "tendenza": false,
    "fasce": [
     {
@@ -535,7 +535,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -2,
-     "codice": 1
+     "codice": 0
     },
     {
      "nome": "Pomeriggio",
@@ -549,7 +549,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 3,
-     "codice": 1
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -572,13 +572,13 @@
    "data": "2026-12-30",
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
+   "codice": 73,
    "min": -7,
    "max": 0,
-   "neveCm": 0.6,
+   "neveCm": 1.4,
    "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
+   "pioggiaMm": 0.1,
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
    "raffiche": 30,
@@ -610,7 +610,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 4,
      "tMedia": -2,
-     "codice": 3
+     "codice": 45
     },
     {
      "nome": "Notte",
@@ -619,12 +619,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.6,
+     "neveCm": 1.4,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": 0.1,
      "probabilita": 56,
      "tMedia": -6,
-     "codice": 71
+     "codice": 73
     }
    ]
   },
@@ -634,15 +634,15 @@
    "finestra": "dalle 6 di giovedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 73,
-   "min": -12,
+   "min": -13,
    "max": -3,
-   "neveCm": 0.8,
+   "neveCm": 0.7,
    "neveTracce": false,
-   "pioggiaMm": 0.1,
+   "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 54,
+   "raffiche": 49,
    "tendenza": false,
    "fasce": [
     {
@@ -652,9 +652,9 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.7,
+     "neveCm": 0.6,
      "neveTracce": false,
-     "pioggiaMm": 0.1,
+     "pioggiaMm": 0.0,
      "probabilita": 68,
      "tMedia": -5,
      "codice": 73
@@ -685,7 +685,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 6,
      "tMedia": -11,
-     "codice": 2
+     "codice": 1
     }
    ]
   },
@@ -695,15 +695,15 @@
    "finestra": "dalle 6 di venerdì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 86,
-   "min": -13,
+   "min": -12,
    "max": -5,
-   "neveCm": 9.7,
+   "neveCm": 8.9,
    "neveTracce": false,
-   "pioggiaMm": 2.7,
+   "pioggiaMm": 3.0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve forti",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 62,
+   "raffiche": 67,
    "tendenza": true,
    "fasce": [
     {
@@ -717,8 +717,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 8,
-     "tMedia": -11,
-     "codice": 2
+     "tMedia": -10,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -727,7 +727,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.6,
+     "neveCm": 1.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 34,
@@ -741,11 +741,11 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 9.1,
+     "neveCm": 7.6,
      "neveTracce": false,
-     "pioggiaMm": 2.7,
+     "pioggiaMm": 3.0,
      "probabilita": 84,
-     "tMedia": -10,
+     "tMedia": -9,
      "codice": 86
     }
    ]
@@ -757,14 +757,14 @@
    "oggiDaAdesso": false,
    "codice": 73,
    "min": -16,
-   "max": -6,
-   "neveCm": 0.4,
+   "max": -7,
+   "neveCm": 0.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 71,
+   "raffiche": 83,
    "tendenza": true,
    "fasce": [
     {
@@ -774,7 +774,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.4,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 76,
@@ -793,7 +793,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 43,
      "tMedia": -8,
-     "codice": 0
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -807,7 +807,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 31,
      "tMedia": -15,
-     "codice": 0
+     "codice": 1
     }
    ]
   },
@@ -825,7 +825,7 @@
    "neve": "Fenomeno più intenso: sereno",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 31,
+   "raffiche": 30,
    "tendenza": true,
    "fasce": [
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "lunedì 28/12, ore 14:11",
+ "meteoEcmwfOra": "lunedì 28/12, ore 15:21",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": 0,
@@ -888,8 +888,8 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "3200-3300 m",
-   "zeroOre": "14-18",
+   "zero": "3200 m",
+   "zeroOre": "15-18",
    "raffiche": 16,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,16 +1243,16 @@
    ]
   }
  ],
- "meteoCh2Ora": "lunedì 28/12, ore 14:11",
+ "meteoCh2Ora": "lunedì 28/12, ore 15:21",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Lunedì 28",
    "data": "2026-12-28",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 0,
-   "min": -7,
+   "min": -8,
    "max": 1,
    "neveCm": 0,
    "neveTracce": false,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": 0,
+     "tMedia": -1,
      "codice": 0
     },
     {
@@ -1336,7 +1336,7 @@
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -5,
-     "codice": 2
+     "codice": 0
     },
     {
      "nome": "Pomeriggio",
@@ -1350,7 +1350,7 @@
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": 0,
-     "codice": 2
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -1375,8 +1375,8 @@
    "oggiDaAdesso": false,
    "codice": 71,
    "min": -7,
-   "max": -1,
-   "neveCm": 0.7,
+   "max": 0,
+   "neveCm": 1.7,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
@@ -1410,7 +1410,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -2,
+     "tMedia": -1,
      "codice": 3
     },
     {
@@ -1420,7 +1420,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.7,
+     "neveCm": 1.7,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1437,7 +1437,7 @@
    "codice": 71,
    "min": -12,
    "max": -4,
-   "neveCm": 1.1,
+   "neveCm": 1.3,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve debole",
@@ -1453,7 +1453,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.7,
+     "neveCm": 0.9,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "lunedì 28/12, ore 14:11",
+ "meteoYrOra": "lunedì 28/12, ore 15:21",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1694,7 +1694,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-28/2026-12-28-IT-21.json"
   }
  ],
- "valangheOra": "lunedì 28/12, ore 14:11",
+ "valangheOra": "lunedì 28/12, ore 15:21",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Lunedì 28 Dicembre 2026 alle 08:58",
@@ -1781,14 +1781,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "lunedì 28/12, ore 14:11",
+ "cfvdaOra": "lunedì 28/12, ore 15:21",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 24,
+  "aperti": 22,
   "totale": 28,
   "piste": {
-   "aperte": 41,
+   "aperte": 35,
    "totale": 63
   },
   "listaAperti": [
@@ -1797,7 +1797,6 @@
    "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
    "Alagna: CIMALEGNA-SALATI",
-   "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
    "Gressoney: TAPIS ROULANT SANTANNA 2",
    "Gressoney: STAFAL-SANTANNA",
@@ -1807,7 +1806,6 @@
    "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
    "Champoluc: CHAMPOLUC-CREST",
-   "Champoluc: BETTAFORCA",
    "Champoluc: FONTANEY 1",
    "Champoluc: FONTANEY 2",
    "Champoluc: CREST-ALPE OSTAFA III",
@@ -1820,8 +1818,10 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
+   "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: GABIET-PASSO DEI SALATI",
-   "Gressoney: PASSO DEI SALATI-INDREN"
+   "Gressoney: PASSO DEI SALATI-INDREN",
+   "Champoluc: BETTAFORCA"
   ],
   "pisteChiuse": [
    "Alagna: ALAGNA",
@@ -1851,16 +1851,22 @@
    "Champoluc: OSTAFA 2"
   ],
   "pisteNd": [
+   "Gressoney: PISTONE BETTA",
+   "Gressoney: SANT'ANNA VILLAGE",
+   "Gressoney: BETTA 1",
+   "Gressoney: NERA",
    "Gressoney: SALATI",
-   "Gressoney: PASSO DEI SALATI"
+   "Gressoney: COLLE BETTA",
+   "Gressoney: PASSO DEI SALATI",
+   "Champoluc: DEL COLLE"
   ],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "lunedì 28/12, ore 13:30",
-  "aggiornatoFonteIso": "2026-12-28T13:30+01:00",
-  "ultimaOraFonteIso": "2026-12-28T13:30+01:00",
-  "letto": "lunedì 28/12, ore 14:11",
-  "lettoIso": "2026-12-28T14:11+01:00",
+  "aggiornatoFonte": "lunedì 28/12, ore 14:30",
+  "aggiornatoFonteIso": "2026-12-28T14:30+01:00",
+  "ultimaOraFonteIso": "2026-12-28T14:40+01:00",
+  "letto": "lunedì 28/12, ore 15:21",
+  "lettoIso": "2026-12-28T15:21+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1875,20 +1881,20 @@
    },
    {
     "nome": "Gressoney",
-    "aperti": 9,
+    "aperti": 8,
     "totale": 11,
     "piste": {
-     "aperte": 18,
+     "aperte": 13,
      "totale": 26
     },
     "neveSuoloCm": 50
    },
    {
     "nome": "Champoluc",
-    "aperti": 10,
+    "aperti": 9,
     "totale": 10,
     "piste": {
-     "aperte": 16,
+     "aperte": 15,
      "totale": 19
     },
     "neveSuoloCm": 35
@@ -1897,10 +1903,10 @@
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
    "data": "2026-12-28",
-   "aperti": 24,
+   "aperti": 22,
    "totale": 28,
    "piste": {
-    "aperte": 41,
+    "aperte": 35,
     "totale": 63
    },
    "listaAperti": [
@@ -1909,7 +1915,6 @@
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
     "Alagna: CIMALEGNA-SALATI",
-    "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
     "Gressoney: STAFAL-SANTANNA",
@@ -1919,7 +1924,6 @@
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
     "Champoluc: CHAMPOLUC-CREST",
-    "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
     "Champoluc: FONTANEY 2",
     "Champoluc: CREST-ALPE OSTAFA III",
@@ -1932,8 +1936,10 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
+    "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: GABIET-PASSO DEI SALATI",
-    "Gressoney: PASSO DEI SALATI-INDREN"
+    "Gressoney: PASSO DEI SALATI-INDREN",
+    "Champoluc: BETTAFORCA"
    ],
    "pisteChiuse": [
     "Alagna: ALAGNA",
@@ -1963,8 +1969,14 @@
     "Champoluc: OSTAFA 2"
    ],
    "pisteNd": [
+    "Gressoney: PISTONE BETTA",
+    "Gressoney: SANT'ANNA VILLAGE",
+    "Gressoney: BETTA 1",
+    "Gressoney: NERA",
     "Gressoney: SALATI",
-    "Gressoney: PASSO DEI SALATI"
+    "Gressoney: COLLE BETTA",
+    "Gressoney: PASSO DEI SALATI",
+    "Champoluc: DEL COLLE"
    ],
    "telecabinaAperta": null,
    "perArea": [
@@ -1980,33 +1992,33 @@
     },
     {
      "nome": "Gressoney",
-     "aperti": 9,
+     "aperti": 8,
      "totale": 11,
      "piste": {
-      "aperte": 18,
+      "aperte": 13,
       "totale": 26
      },
      "neveSuoloCm": 50
     },
     {
      "nome": "Champoluc",
-     "aperti": 10,
+     "aperti": 9,
      "totale": 10,
      "piste": {
-      "aperte": 16,
+      "aperte": 15,
       "totale": 19
      },
      "neveSuoloCm": 35
     }
    ],
-   "aggiornatoFonte": "lunedì 28/12, ore 13:30",
-   "aggiornatoFonteIso": "2026-12-28T13:30+01:00",
-   "letto": "lunedì 28/12, ore 14:11",
-   "lettoIso": "2026-12-28T14:11+01:00"
+   "aggiornatoFonte": "lunedì 28/12, ore 14:30",
+   "aggiornatoFonteIso": "2026-12-28T14:30+01:00",
+   "letto": "lunedì 28/12, ore 15:21",
+   "lettoIso": "2026-12-28T15:21+01:00"
   },
   "serale": null
  },
- "impiantiOra": "lunedì 28/12, ore 14:11",
+ "impiantiOra": "lunedì 28/12, ore 15:21",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
