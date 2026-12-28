@@ -1,8 +1,8 @@
 {
- "aggiornato": "lunedì 28/12, ore 9:30",
- "aggiornatoIso": "2026-12-28T09:30:02+01:00",
+ "aggiornato": "lunedì 28/12, ore 10:38",
+ "aggiornatoIso": "2026-12-28T10:38:50+01:00",
  "aggiornatoCompleto": "lunedì 28/12, ore 7:20",
- "prossimo": "lunedì 28/12, ore 9:42",
+ "prossimo": "lunedì 28/12, ore 11:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 23 su 28, piste 39 su 63 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 8:00, letto lunedì 28/12, ore 9:30). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
+ "sintesi": "Impianti aperti 21 su 28, piste 33 su 63 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 8:00, letto lunedì 28/12, ore 10:38). Pericolo valanghe, grado massimo tra le zone vicine: lunedì 28 2 moderato.",
  "meteo": [
   {
    "giorno": "Lunedì 28",
@@ -1705,10 +1705,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 23,
+  "aperti": 21,
   "totale": 28,
   "piste": {
-   "aperte": 39,
+   "aperte": 33,
    "totale": 63
   },
   "listaAperti": [
@@ -1726,22 +1726,22 @@
    "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
    "Champoluc: CHAMPOLUC-CREST",
-   "Champoluc: BETTAFORCA",
    "Champoluc: FONTANEY 1",
    "Champoluc: FONTANEY 2",
    "Champoluc: CREST-ALPE OSTAFA III",
    "Champoluc: ALPE OSTAFA-COLLE SAREZZA II",
    "Champoluc: LAGO CIARCERIO-ALPE BELVEDERE",
    "Champoluc: FRACHEY-ALPE CIARCERIO",
-   "Champoluc: ALPE CIARCERIO",
-   "Champoluc: ALPE MANDRIA"
+   "Champoluc: ALPE CIARCERIO"
   ],
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
    "Alagna: CIMALEGNA-SALATI",
    "Gressoney: GABIET-PASSO DEI SALATI",
-   "Gressoney: PASSO DEI SALATI-INDREN"
+   "Gressoney: PASSO DEI SALATI-INDREN",
+   "Champoluc: BETTAFORCA",
+   "Champoluc: ALPE MANDRIA"
   ],
   "pisteChiuse": [
    "Alagna: ALAGNA",
@@ -1763,27 +1763,32 @@
    "Gressoney: SALATI 1",
    "Champoluc: PIAN DE LA SAL",
    "Champoluc: SAREZZA VARIANTE",
-   "Champoluc: CIOSAL",
-   "Champoluc: COLLE BETTAFORCA"
+   "Champoluc: CIOSAL"
   ],
   "pisteRiservate": [
    "Alagna: MULLERO COMPETITION",
    "Alagna: RACCORDO COMPETITION",
-   "Champoluc: DEL MONTE",
    "Champoluc: OSTAFA 2"
   ],
   "pisteNd": [
    "Gressoney: SALATI",
    "Gressoney: SALATI VARIANTE",
-   "Gressoney: PASSO DEI SALATI"
+   "Gressoney: PASSO DEI SALATI",
+   "Champoluc: DEL LAGO",
+   "Champoluc: DEL MONTE",
+   "Champoluc: LIAISON",
+   "Champoluc: DEL COLLE",
+   "Champoluc: DEI LARICI",
+   "Champoluc: CONTENERY",
+   "Champoluc: COLLE BETTAFORCA"
   ],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
   "aggiornatoFonte": "lunedì 28/12, ore 8:00",
   "aggiornatoFonteIso": "2026-12-28T08:00+01:00",
-  "ultimaOraFonteIso": "2026-12-28T08:00+01:00",
-  "letto": "lunedì 28/12, ore 9:30",
-  "lettoIso": "2026-12-28T09:30+01:00",
+  "ultimaOraFonteIso": "2026-12-28T10:20+01:00",
+  "letto": "lunedì 28/12, ore 10:38",
+  "lettoIso": "2026-12-28T10:38+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1808,10 +1813,10 @@
    },
    {
     "nome": "Champoluc",
-    "aperti": 10,
+    "aperti": 8,
     "totale": 10,
     "piste": {
-     "aperte": 15,
+     "aperte": 9,
      "totale": 19
     },
     "neveSuoloCm": 35
@@ -1820,10 +1825,10 @@
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
    "data": "2026-12-28",
-   "aperti": 23,
+   "aperti": 21,
    "totale": 28,
    "piste": {
-    "aperte": 39,
+    "aperte": 33,
     "totale": 63
    },
    "listaAperti": [
@@ -1841,22 +1846,22 @@
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
     "Champoluc: CHAMPOLUC-CREST",
-    "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
     "Champoluc: FONTANEY 2",
     "Champoluc: CREST-ALPE OSTAFA III",
     "Champoluc: ALPE OSTAFA-COLLE SAREZZA II",
     "Champoluc: LAGO CIARCERIO-ALPE BELVEDERE",
     "Champoluc: FRACHEY-ALPE CIARCERIO",
-    "Champoluc: ALPE CIARCERIO",
-    "Champoluc: ALPE MANDRIA"
+    "Champoluc: ALPE CIARCERIO"
    ],
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
     "Alagna: CIMALEGNA-SALATI",
     "Gressoney: GABIET-PASSO DEI SALATI",
-    "Gressoney: PASSO DEI SALATI-INDREN"
+    "Gressoney: PASSO DEI SALATI-INDREN",
+    "Champoluc: BETTAFORCA",
+    "Champoluc: ALPE MANDRIA"
    ],
    "pisteChiuse": [
     "Alagna: ALAGNA",
@@ -1878,19 +1883,24 @@
     "Gressoney: SALATI 1",
     "Champoluc: PIAN DE LA SAL",
     "Champoluc: SAREZZA VARIANTE",
-    "Champoluc: CIOSAL",
-    "Champoluc: COLLE BETTAFORCA"
+    "Champoluc: CIOSAL"
    ],
    "pisteRiservate": [
     "Alagna: MULLERO COMPETITION",
     "Alagna: RACCORDO COMPETITION",
-    "Champoluc: DEL MONTE",
     "Champoluc: OSTAFA 2"
    ],
    "pisteNd": [
     "Gressoney: SALATI",
     "Gressoney: SALATI VARIANTE",
-    "Gressoney: PASSO DEI SALATI"
+    "Gressoney: PASSO DEI SALATI",
+    "Champoluc: DEL LAGO",
+    "Champoluc: DEL MONTE",
+    "Champoluc: LIAISON",
+    "Champoluc: DEL COLLE",
+    "Champoluc: DEI LARICI",
+    "Champoluc: CONTENERY",
+    "Champoluc: COLLE BETTAFORCA"
    ],
    "telecabinaAperta": null,
    "perArea": [
@@ -1916,10 +1926,10 @@
     },
     {
      "nome": "Champoluc",
-     "aperti": 10,
+     "aperti": 8,
      "totale": 10,
      "piste": {
-      "aperte": 15,
+      "aperte": 9,
       "totale": 19
      },
      "neveSuoloCm": 35
@@ -1927,12 +1937,12 @@
    ],
    "aggiornatoFonte": "lunedì 28/12, ore 8:00",
    "aggiornatoFonteIso": "2026-12-28T08:00+01:00",
-   "letto": "lunedì 28/12, ore 9:30",
-   "lettoIso": "2026-12-28T09:30+01:00"
+   "letto": "lunedì 28/12, ore 10:38",
+   "lettoIso": "2026-12-28T10:38+01:00"
   },
   "serale": null
  },
- "impiantiOra": "lunedì 28/12, ore 9:30",
+ "impiantiOra": "lunedì 28/12, ore 10:38",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
