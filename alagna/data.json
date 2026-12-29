@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 29/12, ore 7:43",
- "aggiornatoIso": "2026-12-29T07:43:37+01:00",
+ "aggiornato": "martedì 29/12, ore 8:46",
+ "aggiornatoIso": "2026-12-29T08:46:05+01:00",
  "aggiornatoCompleto": "martedì 29/12, ore 7:43",
- "prossimo": "martedì 29/12, ore 7:57",
+ "prossimo": "martedì 29/12, ore 8:57",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 25 su 28, piste 43 su 63 (Skilife, ora indicata dalla fonte: lunedì 28/12, ore 14:30, letto martedì 29/12, ore 7:43). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 2 moderato.",
+ "sintesi": "Impianti aperti 25 su 28, piste 43 su 63 (Skilife, ora indicata dalla fonte: martedì 29/12, ore 8:00, letto martedì 29/12, ore 8:46). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 2 moderato.",
  "meteo": [
   {
    "giorno": "Martedì 29",
@@ -1768,17 +1768,18 @@
   "pisteRiservate": [
    "Alagna: MULLERO COMPETITION",
    "Alagna: RACCORDO COMPETITION",
+   "Gressoney: JOLANDA 1",
    "Champoluc: DEL MONTE",
    "Champoluc: OSTAFA 2"
   ],
   "pisteNd": [],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "lunedì 28/12, ore 14:30",
-  "aggiornatoFonteIso": "2026-12-28T14:30+01:00",
-  "ultimaOraFonteIso": "2026-12-28T17:00+01:00",
-  "letto": "martedì 29/12, ore 7:43",
-  "lettoIso": "2026-12-29T07:43+01:00",
+  "aggiornatoFonte": "martedì 29/12, ore 8:00",
+  "aggiornatoFonteIso": "2026-12-29T08:00+01:00",
+  "ultimaOraFonteIso": "2026-12-29T08:00+01:00",
+  "letto": "martedì 29/12, ore 8:46",
+  "lettoIso": "2026-12-29T08:46+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1814,11 +1815,11 @@
   ],
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
-   "data": "2026-12-28",
-   "aperti": 22,
+   "data": "2026-12-29",
+   "aperti": 25,
    "totale": 28,
    "piste": {
-    "aperte": 35,
+    "aperte": 43,
     "totale": 63
    },
    "listaAperti": [
@@ -1827,6 +1828,7 @@
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
     "Alagna: CIMALEGNA-SALATI",
+    "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
     "Gressoney: STAFAL-SANTANNA",
@@ -1835,7 +1837,9 @@
     "Gressoney: GABIET-LAGO",
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
+    "Gressoney: GABIET-PASSO DEI SALATI",
     "Champoluc: CHAMPOLUC-CREST",
+    "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
     "Champoluc: FONTANEY 2",
     "Champoluc: CREST-ALPE OSTAFA III",
@@ -1848,10 +1852,7 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
-    "Gressoney: SANTANNA-BETTAFORCA",
-    "Gressoney: GABIET-PASSO DEI SALATI",
-    "Gressoney: PASSO DEI SALATI-INDREN",
-    "Champoluc: BETTAFORCA"
+    "Gressoney: PASSO DEI SALATI-INDREN"
    ],
    "pisteChiuse": [
     "Alagna: ALAGNA",
@@ -1878,18 +1879,11 @@
    "pisteRiservate": [
     "Alagna: MULLERO COMPETITION",
     "Alagna: RACCORDO COMPETITION",
+    "Gressoney: JOLANDA 1",
+    "Champoluc: DEL MONTE",
     "Champoluc: OSTAFA 2"
    ],
-   "pisteNd": [
-    "Gressoney: PISTONE BETTA",
-    "Gressoney: SANT'ANNA VILLAGE",
-    "Gressoney: BETTA 1",
-    "Gressoney: NERA",
-    "Gressoney: SALATI",
-    "Gressoney: COLLE BETTA",
-    "Gressoney: PASSO DEI SALATI",
-    "Champoluc: DEL COLLE"
-   ],
+   "pisteNd": [],
    "telecabinaAperta": null,
    "perArea": [
     {
@@ -1904,33 +1898,33 @@
     },
     {
      "nome": "Gressoney",
-     "aperti": 8,
+     "aperti": 10,
      "totale": 11,
      "piste": {
-      "aperte": 13,
+      "aperte": 20,
       "totale": 26
      },
      "neveSuoloCm": 50
     },
     {
      "nome": "Champoluc",
-     "aperti": 9,
+     "aperti": 10,
      "totale": 10,
      "piste": {
-      "aperte": 15,
+      "aperte": 16,
       "totale": 19
      },
      "neveSuoloCm": 35
     }
    ],
-   "aggiornatoFonte": "lunedì 28/12, ore 14:30",
-   "aggiornatoFonteIso": "2026-12-28T14:30+01:00",
-   "letto": "lunedì 28/12, ore 15:21",
-   "lettoIso": "2026-12-28T15:21+01:00"
+   "aggiornatoFonte": "martedì 29/12, ore 8:00",
+   "aggiornatoFonteIso": "2026-12-29T08:00+01:00",
+   "letto": "martedì 29/12, ore 8:46",
+   "lettoIso": "2026-12-29T08:46+01:00"
   },
   "serale": null
  },
- "impiantiOra": "martedì 29/12, ore 7:43",
+ "impiantiOra": "martedì 29/12, ore 8:46",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
