@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 29/12, ore 11:58",
- "aggiornatoIso": "2026-12-29T11:58:01+01:00",
- "aggiornatoCompleto": "martedì 29/12, ore 11:58",
- "prossimo": "martedì 29/12, ore 12:12",
+ "aggiornato": "martedì 29/12, ore 12:53",
+ "aggiornatoIso": "2026-12-29T12:53:32+01:00",
+ "aggiornatoCompleto": "martedì 29/12, ore 12:53",
+ "prossimo": "martedì 29/12, ore 13:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,12 +12,12 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 11 su 12, piste 22 su 30 (bormioski.eu, letto il martedì 29/12, ore 11:58, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 3 marcato.",
+ "sintesi": "Impianti aperti 11 su 12, piste 22 su 30 (bormioski.eu, letto il martedì 29/12, ore 12:53, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 11:00 di oggi alle 6 di domani",
+   "finestra": "dalle 12:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -1,
@@ -27,23 +27,23 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2400-2500 m",
-   "zeroOre": "11-18",
+   "zeroOre": "12-18",
    "raffiche": 19,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
-     "stato": "parziale",
-     "dalle": 11,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -1,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Pomeriggio",
@@ -87,7 +87,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": "1900-2100 m",
+   "zero": "1900-2200 m",
    "zeroOre": "6-18",
    "raffiche": 26,
    "tendenza": false,
@@ -266,7 +266,7 @@
    "codice": 71,
    "min": -8,
    "max": -4,
-   "neveCm": 1.0,
+   "neveCm": 1.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
@@ -310,7 +310,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 1.0,
+     "neveCm": 1.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 64,
@@ -327,7 +327,7 @@
    "codice": 71,
    "min": -10,
    "max": -3,
-   "neveCm": 2.3,
+   "neveCm": 2.5,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve debole",
@@ -343,11 +343,11 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.9,
+     "neveCm": 2.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 79,
-     "tMedia": -4,
+     "tMedia": -5,
      "codice": 71
     },
     {
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "martedì 29/12, ore 11:58",
+ "meteoOra": "martedì 29/12, ore 12:53",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 11:00 di oggi alle 6 di domani",
+   "finestra": "dalle 12:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -9,
@@ -459,22 +459,22 @@
    "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 25,
+   "raffiche": 18,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
-     "stato": "parziale",
-     "dalle": 11,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -2,
-     "codice": 2
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Pomeriggio",
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "martedì 29/12, ore 11:58",
+ "meteoEcmwfOra": "martedì 29/12, ore 12:53",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 11:00 di oggi alle 6 di domani",
+   "finestra": "dalle 12:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -889,23 +889,23 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2400-2500 m",
-   "zeroOre": "11-18",
+   "zeroOre": "12-18",
    "raffiche": 13,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
-     "stato": "parziale",
-     "dalle": 11,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": 0,
-     "codice": 3
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Pomeriggio",
@@ -1243,21 +1243,21 @@
    ]
   }
  ],
- "meteoCh2Ora": "martedì 29/12, ore 11:58",
+ "meteoCh2Ora": "martedì 29/12, ore 12:53",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 11:00 di oggi alle 6 di domani",
+   "finestra": "dalle 12:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 3,
+   "codice": 2,
    "min": -8,
    "max": 3,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1266,16 +1266,16 @@
     {
      "nome": "Mattina",
      "ore": "6-12",
-     "stato": "parziale",
-     "dalle": 11,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": null,
      "probabilita": null,
-     "tMedia": -2,
-     "codice": 3
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Pomeriggio",
@@ -1434,13 +1434,13 @@
    "data": "2027-01-01",
    "finestra": "dalle 6 di venerdì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 73,
-   "min": -15,
-   "max": -7,
-   "neveCm": 4.6,
+   "codice": 85,
+   "min": -16,
+   "max": -8,
+   "neveCm": 4.0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1454,11 +1454,11 @@
      "oreConDati": 6,
      "oreAttese": 6,
      "neveCm": 0.0,
-     "neveTracce": false,
+     "neveTracce": true,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -15,
-     "codice": 2
+     "tMedia": -16,
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -1467,12 +1467,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.0,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -7,
-     "codice": 2
+     "tMedia": -8,
+     "codice": 85
     },
     {
      "nome": "Notte",
@@ -1481,12 +1481,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 4.6,
+     "neveCm": 3.7,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -12,
-     "codice": 73
+     "tMedia": -10,
+     "codice": 85
     }
    ]
   },
@@ -1495,13 +1495,13 @@
    "data": "2027-01-02",
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 85,
-   "min": -12,
+   "codice": 71,
+   "min": -13,
    "max": -7,
-   "neveCm": 2.2,
+   "neveCm": 1.8,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1518,7 +1518,7 @@
      "neveTracce": true,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -12,
+     "tMedia": -13,
      "codice": 3
     },
     {
@@ -1528,12 +1528,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.5,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -7,
-     "codice": 85
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -1546,8 +1546,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -9,
-     "codice": 85
+     "tMedia": -10,
+     "codice": 71
     }
    ]
   },
@@ -1557,9 +1557,9 @@
    "finestra": "dalle 6 di domenica alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 71,
-   "min": -14,
+   "min": -16,
    "max": -10,
-   "neveCm": 2.4,
+   "neveCm": 1.8,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: neve debole",
@@ -1575,11 +1575,11 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.5,
+     "neveCm": 1.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -10,
+     "tMedia": -11,
      "codice": 71
     },
     {
@@ -1589,7 +1589,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.7,
+     "neveCm": 0.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1617,13 +1617,13 @@
    "data": "2027-01-04",
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 2,
-   "min": -19,
-   "max": -11,
+   "codice": 3,
+   "min": -22,
+   "max": -13,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1640,8 +1640,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -19,
-     "codice": 2
+     "tMedia": -22,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -1654,7 +1654,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -11,
+     "tMedia": -13,
      "codice": 2
     },
     {
@@ -1668,13 +1668,13 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -17,
-     "codice": 0
+     "tMedia": -20,
+     "codice": 1
     }
    ]
   }
  ],
- "meteoYrOra": "martedì 29/12, ore 11:58",
+ "meteoYrOra": "martedì 29/12, ore 12:53",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,7 +1690,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-29/2026-12-29-IT-25.json"
   }
  ],
- "valangheOra": "martedì 29/12, ore 11:58",
+ "valangheOra": "martedì 29/12, ore 12:53",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
@@ -1732,8 +1732,8 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "martedì 29/12, ore 11:58",
-  "lettoIso": "2026-12-29T11:58+01:00",
+  "letto": "martedì 29/12, ore 12:53",
+  "lettoIso": "2026-12-29T12:53+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-29",
@@ -1774,12 +1774,12 @@
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "martedì 29/12, ore 11:58",
-   "lettoIso": "2026-12-29T11:58+01:00"
+   "letto": "martedì 29/12, ore 12:53",
+   "lettoIso": "2026-12-29T12:53+01:00"
   },
   "serale": null
  },
- "impiantiOra": "martedì 29/12, ore 11:58",
+ "impiantiOra": "martedì 29/12, ore 12:53",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
