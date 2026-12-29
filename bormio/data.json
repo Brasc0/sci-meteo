@@ -1,8 +1,8 @@
 {
- "aggiornato": "martedì 29/12, ore 12:53",
- "aggiornatoIso": "2026-12-29T12:53:32+01:00",
- "aggiornatoCompleto": "martedì 29/12, ore 12:53",
- "prossimo": "martedì 29/12, ore 13:12",
+ "aggiornato": "martedì 29/12, ore 14:05",
+ "aggiornatoIso": "2026-12-29T14:05:24+01:00",
+ "aggiornatoCompleto": "martedì 29/12, ore 14:05",
+ "prossimo": "martedì 29/12, ore 14:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,12 +12,12 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 11 su 12, piste 22 su 30 (bormioski.eu, letto il martedì 29/12, ore 12:53, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 3 marcato.",
+ "sintesi": "Impianti aperti 11 su 12, piste 24 su 30 (bormioski.eu, letto il martedì 29/12, ore 14:05, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: martedì 29 3 marcato.",
  "meteo": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -1,
@@ -27,8 +27,8 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2400-2500 m",
-   "zeroOre": "12-18",
-   "raffiche": 19,
+   "zeroOre": "14-18",
+   "raffiche": 21,
    "tendenza": false,
    "fasce": [
     {
@@ -48,16 +48,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 1,
-     "codice": 2
+     "tMedia": 2,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -87,7 +87,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": "1900-2200 m",
+   "zero": "1900-2300 m",
    "zeroOre": "6-18",
    "raffiche": 26,
    "tendenza": false,
@@ -442,13 +442,13 @@
    ]
   }
  ],
- "meteoOra": "martedì 29/12, ore 12:53",
+ "meteoOra": "martedì 29/12, ore 14:05",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -9,
@@ -459,7 +459,7 @@
    "neve": "Fenomeno più intenso: coperto",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 18,
+   "raffiche": 13,
    "tendenza": false,
    "fasce": [
     {
@@ -479,16 +479,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": 1,
-     "codice": 2
+     "tMedia": 0,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "martedì 29/12, ore 12:53",
+ "meteoEcmwfOra": "martedì 29/12, ore 14:05",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 3,
    "min": -2,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "2400-2500 m",
-   "zeroOre": "12-18",
+   "zeroOre": "14-18",
    "raffiche": 13,
    "tendenza": false,
    "fasce": [
@@ -910,16 +910,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": 2,
-     "codice": 3
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -1243,13 +1243,13 @@
    ]
   }
  ],
- "meteoCh2Ora": "martedì 29/12, ore 12:53",
+ "meteoCh2Ora": "martedì 29/12, ore 14:05",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Martedì 29",
    "data": "2026-12-29",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 2,
    "min": -8,
@@ -1280,15 +1280,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": 1,
+     "tMedia": 0,
      "codice": 2
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "martedì 29/12, ore 12:53",
+ "meteoYrOra": "martedì 29/12, ore 14:05",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,14 +1690,14 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-29/2026-12-29-IT-25.json"
   }
  ],
- "valangheOra": "martedì 29/12, ore 12:53",
+ "valangheOra": "martedì 29/12, ore 14:05",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
   "aperti": 11,
   "totale": 12,
   "piste": {
-   "aperte": 22,
+   "aperte": 24,
    "totale": 30
   },
   "listaAperti": [
@@ -1720,11 +1720,9 @@
    "A1 Stelvio",
    "A2 Stelvio",
    "A3 Stelvio",
-   "A4 Stelvio",
    "H Variante Praimont 2",
    "K Muro Stella Alpina",
-   "M Betulle",
-   "W Bosco Basso"
+   "M Betulle"
   ],
   "pisteRiservate": [],
   "pisteNd": [],
@@ -1732,15 +1730,15 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "martedì 29/12, ore 12:53",
-  "lettoIso": "2026-12-29T12:53+01:00",
+  "letto": "martedì 29/12, ore 14:05",
+  "lettoIso": "2026-12-29T14:05+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2026-12-29",
    "aperti": 11,
    "totale": 12,
    "piste": {
-    "aperte": 22,
+    "aperte": 24,
     "totale": 30
    },
    "listaAperti": [
@@ -1763,23 +1761,21 @@
     "A1 Stelvio",
     "A2 Stelvio",
     "A3 Stelvio",
-    "A4 Stelvio",
     "H Variante Praimont 2",
     "K Muro Stella Alpina",
-    "M Betulle",
-    "W Bosco Basso"
+    "M Betulle"
    ],
    "pisteRiservate": [],
    "pisteNd": [],
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "martedì 29/12, ore 12:53",
-   "lettoIso": "2026-12-29T12:53+01:00"
+   "letto": "martedì 29/12, ore 14:05",
+   "lettoIso": "2026-12-29T14:05+01:00"
   },
   "serale": null
  },
- "impiantiOra": "martedì 29/12, ore 12:53",
+ "impiantiOra": "martedì 29/12, ore 14:05",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
