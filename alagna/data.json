@@ -1,8 +1,8 @@
 {
- "aggiornato": "mercoledì 30/12, ore 16:56",
- "aggiornatoIso": "2026-12-30T16:56:20+01:00",
- "aggiornatoCompleto": "mercoledì 30/12, ore 16:56",
- "prossimo": "mercoledì 30/12, ore 17:12",
+ "aggiornato": "mercoledì 30/12, ore 17:54",
+ "aggiornatoIso": "2026-12-30T17:54:47+01:00",
+ "aggiornatoCompleto": "mercoledì 30/12, ore 17:54",
+ "prossimo": "mercoledì 30/12, ore 18:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,22 +12,22 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 25 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: mercoledì 30/12, ore 8:40, letto mercoledì 30/12, ore 16:56). Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 30 2 moderato.",
+ "sintesi": "Impianti aperti 25 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: mercoledì 30/12, ore 17:00, letto mercoledì 30/12, ore 17:54). Pericolo valanghe, grado massimo tra le zone vicine: mercoledì 30 2 moderato; giovedì 31 2 moderato.",
  "meteo": [
   {
    "giorno": "Mercoledì 30",
    "data": "2026-12-30",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -4,
    "max": -3,
-   "neveCm": 0.6,
+   "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1700 m",
-   "zeroOre": "16-18",
+   "zeroOre": "17-18",
    "raffiche": 6,
    "tendenza": false,
    "fasce": [
@@ -49,15 +49,15 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -3,
-     "codice": 3
+     "codice": 77
     },
     {
      "nome": "Notte",
@@ -66,7 +66,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.6,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 95,
@@ -87,7 +87,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1700-1800 m",
+   "zero": "1600-1800 m",
    "zeroOre": "6-18",
    "raffiche": 47,
    "tendenza": false,
@@ -117,7 +117,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 43,
-     "tMedia": -4,
+     "tMedia": -3,
      "codice": 85
     },
     {
@@ -442,17 +442,17 @@
    ]
   }
  ],
- "meteoOra": "mercoledì 30/12, ore 16:56",
+ "meteoOra": "mercoledì 30/12, ore 17:54",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Mercoledì 30",
    "data": "2026-12-30",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 73,
    "min": -6,
-   "max": -3,
+   "max": -4,
    "neveCm": 1.5,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -3,
+     "tMedia": -4,
      "codice": 3
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "mercoledì 30/12, ore 16:56",
+ "meteoEcmwfOra": "mercoledì 30/12, ore 17:54",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Mercoledì 30",
    "data": "2026-12-30",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 73,
    "min": -3,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": "1800 m",
-   "zeroOre": "16-18",
+   "zeroOre": "17-18",
    "raffiche": 10,
    "tendenza": false,
    "fasce": [
@@ -911,9 +911,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "mercoledì 30/12, ore 16:56",
+ "meteoCh2Ora": "mercoledì 30/12, ore 17:54",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Mercoledì 30",
    "data": "2026-12-30",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -4,
-   "max": -2,
+   "max": -3,
    "neveCm": 1.4,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -2,
+     "tMedia": -3,
      "codice": 3
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "mercoledì 30/12, ore 16:56",
+ "meteoYrOra": "mercoledì 30/12, ore 17:54",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1692,9 +1692,25 @@
     "Testata Val d'Ayas-Saint-Jacques"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-30/2026-12-30-IT-21.json"
+  },
+  {
+   "giorno": "Giovedì 31",
+   "data": "2026-12-31",
+   "max": 2,
+   "dettaglio": "Alpi Pennine di confine (Alagna): 1 debole sotto 2000 m; 2 moderato sopra 2000 m · Alta Valle di Gressoney e Media Valle del Lys e Media Val d'Ayas-Brusson e Testata Val d'Ayas-Saint-Jacques: 1 debole a tutte le quote",
+   "pubblicato": "mercoledì 30/12, ore 17:16",
+   "validoFino": "venerdì 01/01, ore 0:00",
+   "zoneNelBollettino": [
+    "Alpi Pennine di confine (Alagna)",
+    "Alta Valle di Gressoney",
+    "Media Valle del Lys",
+    "Media Val d'Ayas-Brusson",
+    "Testata Val d'Ayas-Saint-Jacques"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2026-12-31/2026-12-31-IT-21.json"
   }
  ],
- "valangheOra": "mercoledì 30/12, ore 16:56",
+ "valangheOra": "mercoledì 30/12, ore 17:54",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Mercoledì 30 Dicembre 2026 alle 11:12",
@@ -1781,7 +1797,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "mercoledì 30/12, ore 16:56",
+ "cfvdaOra": "mercoledì 30/12, ore 17:54",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1855,11 +1871,11 @@
   "pisteNd": [],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "mercoledì 30/12, ore 8:40",
-  "aggiornatoFonteIso": "2026-12-30T08:40+01:00",
-  "ultimaOraFonteIso": "2026-12-30T08:40+01:00",
-  "letto": "mercoledì 30/12, ore 16:56",
-  "lettoIso": "2026-12-30T16:56+01:00",
+  "aggiornatoFonte": "mercoledì 30/12, ore 17:00",
+  "aggiornatoFonteIso": "2026-12-30T17:00+01:00",
+  "ultimaOraFonteIso": "2026-12-30T17:00+01:00",
+  "letto": "mercoledì 30/12, ore 17:54",
+  "lettoIso": "2026-12-30T17:54+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -2004,7 +2020,7 @@
   },
   "serale": null
  },
- "impiantiOra": "mercoledì 30/12, ore 16:56",
+ "impiantiOra": "mercoledì 30/12, ore 17:54",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
