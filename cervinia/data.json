@@ -1,8 +1,8 @@
 {
- "aggiornato": "giovedì 31/12, ore 9:14",
- "aggiornatoIso": "2026-12-31T09:14:57+01:00",
+ "aggiornato": "giovedì 31/12, ore 10:10",
+ "aggiornatoIso": "2026-12-31T10:10:25+01:00",
  "aggiornatoCompleto": "giovedì 31/12, ore 7:11",
- "prossimo": "giovedì 31/12, ore 9:27",
+ "prossimo": "giovedì 31/12, ore 10:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,7 +12,7 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 12 su 23, piste 32 su 73 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 8:58, letto giovedì 31/12, ore 9:14). Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato.",
+ "sintesi": "Impianti aperti 19 su 23, piste 47 su 73 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 10:03, letto giovedì 31/12, ore 10:10). Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato.",
  "meteo": [
   {
    "giorno": "Giovedì 31",
@@ -1702,10 +1702,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 12,
+  "aperti": 19,
   "totale": 23,
   "piste": {
-   "aperte": 32,
+   "aperte": 47,
    "totale": 73
   },
   "listaAperti": [
@@ -1713,27 +1713,27 @@
    "B - LA VIEILLE",
    "B - BREUIL - PLAN MAISON II",
    "C - PANCHERON",
+   "E - CRETAZ",
+   "H - CAMPETTO",
    "N - PLAN MAISON",
+   "O - FORNET",
    "PLAN-MAISON - PLAN-MAISON",
    "T - PLAN MAISON - LAGHI CIME BIANCHE",
    "T-CAMPETTO - TAPPETO CAMPETTO",
+   "Z - LAGO GOILLET",
    "Valtournenche: C - Segg. Becca d'Aran",
    "Valtournenche: D - Desert",
    "Valtournenche: D - Salette",
-   "Valtournenche: E - Segg. La Motta"
-  ],
-  "listaChiusi": [
-   "E - CRETAZ",
-   "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
-   "G - CIELO ALTO",
-   "H - CAMPETTO",
-   "O - FORNET",
-   "P - BONTADINI",
-   "Z - LAGO GOILLET",
-   "Valtournenche: B - Buffalo",
+   "Valtournenche: E - Segg. La Motta",
    "Valtournenche: F - Segg. Bec Carre",
    "Valtournenche: G - Segg. DuCol",
    "Valtournenche: H - SG h GRAN SOMETTA"
+  ],
+  "listaChiusi": [
+   "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
+   "G - CIELO ALTO",
+   "P - BONTADINI",
+   "Valtournenche: B - Buffalo"
   ],
   "pisteChiuse": [
    "MURO EUROPA",
@@ -1761,51 +1761,36 @@
   ],
   "pisteRiservate": [],
   "pisteNd": [
-   "ROCCE NERE 1",
-   "GRAN SOMETTA 1",
-   "GRAN SOMETTA 3",
-   "GRAN SOMETTA 2",
-   "GASPARD",
    "BONTADINI 2",
-   "FORNET 2",
    "TEODULO-BONTADINI",
-   "FORNET 1",
-   "PLAN MAIS.1",
    "PLATEAU ROSA' - TEODULO",
-   "VENTINA - CIME BIANCHE LAGHI",
-   "Valtournenche: DU COL",
-   "Valtournenche: GRAN SOMETTA",
-   "Valtournenche: GRAN LAGO",
-   "Valtournenche: E NOUSSAN",
-   "Valtournenche: CAMPETTO",
-   "Valtournenche: CANESTRINI",
-   "Valtournenche: CANALINO"
+   "VENTINA - CIME BIANCHE LAGHI"
   ],
   "neveSuoloCm": 110,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "giovedì 31/12, ore 8:58",
-  "aggiornatoFonteIso": "2026-12-31T08:58+01:00",
-  "ultimaOraFonteIso": "2026-12-31T09:03+01:00",
-  "letto": "giovedì 31/12, ore 9:14",
-  "lettoIso": "2026-12-31T09:14+01:00",
+  "aggiornatoFonte": "giovedì 31/12, ore 10:03",
+  "aggiornatoFonteIso": "2026-12-31T10:03+01:00",
+  "ultimaOraFonteIso": "2026-12-31T10:03+01:00",
+  "letto": "giovedì 31/12, ore 10:10",
+  "lettoIso": "2026-12-31T10:10+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Breuil-Cervinia",
-    "aperti": 8,
+    "aperti": 12,
     "totale": 15,
     "piste": {
-     "aperte": 25,
+     "aperte": 33,
      "totale": 50
     },
     "neveSuoloCm": 110
    },
    {
     "nome": "Valtournenche",
-    "aperti": 4,
+    "aperti": 7,
     "totale": 8,
     "piste": {
-     "aperte": 7,
+     "aperte": 14,
      "totale": 23
     },
     "neveSuoloCm": 15
@@ -1814,10 +1799,10 @@
   "neveSuoloTesto": "Breuil-Cervinia 110 cm, Valtournenche 15 cm",
   "giornata": {
    "data": "2026-12-31",
-   "aperti": 12,
+   "aperti": 19,
    "totale": 23,
    "piste": {
-    "aperte": 32,
+    "aperte": 47,
     "totale": 73
    },
    "listaAperti": [
@@ -1825,27 +1810,27 @@
     "B - LA VIEILLE",
     "B - BREUIL - PLAN MAISON II",
     "C - PANCHERON",
+    "E - CRETAZ",
+    "H - CAMPETTO",
     "N - PLAN MAISON",
+    "O - FORNET",
     "PLAN-MAISON - PLAN-MAISON",
     "T - PLAN MAISON - LAGHI CIME BIANCHE",
     "T-CAMPETTO - TAPPETO CAMPETTO",
+    "Z - LAGO GOILLET",
     "Valtournenche: C - Segg. Becca d'Aran",
     "Valtournenche: D - Desert",
     "Valtournenche: D - Salette",
-    "Valtournenche: E - Segg. La Motta"
-   ],
-   "listaChiusi": [
-    "E - CRETAZ",
-    "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
-    "G - CIELO ALTO",
-    "H - CAMPETTO",
-    "O - FORNET",
-    "P - BONTADINI",
-    "Z - LAGO GOILLET",
-    "Valtournenche: B - Buffalo",
+    "Valtournenche: E - Segg. La Motta",
     "Valtournenche: F - Segg. Bec Carre",
     "Valtournenche: G - Segg. DuCol",
     "Valtournenche: H - SG h GRAN SOMETTA"
+   ],
+   "listaChiusi": [
+    "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
+    "G - CIELO ALTO",
+    "P - BONTADINI",
+    "Valtournenche: B - Buffalo"
    ],
    "pisteChiuse": [
     "MURO EUROPA",
@@ -1873,57 +1858,42 @@
    ],
    "pisteRiservate": [],
    "pisteNd": [
-    "ROCCE NERE 1",
-    "GRAN SOMETTA 1",
-    "GRAN SOMETTA 3",
-    "GRAN SOMETTA 2",
-    "GASPARD",
     "BONTADINI 2",
-    "FORNET 2",
     "TEODULO-BONTADINI",
-    "FORNET 1",
-    "PLAN MAIS.1",
     "PLATEAU ROSA' - TEODULO",
-    "VENTINA - CIME BIANCHE LAGHI",
-    "Valtournenche: DU COL",
-    "Valtournenche: GRAN SOMETTA",
-    "Valtournenche: GRAN LAGO",
-    "Valtournenche: E NOUSSAN",
-    "Valtournenche: CAMPETTO",
-    "Valtournenche: CANESTRINI",
-    "Valtournenche: CANALINO"
+    "VENTINA - CIME BIANCHE LAGHI"
    ],
    "telecabinaAperta": null,
    "perArea": [
     {
      "nome": "Breuil-Cervinia",
-     "aperti": 8,
+     "aperti": 12,
      "totale": 15,
      "piste": {
-      "aperte": 25,
+      "aperte": 33,
       "totale": 50
      },
      "neveSuoloCm": 110
     },
     {
      "nome": "Valtournenche",
-     "aperti": 4,
+     "aperti": 7,
      "totale": 8,
      "piste": {
-      "aperte": 7,
+      "aperte": 14,
       "totale": 23
      },
      "neveSuoloCm": 15
     }
    ],
-   "aggiornatoFonte": "giovedì 31/12, ore 8:58",
-   "aggiornatoFonteIso": "2026-12-31T08:58+01:00",
-   "letto": "giovedì 31/12, ore 9:14",
-   "lettoIso": "2026-12-31T09:14+01:00"
+   "aggiornatoFonte": "giovedì 31/12, ore 10:03",
+   "aggiornatoFonteIso": "2026-12-31T10:03+01:00",
+   "letto": "giovedì 31/12, ore 10:10",
+   "lettoIso": "2026-12-31T10:10+01:00"
   },
   "serale": null
  },
- "impiantiOra": "giovedì 31/12, ore 9:14",
+ "impiantiOra": "giovedì 31/12, ore 10:10",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
