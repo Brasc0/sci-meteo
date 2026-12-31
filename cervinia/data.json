@@ -1,8 +1,8 @@
 {
- "aggiornato": "giovedì 31/12, ore 16:55",
- "aggiornatoIso": "2026-12-31T16:55:04+01:00",
- "aggiornatoCompleto": "giovedì 31/12, ore 16:55",
- "prossimo": "giovedì 31/12, ore 17:12",
+ "aggiornato": "giovedì 31/12, ore 17:56",
+ "aggiornatoIso": "2026-12-31T17:56:12+01:00",
+ "aggiornatoCompleto": "giovedì 31/12, ore 17:56",
+ "prossimo": "giovedì 31/12, ore 18:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,23 +12,23 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti in giornata 19 su 23, piste 49 su 73 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 14:23, letto giovedì 31/12, ore 15:58). Chiusura serale segnata dalla fonte: giovedì 31/12, ore 16:33. Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato.",
+ "sintesi": "Impianti aperti in giornata 19 su 23, piste 49 su 73 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 14:23, letto giovedì 31/12, ore 15:58). Chiusura serale segnata dalla fonte: giovedì 31/12, ore 16:55. Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato; venerdì 1 3 marcato.",
  "meteo": [
   {
    "giorno": "Giovedì 31",
    "data": "2026-12-31",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -11,
    "max": -8,
-   "neveCm": 0.1,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1900-2000 m",
-   "zeroOre": "16-18",
-   "raffiche": 45,
+   "zero": "2000 m",
+   "zeroOre": "17-18",
+   "raffiche": 36,
    "tendenza": false,
    "fasce": [
     {
@@ -49,9 +49,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -66,7 +66,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 30,
@@ -83,11 +83,11 @@
    "codice": 73,
    "min": -12,
    "max": -7,
-   "neveCm": 15.0,
+   "neveCm": 16.0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
-   "zero": "1700-1900 m",
+   "zero": "1700-1800 m",
    "zeroOre": "6-18",
    "raffiche": 33,
    "tendenza": false,
@@ -104,7 +104,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 18,
      "tMedia": -11,
-     "codice": 3
+     "codice": 71
     },
     {
      "nome": "Pomeriggio",
@@ -113,7 +113,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 7.2,
+     "neveCm": 8.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -127,7 +127,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 7.8,
+     "neveCm": 8.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -442,17 +442,17 @@
    ]
   }
  ],
- "meteoOra": "giovedì 31/12, ore 16:55",
+ "meteoOra": "giovedì 31/12, ore 17:56",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Giovedì 31",
    "data": "2026-12-31",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 71,
    "min": -15,
-   "max": -9,
+   "max": -11,
    "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 70,
-     "tMedia": -10,
+     "probabilita": 35,
+     "tMedia": -11,
      "codice": 45
     },
     {
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "giovedì 31/12, ore 16:55",
+ "meteoEcmwfOra": "giovedì 31/12, ore 17:56",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Giovedì 31",
    "data": "2026-12-31",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -12,
-   "max": -9,
-   "neveCm": 3.1,
+   "max": -10,
+   "neveCm": 3.0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve forte",
-   "zero": "1800-1900 m",
-   "zeroOre": "16-18",
+   "zero": "1800 m",
+   "zeroOre": "17-18",
    "raffiche": 55,
    "tendenza": false,
    "fasce": [
@@ -911,15 +911,15 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
-     "neveCm": 0.1,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 19,
-     "tMedia": -9,
-     "codice": 71
+     "tMedia": -10,
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -1243,17 +1243,17 @@
    ]
   }
  ],
- "meteoCh2Ora": "giovedì 31/12, ore 16:55",
+ "meteoCh2Ora": "giovedì 31/12, ore 17:56",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Giovedì 31",
    "data": "2026-12-31",
-   "finestra": "dalle 16:00 di oggi alle 6 di domani",
+   "finestra": "dalle 17:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -15,
-   "max": -10,
+   "max": -13,
    "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 16,
-     "oreConDati": 2,
-     "oreAttese": 2,
+     "dalle": 17,
+     "oreConDati": 1,
+     "oreAttese": 1,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -12,
+     "tMedia": -13,
      "codice": 45
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "giovedì 31/12, ore 16:55",
+ "meteoYrOra": "giovedì 31/12, ore 17:56",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1689,9 +1689,22 @@
     "Valtournenche"
    ],
    "url": "https://static.avalanche.report/eaws_bulletins/2026-12-31/2026-12-31-IT-23.json"
+  },
+  {
+   "giorno": "Venerdì 1",
+   "data": "2027-01-01",
+   "max": 3,
+   "dettaglio": "1 debole sotto il limite del bosco (mattina); 2 moderato sopra il limite del bosco (mattina); 2 moderato sotto il limite del bosco (pomeriggio); 3 marcato sopra il limite del bosco (pomeriggio)",
+   "pubblicato": "giovedì 31/12, ore 17:00",
+   "validoFino": "sabato 02/01, ore 0:00",
+   "zoneNelBollettino": [
+    "Cervinia e Alta Valpelline",
+    "Valtournenche"
+   ],
+   "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-23.json"
   }
  ],
- "valangheOra": "giovedì 31/12, ore 16:55",
+ "valangheOra": "giovedì 31/12, ore 17:56",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Giovedì 31 Dicembre 2026 alle 13:08",
@@ -1778,7 +1791,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "giovedì 31/12, ore 16:55",
+ "cfvdaOra": "giovedì 31/12, ore 17:56",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1847,7 +1860,7 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "giovedì 31/12, ore 14:23",
   "aggiornatoFonteIso": "2026-12-31T14:23+01:00",
-  "ultimaOraFonteIso": "2026-12-31T16:33+01:00",
+  "ultimaOraFonteIso": "2026-12-31T16:55+01:00",
   "letto": "giovedì 31/12, ore 15:58",
   "lettoIso": "2026-12-31T15:58+01:00",
   "vecchio": false,
@@ -1966,20 +1979,17 @@
    "lettoIso": "2026-12-31T15:58+01:00"
   },
   "serale": {
-   "aperti": 5,
-   "ora": "giovedì 31/12, ore 16:33",
-   "oraIso": "2026-12-31T16:33+01:00",
-   "letto": "giovedì 31/12, ore 16:55",
-   "lettoIso": "2026-12-31T16:55+01:00",
+   "aperti": 1,
+   "ora": "giovedì 31/12, ore 16:55",
+   "oraIso": "2026-12-31T16:55+01:00",
+   "letto": "giovedì 31/12, ore 17:56",
+   "lettoIso": "2026-12-31T17:56+01:00",
    "listaAperti": [
-    "A - BREUIL - PLAN MAISON",
-    "B - BREUIL - PLAN MAISON II",
-    "H - CAMPETTO",
-    "T - PLAN MAISON - LAGHI CIME BIANCHE",
-    "Valtournenche: D - Salette"
+    "T - PLAN MAISON - LAGHI CIME BIANCHE"
    ],
    "pisteChiuse": [
     "ALPE GIOMEIN2",
+    "GRANR-PREDEVE",
     "MURO EUROPA",
     "VENTINA CIELO",
     "BABY CRETAZ",
@@ -1994,6 +2004,9 @@
     "ROCCE NERE 1",
     "ROCCE NERE 2",
     "ROCCE BIANCHE",
+    "P.TORR-P.D.VEA",
+    "P VEAU-PIROV",
+    "PIROV-CERVI",
     "CRETAZ V - PLAN TORRETTE",
     "RACCORDO CIELO ALTO - BARDONEY",
     "VENTINA-COL C",
@@ -2005,7 +2018,9 @@
     "PLAN TORRETTE",
     "BONTADINI 2",
     "FORNET 2",
+    "PANCHERON - CERVINIA",
     "NERA CERVINO",
+    "PLAIN MAISON - PANCHERON",
     "VALLONE",
     "TEODULO-BONTADINI",
     "FORNET 1",
@@ -2043,11 +2058,12 @@
     "Valtournenche: 100 FONTAINE",
     "Valtournenche: ROISETTE",
     "Valtournenche: BECCA D'ARAN",
+    "Valtournenche: SALETTE",
     "Valtournenche: BARACON"
    ]
   }
  },
- "impiantiOra": "giovedì 31/12, ore 16:55",
+ "impiantiOra": "giovedì 31/12, ore 17:56",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
