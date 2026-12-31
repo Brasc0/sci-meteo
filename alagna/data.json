@@ -1,8 +1,8 @@
 {
- "aggiornato": "giovedì 31/12, ore 7:11",
- "aggiornatoIso": "2026-12-31T07:11:53+01:00",
+ "aggiornato": "giovedì 31/12, ore 8:42",
+ "aggiornatoIso": "2026-12-31T08:42:56+01:00",
  "aggiornatoCompleto": "giovedì 31/12, ore 7:11",
- "prossimo": "giovedì 31/12, ore 7:27",
+ "prossimo": "giovedì 31/12, ore 8:57",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 25 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: mercoledì 30/12, ore 17:00, letto giovedì 31/12, ore 7:11). Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato.",
+ "sintesi": "Impianti aperti 24 su 28, piste 39 su 63 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 8:00, letto giovedì 31/12, ore 8:42). Pericolo valanghe, grado massimo tra le zone vicine: giovedì 31 2 moderato.",
  "meteo": [
   {
    "giorno": "Giovedì 31",
@@ -1705,10 +1705,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 25,
+  "aperti": 24,
   "totale": 28,
   "piste": {
-   "aperte": 42,
+   "aperte": 39,
    "totale": 63
   },
   "listaAperti": [
@@ -1726,7 +1726,6 @@
    "Gressoney: GABIET-LAGO",
    "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
-   "Gressoney: GABIET-PASSO DEI SALATI",
    "Champoluc: CHAMPOLUC-CREST",
    "Champoluc: BETTAFORCA",
    "Champoluc: FONTANEY 1",
@@ -1741,6 +1740,7 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
+   "Gressoney: GABIET-PASSO DEI SALATI",
    "Gressoney: PASSO DEI SALATI-INDREN"
   ],
   "pisteChiuse": [
@@ -1772,14 +1772,18 @@
    "Gressoney: JOLANDA 1",
    "Champoluc: OSTAFA 2"
   ],
-  "pisteNd": [],
+  "pisteNd": [
+   "Gressoney: SALATI",
+   "Gressoney: SALATI VARIANTE",
+   "Gressoney: PASSO DEI SALATI"
+  ],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "mercoledì 30/12, ore 17:00",
-  "aggiornatoFonteIso": "2026-12-30T17:00+01:00",
-  "ultimaOraFonteIso": "2026-12-30T17:00+01:00",
-  "letto": "giovedì 31/12, ore 7:11",
-  "lettoIso": "2026-12-31T07:11+01:00",
+  "aggiornatoFonte": "giovedì 31/12, ore 8:00",
+  "aggiornatoFonteIso": "2026-12-31T08:00+01:00",
+  "ultimaOraFonteIso": "2026-12-31T08:00+01:00",
+  "letto": "giovedì 31/12, ore 8:42",
+  "lettoIso": "2026-12-31T08:42+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1794,10 +1798,10 @@
    },
    {
     "nome": "Gressoney",
-    "aperti": 10,
+    "aperti": 9,
     "totale": 11,
     "piste": {
-     "aperte": 19,
+     "aperte": 16,
      "totale": 26
     },
     "neveSuoloCm": 50
@@ -1815,11 +1819,11 @@
   ],
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
-   "data": "2026-12-30",
-   "aperti": 25,
+   "data": "2026-12-31",
+   "aperti": 24,
    "totale": 28,
    "piste": {
-    "aperte": 42,
+    "aperte": 39,
     "totale": 63
    },
    "listaAperti": [
@@ -1837,7 +1841,6 @@
     "Gressoney: GABIET-LAGO",
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
-    "Gressoney: GABIET-PASSO DEI SALATI",
     "Champoluc: CHAMPOLUC-CREST",
     "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
@@ -1852,6 +1855,7 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
+    "Gressoney: GABIET-PASSO DEI SALATI",
     "Gressoney: PASSO DEI SALATI-INDREN"
    ],
    "pisteChiuse": [
@@ -1883,7 +1887,11 @@
     "Gressoney: JOLANDA 1",
     "Champoluc: OSTAFA 2"
    ],
-   "pisteNd": [],
+   "pisteNd": [
+    "Gressoney: SALATI",
+    "Gressoney: SALATI VARIANTE",
+    "Gressoney: PASSO DEI SALATI"
+   ],
    "telecabinaAperta": null,
    "perArea": [
     {
@@ -1898,10 +1906,10 @@
     },
     {
      "nome": "Gressoney",
-     "aperti": 10,
+     "aperti": 9,
      "totale": 11,
      "piste": {
-      "aperte": 19,
+      "aperte": 16,
       "totale": 26
      },
      "neveSuoloCm": 50
@@ -1917,14 +1925,14 @@
      "neveSuoloCm": 35
     }
    ],
-   "aggiornatoFonte": "mercoledì 30/12, ore 8:40",
-   "aggiornatoFonteIso": "2026-12-30T08:40+01:00",
-   "letto": "mercoledì 30/12, ore 16:56",
-   "lettoIso": "2026-12-30T16:56+01:00"
+   "aggiornatoFonte": "giovedì 31/12, ore 8:00",
+   "aggiornatoFonteIso": "2026-12-31T08:00+01:00",
+   "letto": "giovedì 31/12, ore 8:42",
+   "lettoIso": "2026-12-31T08:42+01:00"
   },
   "serale": null
  },
- "impiantiOra": "giovedì 31/12, ore 7:11",
+ "impiantiOra": "giovedì 31/12, ore 8:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
