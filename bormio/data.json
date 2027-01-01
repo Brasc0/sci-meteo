@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 15:56",
- "aggiornatoIso": "2027-01-01T15:56:10+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 15:56",
- "prossimo": "venerdì 01/01, ore 16:12",
+ "aggiornato": "venerdì 01/01, ore 16:55",
+ "aggiornatoIso": "2027-01-01T16:55:32+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 16:55",
+ "prossimo": "venerdì 01/01, ore 17:12",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,7 +12,7 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti 10 su 12, piste 27 su 30 (bormioski.eu, letto il venerdì 01/01, ore 15:56, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
+ "sintesi": "Impianti aperti in giornata 10 su 12, piste 27 su 30 (bormioski.eu, letto il venerdì 01/01, ore 15:56, ora del dato non indicata dalla fonte). Chiusura serale segnata dalla fonte: venerdì 01/01, ore 16:55. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
@@ -443,7 +443,7 @@
   }
  ],
  "meteoOra": "venerdì 01/01, ore 15:56",
- "meteoErrore": null,
+ "meteoErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
@@ -874,7 +874,7 @@
   }
  ],
  "meteoEcmwfOra": "venerdì 01/01, ore 15:56",
- "meteoEcmwfErrore": null,
+ "meteoEcmwfErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
@@ -1244,12 +1244,12 @@
   }
  ],
  "meteoCh2Ora": "venerdì 01/01, ore 15:56",
- "meteoCh2Errore": null,
+ "meteoCh2Errore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 15:00 di oggi alle 6 di domani",
+   "finestra": "dalle 16:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -9,
@@ -1281,9 +1281,9 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 15,
-     "oreConDati": 3,
-     "oreAttese": 3,
+     "dalle": 16,
+     "oreConDati": 2,
+     "oreAttese": 2,
      "neveCm": 0.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 15:56",
+ "meteoYrOra": "venerdì 01/01, ore 16:55",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,7 +1690,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-25.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 15:56",
+ "valangheOra": "venerdì 01/01, ore 16:55",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
@@ -1767,9 +1767,31 @@
    "letto": "venerdì 01/01, ore 15:56",
    "lettoIso": "2027-01-01T15:56+01:00"
   },
-  "serale": null
+  "serale": {
+   "aperti": 9,
+   "ora": "venerdì 01/01, ore 16:55",
+   "oraIso": "2027-01-01T16:55+01:00",
+   "letto": "venerdì 01/01, ore 16:55",
+   "lettoIso": "2027-01-01T16:55+01:00",
+   "listaAperti": [
+    "Bormio - Bormio 2000 (cabinovia)",
+    "Bormio 2000 - Cima Bianca (funivia)",
+    "Pian dei Larici (seggiovia 3 posti)",
+    "Marmotta (tappeto)",
+    "Scoiattoli 1 (sciovia)",
+    "Scoiattoli 2 (sciovia)",
+    "Gipeto (tappeto)",
+    "Lepre Bianca (tappeto)",
+    "Ciuk - Laghetti (seggiovia 4 posti)"
+   ],
+   "pisteChiuse": [
+    "H Variante Praimont 2",
+    "K Muro Stella Alpina",
+    "M Betulle"
+   ]
+  }
  },
- "impiantiOra": "venerdì 01/01, ore 15:56",
+ "impiantiOra": "venerdì 01/01, ore 16:55",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"

@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 15:56",
- "aggiornatoIso": "2027-01-01T15:56:10+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 15:56",
- "prossimo": "venerdì 01/01, ore 16:12",
+ "aggiornato": "venerdì 01/01, ore 16:55",
+ "aggiornatoIso": "2027-01-01T16:55:32+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 16:55",
+ "prossimo": "venerdì 01/01, ore 17:12",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,7 +12,7 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto venerdì 01/01, ore 15:56). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
+ "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto venerdì 01/01, ore 16:55). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
@@ -443,7 +443,7 @@
   }
  ],
  "meteoOra": "venerdì 01/01, ore 15:56",
- "meteoErrore": null,
+ "meteoErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
@@ -874,7 +874,7 @@
   }
  ],
  "meteoEcmwfOra": "venerdì 01/01, ore 15:56",
- "meteoEcmwfErrore": null,
+ "meteoEcmwfErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
@@ -1244,17 +1244,17 @@
   }
  ],
  "meteoCh2Ora": "venerdì 01/01, ore 15:56",
- "meteoCh2Errore": null,
+ "meteoCh2Errore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 15:00 di oggi alle 6 di domani",
+   "finestra": "dalle 16:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -5,
    "max": -2,
-   "neveCm": 14.8,
+   "neveCm": 13.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
@@ -1281,10 +1281,10 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 15,
-     "oreConDati": 3,
-     "oreAttese": 3,
-     "neveCm": 7.3,
+     "dalle": 16,
+     "oreConDati": 2,
+     "oreAttese": 2,
+     "neveCm": 5.7,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 15:56",
+ "meteoYrOra": "venerdì 01/01, ore 16:55",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1692,7 +1692,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 15:56",
+ "valangheOra": "venerdì 01/01, ore 16:55",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 01 Gennaio 2027 alle 11:16",
@@ -1779,7 +1779,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 01/01, ore 15:56",
+ "cfvdaOra": "venerdì 01/01, ore 16:55",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1828,8 +1828,8 @@
   "aggiornatoFonte": "venerdì 01/01, ore 8:00",
   "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
   "ultimaOraFonteIso": "2027-01-01T08:00+01:00",
-  "letto": "venerdì 01/01, ore 15:56",
-  "lettoIso": "2027-01-01T15:56+01:00",
+  "letto": "venerdì 01/01, ore 16:55",
+  "lettoIso": "2027-01-01T16:55+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2027-01-01",
@@ -1876,12 +1876,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "venerdì 01/01, ore 8:00",
    "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
-   "letto": "venerdì 01/01, ore 15:56",
-   "lettoIso": "2027-01-01T15:56+01:00"
+   "letto": "venerdì 01/01, ore 16:55",
+   "lettoIso": "2027-01-01T16:55+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 15:56",
+ "impiantiOra": "venerdì 01/01, ore 16:55",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",

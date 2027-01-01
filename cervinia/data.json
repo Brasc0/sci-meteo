@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 15:56",
- "aggiornatoIso": "2027-01-01T15:56:10+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 15:56",
- "prossimo": "venerdì 01/01, ore 16:12",
+ "aggiornato": "venerdì 01/01, ore 16:55",
+ "aggiornatoIso": "2027-01-01T16:55:32+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 16:55",
+ "prossimo": "venerdì 01/01, ore 17:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,7 +12,7 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 19 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 13:58, letto venerdì 01/01, ore 15:56). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
+ "sintesi": "Impianti aperti in giornata 19 su 23, piste 50 su 73 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 13:58, letto venerdì 01/01, ore 15:56). Chiusura serale segnata dalla fonte: venerdì 01/01, ore 16:48. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
@@ -443,7 +443,7 @@
   }
  ],
  "meteoOra": "venerdì 01/01, ore 15:56",
- "meteoErrore": null,
+ "meteoErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
@@ -874,7 +874,7 @@
   }
  ],
  "meteoEcmwfOra": "venerdì 01/01, ore 15:56",
- "meteoEcmwfErrore": null,
+ "meteoEcmwfErrore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
@@ -1244,17 +1244,17 @@
   }
  ],
  "meteoCh2Ora": "venerdì 01/01, ore 15:56",
- "meteoCh2Errore": null,
+ "meteoCh2Errore": "Fonte non raggiungibile: mostro il dato precedente (venerdì 01/01, ore 15:56)",
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 15:00 di oggi alle 6 di domani",
+   "finestra": "dalle 16:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -12,
    "max": -9,
-   "neveCm": 13.6,
+   "neveCm": 11.9,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
@@ -1281,10 +1281,10 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 15,
-     "oreConDati": 3,
-     "oreAttese": 3,
-     "neveCm": 7.0,
+     "dalle": 16,
+     "oreConDati": 2,
+     "oreAttese": 2,
+     "neveCm": 5.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 15:56",
+ "meteoYrOra": "venerdì 01/01, ore 16:55",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1691,7 +1691,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 15:56",
+ "valangheOra": "venerdì 01/01, ore 16:55",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 01 Gennaio 2027 alle 11:16",
@@ -1778,7 +1778,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 01/01, ore 15:56",
+ "cfvdaOra": "venerdì 01/01, ore 16:55",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1846,7 +1846,7 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "venerdì 01/01, ore 13:58",
   "aggiornatoFonteIso": "2027-01-01T13:58+01:00",
-  "ultimaOraFonteIso": "2027-01-01T13:58+01:00",
+  "ultimaOraFonteIso": "2027-01-01T16:48+01:00",
   "letto": "venerdì 01/01, ore 15:56",
   "lettoIso": "2027-01-01T15:56+01:00",
   "vecchio": false,
@@ -1963,9 +1963,77 @@
    "letto": "venerdì 01/01, ore 15:56",
    "lettoIso": "2027-01-01T15:56+01:00"
   },
-  "serale": null
+  "serale": {
+   "aperti": 3,
+   "ora": "venerdì 01/01, ore 16:48",
+   "oraIso": "2027-01-01T16:48+01:00",
+   "letto": "venerdì 01/01, ore 16:55",
+   "lettoIso": "2027-01-01T16:55+01:00",
+   "listaAperti": [
+    "B - BREUIL - PLAN MAISON II",
+    "T - PLAN MAISON - LAGHI CIME BIANCHE",
+    "Valtournenche: G - Segg. DuCol"
+   ],
+   "pisteChiuse": [
+    "ALPE GIOMEIN2",
+    "MURO EUROPA",
+    "VENTINA CIELO",
+    "BABY CRETAZ",
+    "CIELO ALTO - CERVINIA (16)",
+    "CIELO ALTO - CERVINIA (16BI)",
+    "CIELO ALTO 1",
+    "CIELO ALTO 2",
+    "PANCHERON",
+    "PANCHERON 2",
+    "24 TER",
+    "ROCCE NERE 1",
+    "ROCCE NERE 2",
+    "ROCCE BIANCHE",
+    "CRETAZ V - PLAN TORRETTE",
+    "RACCORDO CIELO ALTO - BARDONEY",
+    "VENTINA-COL C",
+    "GRAN SOMETTA 1",
+    "GRAN SOMETTA 3",
+    "GRAN SOMETTA 2",
+    "GASPARD",
+    "PLAN TORRETTE",
+    "BONTADINI 2",
+    "FORNET 2",
+    "NERA CERVINO",
+    "VALLONE",
+    "TEODULO-BONTADINI",
+    "FORNET 1",
+    "PLAN MAIS.1",
+    "GRAN ROC",
+    "PLATEAU ROSA' - TEODULO",
+    "THEOD-PLAN M",
+    "VENTINA - CIME BIANCHE LAGHI",
+    "VENTINA GOIL",
+    "VENTINA BAR",
+    "SNOWPARK",
+    "VENTINA GHIAC",
+    "COPPA DEL MONDO",
+    "BABY VIELLE 1",
+    "BABY VIELLE 2",
+    "MORENE FURGG",
+    "Valtournenche: GRAN SOMETTA",
+    "Valtournenche: GRAN LAGO",
+    "Valtournenche: TUNNEL",
+    "Valtournenche: SIGARI",
+    "Valtournenche: GRAN COLLET",
+    "Valtournenche: PARCO GIOCHI",
+    "Valtournenche: CHATEAU",
+    "Valtournenche: TRECAR",
+    "Valtournenche: SKI CROSS",
+    "Valtournenche: CROTS",
+    "Valtournenche: CANESTRINI BIS",
+    "Valtournenche: ROISETTE",
+    "Valtournenche: BECCA D'ARAN",
+    "Valtournenche: BARACON"
+   ]
+  }
  },
- "impiantiOra": "venerdì 01/01, ore 15:56",
+ "impiantiOra": "venerdì 01/01, ore 16:55",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
