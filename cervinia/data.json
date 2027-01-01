@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 12:50",
- "aggiornatoIso": "2027-01-01T12:50:16+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 12:50",
- "prossimo": "venerdì 01/01, ore 13:12",
+ "aggiornato": "venerdì 01/01, ore 14:00",
+ "aggiornatoIso": "2027-01-01T14:00:26+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 14:00",
+ "prossimo": "venerdì 01/01, ore 14:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,23 +12,23 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 22 su 23, piste 52 su 73 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 11:18, letto venerdì 01/01, ore 12:50). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
+ "sintesi": "Impianti aperti 21 su 23, piste 52 su 73 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 11:18, letto venerdì 01/01, ore 14:00). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 85,
+   "codice": 73,
    "min": -10,
    "max": -8,
-   "neveCm": 14.5,
+   "neveCm": 14.4,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1800-1900 m",
-   "zeroOre": "12-18",
-   "raffiche": 33,
+   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
+   "zero": "1800 m",
+   "zeroOre": "14-18",
+   "raffiche": 32,
    "tendenza": false,
    "fasce": [
     {
@@ -48,11 +48,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 7.6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 7.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -66,12 +66,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 6.9,
+     "neveCm": 7.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
      "tMedia": -8,
-     "codice": 85
+     "codice": 73
     }
    ]
   },
@@ -82,7 +82,7 @@
    "oggiDaAdesso": false,
    "codice": 85,
    "min": -14,
-   "max": -7,
+   "max": -6,
    "neveCm": 1.1,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -103,8 +103,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 55,
-     "tMedia": -8,
-     "codice": 71
+     "tMedia": -7,
+     "codice": 3
     },
     {
      "nome": "Pomeriggio",
@@ -442,18 +442,18 @@
    ]
   }
  ],
- "meteoOra": "venerdì 01/01, ore 12:50",
+ "meteoOra": "venerdì 01/01, ore 14:00",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -10,
    "max": -8,
-   "neveCm": 13.1,
+   "neveCm": 12.5,
    "neveTracce": false,
    "pioggiaMm": 0.5,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
@@ -479,11 +479,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 8.0,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 7.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 01/01, ore 12:50",
+ "meteoEcmwfOra": "venerdì 01/01, ore 14:00",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -10,
    "max": -7,
-   "neveCm": 15.7,
+   "neveCm": 15.0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
    "zero": "1800-1900 m",
-   "zeroOre": "12-18",
+   "zeroOre": "14-18",
    "raffiche": 44,
    "tendenza": false,
    "fasce": [
@@ -910,11 +910,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 9.5,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 8.8,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 01/01, ore 12:50",
+ "meteoCh2Ora": "venerdì 01/01, ore 14:00",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -12,
    "max": -9,
-   "neveCm": 14.9,
+   "neveCm": 14.0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
@@ -1280,11 +1280,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 9.7,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 8.8,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 12:50",
+ "meteoYrOra": "venerdì 01/01, ore 14:00",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1691,7 +1691,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-23.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 12:50",
+ "valangheOra": "venerdì 01/01, ore 14:00",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 01 Gennaio 2027 alle 11:16",
@@ -1778,11 +1778,11 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "venerdì 01/01, ore 12:50",
+ "cfvdaOra": "venerdì 01/01, ore 14:00",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 22,
+  "aperti": 21,
   "totale": 23,
   "piste": {
    "aperte": 52,
@@ -1803,7 +1803,6 @@
    "T - PLAN MAISON - LAGHI CIME BIANCHE",
    "T-CAMPETTO - TAPPETO CAMPETTO",
    "Z - LAGO GOILLET",
-   "Valtournenche: B - Buffalo",
    "Valtournenche: C - Segg. Becca d'Aran",
    "Valtournenche: D - Desert",
    "Valtournenche: D - Salette",
@@ -1813,7 +1812,8 @@
    "Valtournenche: H - SG h GRAN SOMETTA"
   ],
   "listaChiusi": [
-   "G - CIELO ALTO"
+   "G - CIELO ALTO",
+   "Valtournenche: B - Buffalo"
   ],
   "pisteChiuse": [
    "MURO EUROPA",
@@ -1844,9 +1844,9 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": "venerdì 01/01, ore 11:18",
   "aggiornatoFonteIso": "2027-01-01T11:18+01:00",
-  "ultimaOraFonteIso": "2027-01-01T11:18+01:00",
-  "letto": "venerdì 01/01, ore 12:50",
-  "lettoIso": "2027-01-01T12:50+01:00",
+  "ultimaOraFonteIso": "2027-01-01T13:58+01:00",
+  "letto": "venerdì 01/01, ore 14:00",
+  "lettoIso": "2027-01-01T14:00+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1861,7 +1861,7 @@
    },
    {
     "nome": "Valtournenche",
-    "aperti": 8,
+    "aperti": 7,
     "totale": 8,
     "piste": {
      "aperte": 15,
@@ -1873,7 +1873,7 @@
   "neveSuoloTesto": "Breuil-Cervinia 70 cm, Valtournenche 15 cm",
   "giornata": {
    "data": "2027-01-01",
-   "aperti": 22,
+   "aperti": 21,
    "totale": 23,
    "piste": {
     "aperte": 52,
@@ -1894,7 +1894,6 @@
     "T - PLAN MAISON - LAGHI CIME BIANCHE",
     "T-CAMPETTO - TAPPETO CAMPETTO",
     "Z - LAGO GOILLET",
-    "Valtournenche: B - Buffalo",
     "Valtournenche: C - Segg. Becca d'Aran",
     "Valtournenche: D - Desert",
     "Valtournenche: D - Salette",
@@ -1904,7 +1903,8 @@
     "Valtournenche: H - SG h GRAN SOMETTA"
    ],
    "listaChiusi": [
-    "G - CIELO ALTO"
+    "G - CIELO ALTO",
+    "Valtournenche: B - Buffalo"
    ],
    "pisteChiuse": [
     "MURO EUROPA",
@@ -1945,7 +1945,7 @@
     },
     {
      "nome": "Valtournenche",
-     "aperti": 8,
+     "aperti": 7,
      "totale": 8,
      "piste": {
       "aperte": 15,
@@ -1956,12 +1956,12 @@
    ],
    "aggiornatoFonte": "venerdì 01/01, ore 11:18",
    "aggiornatoFonteIso": "2027-01-01T11:18+01:00",
-   "letto": "venerdì 01/01, ore 12:50",
-   "lettoIso": "2027-01-01T12:50+01:00"
+   "letto": "venerdì 01/01, ore 14:00",
+   "lettoIso": "2027-01-01T14:00+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 12:50",
+ "impiantiOra": "venerdì 01/01, ore 14:00",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",

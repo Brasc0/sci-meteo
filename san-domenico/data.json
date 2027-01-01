@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 12:50",
- "aggiornatoIso": "2027-01-01T12:50:16+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 12:50",
- "prossimo": "venerdì 01/01, ore 13:12",
+ "aggiornato": "venerdì 01/01, ore 14:00",
+ "aggiornatoIso": "2027-01-01T14:00:26+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 14:00",
+ "prossimo": "venerdì 01/01, ore 14:12",
  "impianto": {
   "id": "san-domenico",
   "nome": "San Domenico",
@@ -12,23 +12,23 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di San Domenico"
  },
- "sintesi": "Impianti aperti 6 su 6, piste 11 su 18 (san-domenico.com, letto il venerdì 01/01, ore 12:50, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
+ "sintesi": "Impianti aperti 6 su 6, piste 11 su 18 (san-domenico.com, letto il venerdì 01/01, ore 14:00, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 86,
+   "codice": 85,
    "min": -7,
-   "max": -5,
-   "neveCm": 12.1,
+   "max": -4,
+   "neveCm": 10.8,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve forti",
+   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1400 m",
-   "zeroOre": "12-18",
-   "raffiche": 90,
+   "zeroOre": "14-18",
+   "raffiche": 64,
    "tendenza": false,
    "fasce": [
     {
@@ -48,11 +48,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 3.1,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 2.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -66,12 +66,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 9.0,
+     "neveCm": 8.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
      "tMedia": -6,
-     "codice": 86
+     "codice": 85
     }
    ]
   },
@@ -87,7 +87,7 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio. Fenomeno più intenso: rovesci di neve forti",
-   "zero": "1500-1700 m",
+   "zero": "1500-1600 m",
    "zeroOre": "6-18",
    "raffiche": 102,
    "tendenza": false,
@@ -104,7 +104,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 18,
      "tMedia": -4,
-     "codice": 3
+     "codice": 71
     },
     {
      "nome": "Pomeriggio",
@@ -442,18 +442,18 @@
    ]
   }
  ],
- "meteoOra": "venerdì 01/01, ore 12:50",
+ "meteoOra": "venerdì 01/01, ore 14:00",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -11,
-   "max": -6,
-   "neveCm": 13.9,
+   "max": -7,
+   "neveCm": 13.7,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
@@ -479,15 +479,15 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 5.5,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 5.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
-     "tMedia": -8,
+     "tMedia": -9,
      "codice": 75
     },
     {
@@ -873,13 +873,13 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 01/01, ore 12:50",
+ "meteoEcmwfOra": "venerdì 01/01, ore 14:00",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -7,
@@ -889,7 +889,7 @@
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve forte",
    "zero": "1400-1500 m",
-   "zeroOre": "12-18",
+   "zeroOre": "14-18",
    "raffiche": 59,
    "tendenza": false,
    "fasce": [
@@ -910,10 +910,10 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
      "neveCm": 3.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 01/01, ore 12:50",
+ "meteoCh2Ora": "venerdì 01/01, ore 14:00",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 12:00 di oggi alle 6 di domani",
+   "finestra": "dalle 14:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -10,
-   "max": -6,
-   "neveCm": 13.6,
+   "max": -7,
+   "neveCm": 13.4,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
@@ -1280,11 +1280,11 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 5.5,
+     "stato": "parziale",
+     "dalle": 14,
+     "oreConDati": 4,
+     "oreAttese": 4,
+     "neveCm": 5.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 12:50",
+ "meteoYrOra": "venerdì 01/01, ore 14:00",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1690,7 +1690,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-01/2027-01-01-IT-21.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 12:50",
+ "valangheOra": "venerdì 01/01, ore 14:00",
  "valangheErrore": null,
  "impianti": {
   "fonte": "san-domenico.com",
@@ -1724,8 +1724,8 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "venerdì 01/01, ore 12:50",
-  "lettoIso": "2027-01-01T12:50+01:00",
+  "letto": "venerdì 01/01, ore 14:00",
+  "lettoIso": "2027-01-01T14:00+01:00",
   "vecchio": false,
   "giornata": {
    "data": "2027-01-01",
@@ -1758,12 +1758,12 @@
    "telecabinaAperta": null,
    "aggiornatoFonte": null,
    "aggiornatoFonteIso": null,
-   "letto": "venerdì 01/01, ore 12:50",
-   "lettoIso": "2027-01-01T12:50+01:00"
+   "letto": "venerdì 01/01, ore 14:00",
+   "lettoIso": "2027-01-01T14:00+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 12:50",
+ "impiantiOra": "venerdì 01/01, ore 14:00",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Lepontine Nord"
