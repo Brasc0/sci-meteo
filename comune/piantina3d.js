@@ -826,7 +826,7 @@ async function creaVista(dlg, dir) {
         L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (tracciato non trovato)'));
         righeM.forEach(u => { const pl = pillola('', srcM(u), true, !!imp && imp.pisteRiservate.has(String(u.chiave || u.nome))); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, srcM(u) === 'chiusa')); });
       }
-      if (!L.children.length) L.append(el('p', 'p3d-vuoto', `Nessuna pista aperta ${quando()}.`));
+      if (!L.children.length) L.append(el('p', 'p3d-vuoto', imp && !imp.pisteNote ? `${imp.fonte} non dice quali piste sono aperte.` : `Nessuna pista aperta ${quando()}.`));
     } else if (scheda === 'r') {
       L.append(el('div', 'p3d-grp', 'Rifugi, bar e ristoranti'));
       det.rifugi.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'it')).forEach(r => L.append(voce(r.tipo[0], '#b4530f', r.nome, `${r.tipo} · ${mt(r.y)}`, null, () => seleziona({ k: 'r', o: r }, true))));
