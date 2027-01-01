@@ -1,5 +1,5 @@
 """terreno.json e scena.json della piantina 3D per i comprensori diversi da Pila (a mano, NON nel workflow; Pila: piantina3d.py).
-Uso: python3 strumenti/scena3d.py CARTELLA_OSM cervinia|alagna|bormio|san-domenico ...
+Uso: python3 strumenti/scena3d.py CARTELLA_OSM cervinia|alagna|bormio|san-domenico|livigno ...
 CARTELLA_OSM = mappe/altri-comprensori del progetto (osm/*.json da api.openstreetmap.org, ODbL; elenchi piste ufficiali sl-*.json e uff-*.json).
 Rilievo: AWS Terrain Tiles (Terrarium, z14). Coordinate in metri dal centro del riquadro: x est, z sud."""
 import base64, json, math, os, re, sys, unicodedata
@@ -10,7 +10,7 @@ COL = {'blue': 'blu', 'red': 'rossa', 'black': 'nera', 'novice': 'blu', 'easy': 
 TIPO = {'gondola': 'telecabina', 'chair_lift': 'seggiovia', 'cable_car': 'funivia', 'magic_carpet': 'tapis roulant', 'platter': 'sciovia', 't-bar': 'sciovia', 'drag_lift': 'sciovia'}
 CR = ("Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo: AWS Terrain Tiles (Copernicus EU-DEM e altre fonti pubbliche)")
 
-STATO = {'cervinia': 'Stato Skilife, orari cervinia.it', 'alagna': 'Stato Skilife, orari Monterosa Ski', 'bormio': 'Stato e orari bormioski.eu', 'san-domenico': 'Stato e orari san-domenico.com'}
+STATO = {'cervinia': 'Stato Skilife, orari cervinia.it', 'alagna': 'Stato Skilife, orari Monterosa Ski', 'bormio': 'Stato e orari bormioski.eu', 'san-domenico': 'Stato e orari san-domenico.com', 'livigno': 'Stato e orari skipasslivigno.com'}
 
 # impianti: (nome mostrato, nome in data.json o None se la fonte non lo dà, vie OSM)
 AREE = {
@@ -38,7 +38,20 @@ AREE = {
  'san-domenico': dict(titolo='SAN DOMENICO 3D', nome='San Domenico', riq=(46.235, 46.290, 8.155, 8.250), cella=30, osm=['sandomenico2'], uff=['uff-san-domenico'], zona=(46.245, 8.180, 46.277, 8.228),
   vista=[-900, 2300, 4300], alza=1850, luoghi=[('San Domenico', 46.2495, 8.1882), ('Alpe Ciamporino', 46.2605, 8.1942), ('Dosso', 46.2626, 8.2178), ('Bondolero', 46.2721, 8.2169)],
   impianti=[('San Domenico - Alpe Ciamporino', 'San Domenico – Alpe Ciamporino', [299978772]), ('Ciamporino', 'Ciamporino', [299978768]), ('Ciamporino - Dosso', 'Ciamporino – Dosso', [299978770]), ('Bondolero', 'Bondolero', [299978771]), ('Tappeto 1', 'Tappeto 1', [299978769]), ('Tappeto 2', 'Tappeto 2', [912728655])]),
+ 'livigno': dict(titolo='LIVIGNO 3D', nome='Livigno', riq=(46.488, 46.566, 10.055, 10.190), cella=40, osm=['livigno2'], uff=['uff-livigno'], zona=(46.505, 10.068, 46.552, 10.178),
+  vista=[-200, 3700, -6700], alza=2050, luoghi=[('Livigno', 46.5385, 10.1375), ('Carosello 3000', 46.5169, 10.0880), ('Blesaccia', 46.5264, 10.0907), ('Costaccia', 46.5430, 10.1176), ('Mottolino', 46.5281, 10.1627), ('Monte Sponda', 46.5171, 10.1597), ('Monte della Neve', 46.5104, 10.1518), ('Trepalle', 46.5290, 10.1735), ("Passo d'Eira", 46.5383, 10.1660), ('Lago di Livigno', 46.5620, 10.1480)],
+  impianti=[('Teola Pianoni Bassi (1)', '1 Seggiovia Teola Pianoni bassi', [37802253]), ('Planon (2)', '2 Sciovia Planon', [761337677]), ('Mottolino (3)', '3 Telecabina Mottolino', [60168114]), ('Valfin Monte Neve (4)', '4 Seggiovia Valfin Monte Neve', [37802255]),
+   ('Monte Sponda (5)', '5 Seggiovia Monte Sponda', [37802256]), ('Easy Lift (6)', '6 Sciovia Easy Lift', [659562739]), ('Yepi Lift (7)', '7 Seggiovia Yepi Lift', [659562736]), ('Trepalle (8)', '8 Seggiovia Trepalle', [37802254]),
+   ('Palipert (9)', '9 Sciovia Palipert', [322940749]), ('Amerikan (10)', '10 Sciovia Amerikan', [322940834]), ('Carosello 3000 I (11)', '11 Telecabina Carosello 3000 I', [531902028]), ('Carosello 3000 II (12)', '12 Telecabina Carosello 3000 II', [531902030]),
+   ('Baby Lac Salin (13)', '13 Seggiovia Baby Lac Salin', [49764844]), ('Federia (14)', '14 Seggiovia Federia', [37991374]), ('Blesaccia I (15)', '15 Seggiovia Blesaccia I', [37991376]), ('Altavista (16)', '16 Seggiovia Altavista', [37991377]),
+   ('San Rocco (17a)', '17a Seggiovia San Rocco', [204017643]), ('San Rocco (17b)', '17b Sciovia San Rocco', [204017644]), ('Doss 18 (18)', '18 Sciovia Doss 18', [49766786]), ('Fontane Vetta (19)', '19 Seggiovia Fontane Vetta', [37991704]),
+   ('Ski School Area (20)', '20 Sciovia Ski School Area', [322942777]), ('Del Sole (21)', '21 Sciovia Del Sole', [322942778]), ('Pian della Volpe (22)', '22 Sciovia Pian Della Volpe', [322942779]), ('Campo Scuola (23)', '23 Seggiovia Campo Scuola', [204017645]),
+   ('Mini Lift Scuola (24)', '24 Sciovia Mini Lift Scuola', [204017647]), ('Livigno Centro - Tagliede (25)', '25 Telecabina Livigno Centro Tagliede', [37991706]), ('Olympic Park (26)', '26 Seggiovia Olympic Park', 'olympic'), ('Tagliede - Costaccia (27)', '27 Telecabina Tagliede Costaccia', [49766985]),
+   ('Valandrea - Vetta (28)', '28 Seggiovia Valandrea Vetta', [37991703]), ('Botarel (29a)', '29a Seggiovia Botarel', [204017649]), ('Valandrea (29b)', '29b Sciovia Valandrea', [204017648]), ('Cassana (30)', '30 Telecabina Cassana', [204017650]),
+   ('Tappeto Carosello 3000', None, [1502771408]), ("Tappeto Passo d'Eira", None, [761337672]), ('Tappeto Cassana', None, [761566112]), ('Tappeto Tagliede', None, [1360455738]), ('Tappeto Campo Scuola', None, [1364682504]), ('Tappeto Valandrea', None, [1365958914])]),
 }
+# Seggiovia 26 (nuova, non su OpenStreetMap): posizione STIMATA con i dati ufficiali (arrivo 2015 m, 648 m in orizzontale, partenza accanto alla telecabina 3 sulla cartina 2026-27).
+OLYMPIC = [(46.5385, 10.1428), (46.5372, 10.1512)]
 # Valtournenche: nome su OpenStreetMap -> nome su Skilife, abbinati per numero e nome ("Rientro 1" solo per numero).
 # "Gran Pista di Valtournenche" non è nell'elenco di Skilife e resta senza stato.
 CHIAVI_VT = {
@@ -68,6 +81,10 @@ VT_INCERTE = {'VT 7 Rientro 1'}
 VT_NON_DISEGNATE = [('VT 18', 'Parco Giochi (Valtournenche)', 'PARCO GIOCHI'), ('VT 20', 'Ski Cross (Valtournenche)', 'SKI CROSS')]
 # Impianto per salire dove la vicinanza delle stazioni non basta o sbaglia (scelto guardando tracciati e quote).
 SALITE = {
+ 'livigno': {'Nera': 'Valfin Monte Neve (4)', 'Scoiattolo': 'Valfin Monte Neve (4)', 'Autostrada': 'Valfin Monte Neve (4)', 'Ski Wegg': 'Valfin Monte Neve (4)', 'OSM 20 Delle Cime': 'Valfin Monte Neve (4)', 'OSM 24 Paradisin': 'Valfin Monte Neve (4)', 'OSM 25 Planon': 'Valfin Monte Neve (4)', 'OSM 26 Giorgio Rocca': 'Teola Pianoni Bassi (1)', 'OSM 2 Pemonte 2': 'Mottolino (3)',
+  'Mottolino I': 'Mottolino (3)', 'Degli amanti': 'Mottolino (3)', 'Ermellini': 'Yepi Lift (7)', 'Passo Eira II': 'Yepi Lift (7)', 'Marmotta': 'Monte Sponda (5)', 'Pernice': 'Monte Sponda (5)', 'Rondinella': 'Monte Sponda (5)', 'Sponda FIS': 'Monte Sponda (5)', 'Sponda': 'Trepalle (8)', 'Trepalle II': 'Trepalle (8)',
+  'Blesaccia II': 'Altavista (16)', 'Canalino': 'Altavista (16)', 'Diagonale': 'Altavista (16)', 'Zuelli': 'Altavista (16)', 'Femminile': 'Altavista (16)', 'Centrale': 'Carosello 3000 II (12)', 'Polvere': 'Carosello 3000 II (12)', 'Gessi': 'Federia (14)', 'K.L.': 'Federia (14)', 'Rin': 'Fontane Vetta (19)', 'Bellavista': 'Valandrea - Vetta (28)',
+  'Larice - FIS': 'Tagliede - Costaccia (27)', 'Natale': 'Tagliede - Costaccia (27)', 'Zeta': 'Livigno Centro - Tagliede (25)', 'Valandrea': 'Botarel (29a)', 'Cassana': 'Cassana (30)', 'Cunabella': 'Valandrea - Vetta (28)'},
  'cervinia': {'7': 'Laghi Cime Bianche - Plateau Rosa (F)', '7BIS': 'Laghi Cime Bianche - Plateau Rosa (F)', '35': 'Laghi Cime Bianche - Plateau Rosa (F)', '5A': 'Breuil - Plan Maison (A)', '36': 'Lago Goillet (Z)', '37': 'Lago Goillet (Z)', '38': 'Lago Goillet (Z)', '39': 'Lago Goillet (Z)', 'VT 1 Reine Bianche': 'Bec Carré (Valtournenche)', 'VT 16 Gran Collet': 'Bec Carré (Valtournenche)', 'VT 1b Trecar': 'Bec Carré (Valtournenche)', 'VT 6 Canalino': 'Bec Carré (Valtournenche)'},
  'alagna': {'C7': 'Lago Ciarcerio - Belvedere', 'C8': 'Lago Ciarcerio - Belvedere', 'G3b': 'Punta Jolanda', 'G6': 'Stafal - Gabiet', 'C19': 'Champoluc - Crest', 'V14': 'Alagna - Pianalunga', 'V3': 'Pianalunga - Cimalegna - Salati'},
  'bormio': {'A3': 'Bormio - Bormio 2000', 'A4': 'Bormio - Bormio 2000', 'W': 'Bormio - Bormio 2000', 'V': 'Bormio - Bormio 2000', 'OSM S5 Skiweg Bormio': 'Bormio - Bormio 2000'},
@@ -105,7 +122,7 @@ for ID in sys.argv[2:]:
         pre = {'sl-alagna': 'Alagna: ', 'sl-gressoney': 'Gressoney: ', 'sl-champoluc': 'Champoluc: '}.get(f, '')
         for k, v in carica(f).items():
             if k == 'Skia' or k == 'SB' and not v[1]: continue
-            UFF[k] = {'n': k, 'nome': v[0] if ID in ('bormio', 'san-domenico') else bello(v[0]), 'colore': COL.get(v[1], 'raccordo'), 'chiave': (k + ' ' + v[0]) if ID == 'bormio' else pre + v[0]}
+            UFF[k] = {'n': k, 'nome': v[0] if ID in ('bormio', 'san-domenico', 'livigno') else bello(v[0]), 'colore': COL.get(v[1], 'raccordo'), 'chiave': (k + ' ' + v[0]) if ID == 'bormio' else pre + v[0]}
     if ID == 'alagna': UFF['G3b'] = {'n': 'G3b', 'sigla': 'G3', 'nome': 'Jolanda parte bassa', 'colore': 'rossa', 'chiave': 'Gressoney: JOLANDA parte bassa'}
     if ID == 'cervinia':
         # 16 e 16BI hanno lo stesso nome: aggiorna.py aggiunge il numero, qui serve la stessa chiave
@@ -115,6 +132,8 @@ for ID in sys.argv[2:]:
         for n, nome, ch in VT_NON_DISEGNATE: UFF[n] = {'n': n, 'sigla': n[3:], 'nome': nome, 'colore': 'raccordo', 'chiave': 'Valtournenche: ' + ch}
     if ID == 'san-domenico':
         for u in UFF.values(): u['sigla'] = ''
+    if ID == 'livigno':  # terzo campo = numero di mottolino.com, dove c'è
+        for k, v in carica('uff-livigno').items(): UFF[k]['sigla'] = v[2]
     CFG = carica('cfg-' + ID); regole = CFG.get('assegna')
     confine = [(s[i], s[i + 1]) for s in (carica('osm/border-cervinia') if ID == 'cervinia' else []) for i in range(len(s) - 1)]
     def italia(la, lo):
@@ -124,7 +143,7 @@ for ID in sys.argv[2:]:
         """Numero dell'elenco ufficiale, o None se non riconoscibile con sicurezza."""
         if regole:
             for r in regole:
-                if (r.get('ref') is None or r['ref'] == ref) and (r.get('nome') is None or re.search(r['nome'], nome, re.I)): return r['uff'][0]
+                if (r.get('id') is None or r['id'] == w['id']) and (r.get('ref') is None or r['ref'] == ref) and (r.get('nome') is None or re.search(r['nome'], nome, re.I)): return r['uff'][0]
             return None
         if ID == 'alagna':
             if ref == 'G3' and w['id'] == 33202040: return 'G3b'
@@ -162,6 +181,8 @@ for ID in sys.argv[2:]:
         if len(q) < 2: continue
         la, lo = sum(p['lat'] for p in q) / len(q), sum(p['lon'] for p in q) / len(q); b = CFG['bbox']
         nome = (t.get('piste:name') or t.get('name') or '').strip(); ref = (t.get('piste:ref') or t.get('ref') or '').strip()
+        nome = CFG.get('nomi', {}).get(nome, nome)
+        if w['id'] in CFG.get('senza_nome', []): nome = ref = ''  # nome OSM dubbio: resta solo il tracciato
         if not (b[0] <= la <= b[2] and b[1] <= lo <= b[3]) or not italia(la, lo) or re.search('bikepark|progetto|stillgelegt|Matterhorn|Grenz|Furggsattel|Theodulgl|Gandegg', nome, re.I) or (ID == 'cervinia' and re.match(r'(7[1-9]|8\d)', ref)): continue
         if w['id'] in tolte: continue
         parti = [dens([xz(p['lat'], p['lon']) for p in t_]) for t_ in resti(w, q)]
@@ -205,13 +226,15 @@ for ID in sys.argv[2:]:
         if vie == 'funicolare':
             q = {n['id']: n for (ty, _), w in EL.items() if ty == 'way' and w.get('tags', {}).get('railway') == 'funicular' for n in punti(w)}
             q = sorted(q.values(), key=lambda n: n['lon']); t = {}; tipo = 'funicolare'
+        elif vie == 'olympic':
+            q = [{'lat': a, 'lon': b} for a, b in OLYMPIC]; t = {'aerialway:occupancy': '4'}; tipo = 'seggiovia'
         else:
             w = EL['way', vie[0]]; t = w['tags']; q = punti(w); tipo = TIPO[t['aerialway']]
             for v in vie[1:]:
                 r = punti(EL['way', v]); q = (r[::-1] + q[1:]) if r[0]['id'] == q[0]['id'] else (q + r[1:])
         c = [xz(p['lat'], p['lon']) for p in q]
         if alt(*c[0]) > alt(*c[-1]): c.reverse()
-        if tipo in ('sciovia', 'funicolare'): c = dens(c, 60.0 if tipo == 'sciovia' else 25.0)  # sostegni non sempre su OSM
+        if tipo in ('sciovia', 'funicolare') or vie == 'olympic': c = dens(c, 25.0 if tipo == 'funicolare' else 60.0)  # sostegni non sempre su OSM
         occ = t.get('aerialway:occupancy', '')
         imp.append({'nome': nome, 'chiave': chiave, 'osm': t.get('name'), 'tipo': tipo, 'posti': int(occ) if occ.isdigit() else None, 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
     a, b = xz(A['zona'][2], A['zona'][1]), xz(A['zona'][0], A['zona'][3])
@@ -223,9 +246,12 @@ for ID in sys.argv[2:]:
     vecchia = OUT + '/scena.json'
     if os.path.exists(vecchia):  # zonaSci e attribuzione della foto li decide ortofoto.py
         v = json.load(open(vecchia)); scena['terreno']['zonaSci'] = v['terreno']['zonaSci']; scena['sito']['foto'] = v['sito'].get('foto')
+    elif os.path.exists(OUT + '/foto.json'):  # prima volta: dalla foto di base3d.py
+        v = json.load(open(OUT + '/foto.json')); scena['terreno']['zonaSci'] = v['zonaSci']; scena['sito']['foto'] = ' · '.join(v['crediti'])
     json.dump(scena, open(vecchia, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'== {ID}: griglia {nx}x{nz}, quote {H.min():.0f}-{H.max():.0f}, {len(piste)} tratti, disegnate {len(visti)}/{len(UFF)}, senza stato {len({p["n"] for p in piste if p["n"] and not p.get("chiave")})}, impianti {len(imp)}')
     print('   mancano:', sorted(set(UFF) - visti))
+    if not os.path.exists(ID + '/data.json'): print('   data.json non c\'è ancora: chiavi non controllate'); continue
     D = json.load(open(ID + '/data.json'))['impianti']; nomi = set(D['listaAperti'] + D['listaChiusi'])
     print('   impianti della fonte non disegnati:', sorted(nomi - {i['chiave'] for i in imp}), '| chiavi sconosciute:', sorted({i['chiave'] for i in imp if i['chiave']} - nomi))
     print('   piste chiuse non in elenco:', sorted(set(D['pisteChiuse']) - {u['chiave'] for u in UFF.values()}))

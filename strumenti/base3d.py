@@ -218,7 +218,7 @@ def dettagli():
         if t.get('building', 'no') != 'no': ed += [('w%d' % m['ref'], poligono(vie[m['ref']][0]), t) for m in mem if m['type'] == 'way' and m['role'] != 'inner' and m['ref'] in vie]
     ed = [(i, p, t) for i, p, t in ed if p is not None and dentro(p.centroid.x, p.centroid.y)]
     rif, usati, avvisi = [], set(), []
-    for nome, tipo, oid, pag in C['locali']:
+    for nome, tipo, oid, pag, *ore in C['locali']:
         n = int(oid[1:])
         if oid[0] == 'n': P = Point(nodi[n][:2])
         else: P = poligono(vie[n][0]).representative_point()
@@ -226,7 +226,7 @@ def dettagli():
         if d < 25:
             Q = P if d == 0 and oid[0] == 'n' and ed[k][1].area > 600 else (ed[k][1].representative_point() if k not in usati else nearest_points(ed[k][1], P)[0]); usati.add(k)
         else: Q = P; avvisi.append(f'{nome}: nessun edificio OSM entro 25 m ({d:.0f})')
-        rif.append({'nome': nome, 'tipo': tipo, 'x': round(Q.x, 1), 'z': round(Q.y, 1), 'orari': None, 'pagina': C['pagina'] if pag == 1 else pag, 'confermato': bool(pag)})
+        rif.append({'nome': nome, 'tipo': tipo, 'x': round(Q.x, 1), 'z': round(Q.y, 1), 'orari': ore[0] if ore else None, **({'fonteOrari': C['fonteOrari']} if ore else {}), 'pagina': C['pagina'] if pag == 1 else pag, 'confermato': bool(pag)})
     R = C.get('raggioEdifici', 300); edifici, veri = [], 0
     for k, (i, p, t) in enumerate(ed):
         if k not in usati:
@@ -251,7 +251,7 @@ def dettagli():
             p = poligono(r)
             if p and p.area > 150 and dentro(p.centroid.x, p.centroid.y) and p.distance(reti) < R: park.append({'nome': t.get('name'), 'p': anello(p)})
     cann = sorted([round(x, 1), round(z, 1)] for x, z, t in nodi.values() if t.get('man_made') == 'snow_cannon' and dentro(x, z))
-    json.dump({'fonte': 'OpenStreetMap contributors (ODbL); tetti: ortofoto (vedi foto.json)', 'data': C.get('data', '2026-12-22'), 'fonteOrari': None, 'rifugi': rif, 'laghi': laghi, 'edifici': edifici, 'parcheggi': park, 'cannoni': cann},
+    json.dump({'fonte': 'OpenStreetMap contributors (ODbL); tetti: ortofoto (vedi foto.json)', 'data': C.get('data', '2026-12-22'), 'fonteOrari': C.get('fonteOrari'), 'rifugi': rif, 'laghi': laghi, 'edifici': edifici, 'parcheggi': park, 'cannoni': cann},
               open(OUT + '/dettagli.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print('rifugi', len(rif), 'laghi', len(laghi), 'edifici', len(edifici), 'altezza da OSM', veri, 'parcheggi', len(park), 'cannoni', len(cann), os.path.getsize(OUT + '/dettagli.json'), 'byte', avvisi)
 
