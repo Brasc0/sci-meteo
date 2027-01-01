@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 17:54",
- "aggiornatoIso": "2027-01-01T17:54:11+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 17:54",
- "prossimo": "venerdì 01/01, ore 18:12",
+ "aggiornato": "venerdì 01/01, ore 18:42",
+ "aggiornatoIso": "2027-01-01T18:42:38+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 18:42",
+ "prossimo": "venerdì 01/01, ore 20:27",
  "impianto": {
   "id": "bormio",
   "nome": "Bormio",
@@ -12,23 +12,23 @@
   "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
   "puntoMeteo": "centro delle piste di Bormio"
  },
- "sintesi": "Impianti aperti in giornata 10 su 12, piste 27 su 30 (bormioski.eu, letto il venerdì 01/01, ore 15:56, ora del dato non indicata dalla fonte). Chiusura serale segnata dalla fonte: venerdì 01/01, ore 17:54. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato; sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti in giornata 10 su 12, piste 27 su 30 (bormioski.eu, letto il venerdì 01/01, ore 15:56, ora del dato non indicata dalla fonte). Chiusura serale segnata dalla fonte: venerdì 01/01, ore 18:42. Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato; sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -8,
    "max": -5,
-   "neveCm": 1.9,
+   "neveCm": 1.8,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1600 m",
-   "zeroOre": "17-18",
-   "raffiche": 44,
+   "zero": "1500-1700 m",
+   "zeroOre": "dalle 18 alle 6",
+   "raffiche": 41,
    "tendenza": false,
    "fasce": [
     {
@@ -48,16 +48,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.0,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 53,
-     "tMedia": -6,
-     "codice": 71
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -66,7 +66,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 1.9,
+     "neveCm": 1.8,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -80,13 +80,13 @@
    "data": "2027-01-02",
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
+   "codice": 71,
    "min": -11,
    "max": -5,
-   "neveCm": 0,
+   "neveCm": 0.3,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "neve": "Fenomeno più intenso: neve debole",
    "zero": "1500-1700 m",
    "zeroOre": "6-18",
    "raffiche": 24,
@@ -99,12 +99,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.0,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 25,
-     "tMedia": -8,
-     "codice": 3
+     "tMedia": -7,
+     "codice": 71
     },
     {
      "nome": "Pomeriggio",
@@ -113,12 +113,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.0,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 53,
-     "tMedia": -5,
-     "codice": 3
+     "tMedia": -6,
+     "codice": 71
     },
     {
      "nome": "Notte",
@@ -442,24 +442,24 @@
    ]
   }
  ],
- "meteoOra": "venerdì 01/01, ore 17:54",
+ "meteoOra": "venerdì 01/01, ore 18:42",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -9,
    "max": -5,
-   "neveCm": 6.1,
+   "neveCm": 5.8,
    "neveTracce": false,
    "pioggiaMm": 0.8,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 65,
+   "raffiche": 61,
    "tendenza": false,
    "fasce": [
     {
@@ -479,16 +479,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.3,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 71,
-     "tMedia": -9,
-     "codice": 73
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "venerdì 01/01, ore 17:54",
+ "meteoEcmwfOra": "venerdì 01/01, ore 18:42",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -7,
    "max": -4,
-   "neveCm": 6.1,
+   "neveCm": 5.7,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve forte",
-   "zero": "1600 m",
-   "zeroOre": "17-18",
+   "zero": "1600-1800 m",
+   "zeroOre": "dalle 18 alle 6",
    "raffiche": 31,
    "tendenza": false,
    "fasce": [
@@ -910,16 +910,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.4,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 95,
-     "tMedia": -6,
-     "codice": 73
+     "pioggiaMm": null,
+     "probabilita": null,
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "venerdì 01/01, ore 17:54",
+ "meteoCh2Ora": "venerdì 01/01, ore 18:42",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 17:00 di oggi alle 6 di domani",
+   "finestra": "dalle 18:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 75,
    "min": -9,
    "max": -5,
-   "neveCm": 5.6,
+   "neveCm": 5.3,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve forte",
@@ -1280,16 +1280,16 @@
     {
      "nome": "Pomeriggio",
      "ore": "12-18",
-     "stato": "parziale",
-     "dalle": 17,
-     "oreConDati": 1,
-     "oreAttese": 1,
-     "neveCm": 0.3,
+     "stato": "passata",
+     "dalle": null,
+     "oreConDati": 0,
+     "oreAttese": 0,
+     "neveCm": null,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": null,
      "probabilita": null,
-     "tMedia": -9,
-     "codice": 73
+     "tMedia": null,
+     "codice": null
     },
     {
      "nome": "Notte",
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 17:54",
+ "meteoYrOra": "venerdì 01/01, ore 18:42",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1702,7 +1702,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-02/2027-01-02-IT-25.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 17:54",
+ "valangheOra": "venerdì 01/01, ore 18:42",
  "valangheErrore": null,
  "impianti": {
   "fonte": "bormioski.eu",
@@ -1781,10 +1781,10 @@
   },
   "serale": {
    "aperti": 9,
-   "ora": "venerdì 01/01, ore 17:54",
-   "oraIso": "2027-01-01T17:54+01:00",
-   "letto": "venerdì 01/01, ore 17:54",
-   "lettoIso": "2027-01-01T17:54+01:00",
+   "ora": "venerdì 01/01, ore 18:42",
+   "oraIso": "2027-01-01T18:42+01:00",
+   "letto": "venerdì 01/01, ore 18:42",
+   "lettoIso": "2027-01-01T18:42+01:00",
    "listaAperti": [
     "Bormio - Bormio 2000 (cabinovia)",
     "Bormio 2000 - Cima Bianca (funivia)",
@@ -1803,7 +1803,7 @@
    ]
   }
  },
- "impiantiOra": "venerdì 01/01, ore 17:54",
+ "impiantiOra": "venerdì 01/01, ore 18:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Retiche Orientali"
