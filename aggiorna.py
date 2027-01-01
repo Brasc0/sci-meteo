@@ -429,6 +429,17 @@ def limite_quota(v):
     return "il limite del bosco" if str(v).strip().lower() == "treeline" else f"{v} m"
 
 
+def file_regione(zona):
+    """File EAWS che contiene la zona: IT-23-AO-04 sta in IT-23; Livigno (IT-25-SO-LI) ha un bollettino e un file suoi."""
+    return zona[:5] if re.search(r"-\d+$", zona) else zona
+
+
+def ora_bollettino(s):
+    """Orario EAWS; senza fuso (bollettino di Livigno) è ora italiana."""
+    t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return t.astimezone(TZ) if t.tzinfo else t.replace(tzinfo=TZ)
+
+
 def descrivi(bul):
     ratings = bul.get("dangerRatings", [])
     gmax = max((GRADI.get(r.get("mainValue"), 0) for r in ratings), default=0)
@@ -438,7 +449,11 @@ def descrivi(bul):
         if not n:
             continue
         el = r.get("elevation") or {}
-        if el.get("lowerBound"):
+        giu, su = el.get("lowerBound"), el.get("upperBound")
+        if giu and su:
+            # Livigno divide in tre fasce: la fascia "dal limite del bosco al limite del bosco" è quella a cavallo del limite
+            q = "intorno al limite del bosco" if giu == su else f"sopra {limite_quota(giu)} e sotto {limite_quota(su)}"
+        elif el.get("lowerBound"):
             q = f"sopra {limite_quota(el['lowerBound'])}"
         elif el.get("upperBound"):
             q = f"sotto {limite_quota(el['upperBound'])}"
@@ -451,7 +466,7 @@ def descrivi(bul):
 
 def valanghe(c):
     zone = c["valanghe"]["zone"]
-    regioni = sorted({z[:5] for z in zone})  # es. IT-21, IT-23
+    regioni = sorted({file_regione(z) for z in zone})  # es. IT-21, IT-23
     oggi = NOW.date()
     out = []
     for g in (oggi, oggi + timedelta(days=1), oggi + timedelta(days=2)):
@@ -473,21 +488,25 @@ def valanghe(c):
                     break
         if not trovati:
             continue
-        parti, gmax, pubs, fini = [], 0, [], []
+        parti, gmax, pubs, senza_ora, fini = [], 0, [], [], []
         for bul, nomi in trovati:
             m, det = descrivi(bul)
             gmax = max(gmax, m)
             parti.append((f"{' e '.join(nomi)}: " if len(trovati) > 1 else "") + det)
-            pubs.append(datetime.fromisoformat(bul["publicationTime"].replace("Z", "+00:00")).astimezone(TZ))
+            if bul.get("publicationTime"):
+                pubs.append(ora_bollettino(bul["publicationTime"]))
+            else:
+                senza_ora += nomi
             fine = (bul.get("validTime") or {}).get("endTime")
             if fine:
-                fini.append(datetime.fromisoformat(fine.replace("Z", "+00:00")).astimezone(TZ))
+                fini.append(ora_bollettino(fine))
         out.append({
             "giorno": f"{GIORNI[g.weekday()]} {g.day}",
             "data": g.isoformat(),
             "max": gmax,
             "dettaglio": " · ".join(parti),
-            "pubblicato": fmt_ora(max(pubs)),
+            "pubblicato": (fmt_ora(max(pubs)) if pubs else "a un'ora non indicata")
+                          + (f" ({' e '.join(senza_ora)}: ora non indicata)" if pubs and senza_ora else ""),
             "validoFino": fmt_ora(min(fini)) if fini else None,
             "zoneNelBollettino": [n for _, nomi in trovati for n in nomi],
             "url": f"https://static.avalanche.report/eaws_bulletins/{g.isoformat()}/{g.isoformat()}-{regioni[0]}.json",
@@ -674,7 +693,57 @@ def impianti_san_domenico(c):
     }
 
 
-FONTI_IMPIANTI = {"bormio": impianti_bormio, "san-domenico": impianti_san_domenico}
+URL_LIVIGNO = "https://www.skipasslivigno.com/it/impianti-e-piste/"
+# Riquadro "Livigno live" che il sito carica in ogni pagina (lettura consentita da robots.txt)
+URL_LIVIGNO_LIVE = "https://www.skipasslivigno.com/wp/wp-admin/admin-ajax.php?action=getSkipassWidgetData&lang=it"
+
+
+def leggi_livigno(pagina, live):
+    """Impianti dalla pagina ufficiale; dal riquadro live la percentuale di piste aperte e la neve (valle / quota)."""
+    aperti, chiusi = [], []
+    for nome, blocco in re.findall(r'modal-second-type__title[^>]*>(.*?)</h3>(.*?)(?=modal-second-type__title|\Z)', pagina, re.S):
+        num = re.search(r"Impianto <strong>n[^<]*?(\d+ ?[a-z]?)</strong>", blocco)
+        stato = re.search(r"Stato attuale:\s*</span>\s*<span>\s*(\w+)", blocco)
+        if not num or not stato:
+            continue  # gli altri riquadri della pagina (parcheggi, biglietterie, rifugi)
+        if stato.group(1) not in ("Aperto", "Chiuso"):
+            raise RuntimeError(f"skipasslivigno.com: stato sconosciuto {stato.group(1)!r}")
+        (aperti if stato.group(1) == "Aperto" else chiusi).append(f"{num.group(1).replace(' ', '')} {testo(nome)}")
+    if len(set(aperti + chiusi)) != len(aperti) + len(chiusi) or len(aperti) + len(chiusi) < 20:
+        raise RuntimeError("struttura della pagina skipasslivigno.com cambiata")
+    piste = {testo(r) for r in re.findall(r'<td class="uppercase">.*?</td>\s*<td>(.*?)</td>\s*<td class="custom-bullet', pagina, re.S)}
+    perc = re.search(r"(\d+)\s*%\s*aperte", live)
+    neve = re.search(r"(\d+) cm / (\d+) cm", live)
+
+    def ordine(n):
+        return int(re.match(r"\d+", n).group()), n
+    return {
+        "aperti": len(aperti), "totale": len(aperti) + len(chiusi),
+        # Solo una percentuale: lo stato delle singole piste non c'è, quindi "aperte" resta vuoto
+        "piste": {"aperte": None, "totale": len(piste) or None,
+                  "percento": int(perc.group(1)) if perc and int(perc.group(1)) <= 100 else None},
+        "listaAperti": sorted(aperti, key=ordine), "listaChiusi": sorted(chiusi, key=ordine),
+        "neveSuoloTesto": f"{neve.group(1)} cm in valle, {neve.group(2)} cm in quota" if neve else None,
+    }
+
+
+def impianti_livigno(c):
+    """Sito ufficiale dello skipass di Livigno: nessuna ora del dato."""
+    pagina = get(URL_LIVIGNO)
+    try:
+        live = testo(json.loads(get(URL_LIVIGNO_LIVE, tentativi=1))["livignoLive"])
+    except Exception as e:  # senza il riquadro live restano gli impianti
+        print(f"livigno, riquadro live: {e}", file=sys.stderr)
+        live = ""
+    return {
+        "fonte": "skipasslivigno.com", **leggi_livigno(pagina, live),
+        "pisteChiuse": [], "pisteRiservate": [], "pisteNd": [],
+        "neveSuoloCm": None, "telecabinaAperta": None,
+        "aggiornatoFonte": None, "aggiornatoFonteIso": None, "letto": fmt_ora(NOW), "lettoIso": NOW.isoformat(timespec="minutes"), "vecchio": False,
+    }
+
+
+FONTI_IMPIANTI = {"bormio": impianti_bormio, "san-domenico": impianti_san_domenico, "livigno": impianti_livigno}
 
 
 def impianti(c):
@@ -734,13 +803,19 @@ def descr_ora_impianti(imp):
     return f"letto il {imp.get('letto', 'n.d.')}, ora del dato non indicata dalla fonte"
 
 
+def descr_piste(p):
+    if p["aperte"] is not None:
+        return f"piste {p['aperte']} su {p['totale']}"
+    return f"piste aperte {p['percento']}%" if p.get("percento") is not None else "stato delle piste non indicato"
+
+
 def sintesi(c, imp, val, giorni=None):
     """Solo impianti e valanghe: la neve prevista la scrive la pagina secondo la fonte selezionata."""
     frasi = []
     if imp:
         serale = imp.get("serale")
-        frasi.append(f"Impianti aperti {'in giornata ' if serale else ''}{imp['aperti']} su {imp['totale']}, piste {imp['piste']['aperte']} su "
-                     f"{imp['piste']['totale']} ({imp.get('fonte', 'Skilife')}, {descr_ora_impianti(imp)}).")
+        piste = descr_piste(imp["piste"])
+        frasi.append(f"Impianti aperti {'in giornata ' if serale else ''}{imp['aperti']} su {imp['totale']}, {piste} ({imp.get('fonte', 'Skilife')}, {descr_ora_impianti(imp)}).")
         if serale:
             frasi.append(f"Chiusura serale segnata dalla fonte: {serale['ora']}.")
         if imp.get("telecabinaAperta") is not None:
@@ -890,6 +965,7 @@ def scheda_home(c, d):
         "quota": c["quota"], "url": c["cartella"] + "/", "puntoMeteo": c.get("puntoMeteo"),
         "impAperti": imp["aperti"] if imp else None, "impTotale": imp["totale"] if imp else None,
         "pisteAperte": imp["piste"]["aperte"] if imp else None, "pisteTotale": imp["piste"]["totale"] if imp else None,
+        **({"pistePercento": imp["piste"]["percento"]} if imp and imp["piste"].get("percento") is not None else {}),
         "suolo": imp.get("neveSuoloCm") if imp else None,
         "suoloTesto": imp.get("neveSuoloTesto") if imp else None,
         "impiantiOraDato": imp.get("aggiornatoFonte") if imp else None,

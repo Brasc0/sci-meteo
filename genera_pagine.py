@@ -190,6 +190,8 @@ def pagina(c):
     v = c["valanghe"]
     if c.get("skilife") or c.get("impiantiUfficiali"):
         hero = HERO_SKILIFE
+        if c.get("neveConQuota"):  # la fonte distingue valle e quota
+            hero = hero.replace("(dichiarata dal comprensorio, quota non indicata)", "(dichiarata dal comprensorio)")
         t = c.get("telecabina")
         tele = (f'    <div class="stat"><div class="mute">{e(t["nome"])}</div><b id="tele">…</b>'
                 f'<p class="mute">{e(t["nota"])}</p></div>\n') if t else ""

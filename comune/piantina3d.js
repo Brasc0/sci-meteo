@@ -80,7 +80,9 @@ function leggiImpianti(d) {
   // chiusura serale segnata dalla fonte: da quell'ora valgono le liste della sera, prima (e per "oggi") quelle della giornata
   const s = i.serale && typeof i.serale === 'object' ? i.serale : null, ts = s && str(s.oraIso) ? new Date(s.oraIso) : null;
   const serale = ts && !isNaN(ts) ? { ...oraRoma(ts), ora: oraRoma(ts).testo, aperti: new Set(strList(s.listaAperti) || []), pisteChiuse: new Set(strList(s.pisteChiuse) || []) } : null;
-  return { stato, serale, pisteChiuse: new Set(pc), pisteRiservate: new Set(strList(i.pisteRiservate) || []), pisteNd: new Set(strList(i.pisteNd) || []), fonte: str(i.fonte) || 'Skilife', quando: str(i.aggiornatoFonte) || str(i.letto) || 'ora non indicata',
+  // piste.aperte null: la fonte non dà lo stato delle piste, quindi nessuna va mostrata aperta o chiusa
+  const pisteNote = !(i.piste && typeof i.piste === 'object' && i.piste.aperte === null);
+  return { stato, serale, pisteNote, pisteChiuse: new Set(pc), pisteRiservate: new Set(strList(i.pisteRiservate) || []), pisteNd: new Set(strList(i.pisteNd) || []), fonte: str(i.fonte) || 'Skilife', quando: str(i.aggiornatoFonte) || str(i.letto) || 'ora non indicata',
            giorno: t && !isNaN(t) ? oraRoma(t).data : null, vecchio: i.vecchio === true };
 }
 // Codici meteo WMO ammessi -> effetto grafico. Qualunque altro valore = nessun effetto.
@@ -714,7 +716,7 @@ async function creaVista(dlg, dir) {
       const fs = g.salita ? finImpianto(g.salita, t) : null;
       if (fs) { fin = fs.map(w => [w[0], hmTesto(Math.min(hm(w[1]) + rp.minuti, 1439)).padStart(5, '0')]); fonteOr = 'orario di ' + g.salita + (rp.minuti ? ` + ${rp.minuti} minuti` : '') + ` (${String(rp.testo).slice(0, 80)})`; }
       else if (pOr) { fin = pOr.orari; fonteOr = 'orario generale delle piste'; }
-      const src = g.racc || g.ignota || !imp || imp.pisteNd.has(g.chiave) ? null : imp.pisteChiuse.has(g.chiave) ? 'chiusa' : 'aperta';
+      const src = g.racc || g.ignota || !imp || !imp.pisteNote || imp.pisteNd.has(g.chiave) ? null : imp.pisteChiuse.has(g.chiave) ? 'chiusa' : 'aperta';
       const inOrario = !!fin && inStagione && dentro(fin, t.min) && !(sera && src === 'aperta' && sera.pisteChiuse.has(g.chiave));
       g.riservata = !!imp && imp.pisteRiservate.has(g.chiave);
       let stato;
@@ -729,7 +731,7 @@ async function creaVista(dlg, dir) {
     const noti = nomiImp.filter(n => tronchi(n)[0].chiave), nImp = noti.filter(n => tronchi(n)[0].stato === 'funziona').length, nPis = piste.filter(g => g.stato === 'aperta').length, nNum = piste.filter(g => g.n && !g.ignota).length;
     let primo = Infinity; for (const n of nomiImp) { const f = tronchi(n)[0].fin; if (f) for (const w of f) { const a = hm(w[0]); if (a > t.min && a < primo) primo = a; } }
     ui.ora.textContent = 'Ore ' + t.testo;
-    ui.riga.textContent = !inStagione ? 'Fuori stagione' : nImp ? `In funzione ${nImp}/${noti.length} impianti · aperte ${nPis}/${nNum} piste`
+    ui.riga.textContent = !inStagione ? 'Fuori stagione' : nImp ? `In funzione ${nImp}/${noti.length} impianti` + (imp && !imp.pisteNote ? '' : ` · aperte ${nPis}/${nNum} piste`)
       : impianti.some(im => im.stato === 'incerto') ? 'In orario, ma lo stato di oggi non è ancora arrivato' : primo < Infinity ? `Tutto fermo: primo impianto alle ${hmTesto(primo)}` : 'Tutto fermo: riapre domattina';
     ui.meteoBtn(met, giorno);
     riempiElenco(); riempiMeteo();
@@ -810,14 +812,14 @@ async function creaVista(dlg, dir) {
         const righe = note.filter(g => g.colore === col && (!soloAperte || ap(g)));
         if (!righe.length) continue;
         const tutte = note.filter(g => g.colore === col);
-        L.append(el('div', 'p3d-grp', `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte ${quando()}`));
+        L.append(el('div', 'p3d-grp', imp && !imp.pisteNote ? `${tit} · ${tutte.length}` : `${tit} · ${tutte.filter(ap).length}/${tutte.length} aperte ${quando()}`));
         righe.forEach(g => L.append(rigaPista(g)));
       }
       const senzaStato = soloAperte ? [] : numerate.filter(g => g.ignota);
       if (senzaStato.length) { L.append(el('div', 'p3d-grp', 'Altre piste · stato non disponibile')); senzaStato.forEach(g => L.append(rigaPista(g))); }
       // piste ufficiali non disegnate (mancano su OpenStreetMap)
       const disegnate = new Set(numerate.map(g => g.n));
-      const srcM = u => { const k = String(u.chiave || u.nome); return !imp || imp.pisteNd.has(k) ? null : imp.pisteChiuse.has(k) ? 'chiusa' : 'aperta'; };
+      const srcM = u => { const k = String(u.chiave || u.nome); return !imp || !imp.pisteNote || imp.pisteNd.has(k) ? null : imp.pisteChiuse.has(k) ? 'chiusa' : 'aperta'; };
       const mancanti = (Array.isArray(scena.ufficiali) ? scena.ufficiali : []).filter(u => u && typeof u.n === 'string' && !disegnate.has(u.n));
       const righeM = mancanti.filter(u => !soloAperte || srcM(u) === 'aperta');
       if (righeM.length) {
@@ -845,7 +847,10 @@ async function creaVista(dlg, dir) {
     if (imp && imp.serale) L.append(el('p', 'p3d-fonte', `Alle ${imp.serale.ora} ${imp.fonte} segna la chiusura serale: qui resta lo stato della giornata.`));
     const nota = el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + ' · Orari: ' + (orari && orari.fonte ? `${orari.fonte}, verificati il ${orari.verificato}` : 'n.d.') + '.');
     L.append(nota);
-    ui.somma.textContent = imp ? `Piste aperte ${quando()} ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n && !g.ignota).length} tra le disegnate · impianti ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.filter(n => tronchi(n)[0].chiave).length}` : 'Stato di oggi non disponibile';
+    const sommaImp = `impianti ${nomiImp.filter(n => tronchi(n)[0].src === 'aperto').length}/${nomiImp.filter(n => tronchi(n)[0].chiave).length}`;
+    ui.somma.textContent = !imp ? 'Stato di oggi non disponibile'
+      : !imp.pisteNote ? `Aperti ${quando()}: ${sommaImp} · stato delle piste non indicato da ${imp.fonte}`
+      : `Piste aperte ${quando()} ${piste.filter(g => g.n && g.src === 'aperta').length}/${piste.filter(g => g.n && !g.ignota).length} tra le disegnate · ${sommaImp}`;
   }
   ui.tabP.addEventListener('click', () => { scheda = 'p'; riempiElenco(); });
   ui.tabI.addEventListener('click', () => { scheda = 'i'; riempiElenco(); });

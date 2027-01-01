@@ -201,6 +201,42 @@
    "impiantiUfficiali": "bormio",
    "notaImpianti": "Solo il settore Bormio 2000-3000, senza San Colombano.",
    "puntoMeteo": "centro delle piste di Bormio"
+  },
+  {
+   "id": "livigno",
+   "nome": "Livigno",
+   "zona": "Lombardia, Alta Valtellina",
+   "cartella": "livigno",
+   "piantina3d": "3d/",
+   "lat": 46.5285,
+   "lon": 10.1269,
+   "quota": 2200,
+   "skilife": null,
+   "valanghe": {
+    "ente": "Livigno (Alpsolut) e AINEVA Lombardia (Arpa)",
+    "link": "https://www.livigno.eu/en/avalanche-bulletin",
+    "zone": {
+     "IT-25-SO-LI": "Livigno",
+     "IT-25-SO-03": "Retiche Orientali"
+    },
+    "ipotesi": false,
+    "notaZone": "Zone verificate il 01/01/2027: confini ufficiali delle microregioni EAWS (gitlab.com/eaws/eaws-regions) incrociati con le piste e gli impianti di OpenStreetMap. Livigno ha un bollettino locale suo, oltre a quello regionale."
+   },
+   "cfvda": false,
+   "link3b": "https://www.3bmeteo.com/meteo/Livigno",
+   "ufficiale": {
+    "nome": "skipasslivigno.com, impianti e piste (ufficiale)",
+    "url": "https://www.skipasslivigno.com/it/impianti-e-piste/"
+   },
+   "piantina": {
+    "nota": "Tracciati approssimativi.",
+    "mappaUfficiale": null,
+    "mappaUfficialeNome": null
+   },
+   "impiantiUfficiali": "livigno",
+   "neveConQuota": true,
+   "puntoMeteo": "centro del comprensorio, a metà tra i versanti di Carosello 3000 e Mottolino",
+   "notaImpianti": "Tutti gli impianti dello skipass di Livigno (Carosello 3000, Mottolino, Costaccia e campi scuola). Per le piste la fonte dà solo una percentuale: quali sono chiuse non è indicato. La neve è quella dichiarata dalla fonte: il 1° gennaio 2027 il bollettino valanghe di Livigno dava valori diversi (51 cm in valle, 125 in quota)."
   }
  ]
 }

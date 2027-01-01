@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sci a Livigno: meteo e impianti</title>
+<meta name="description" content="Meteo, impianti e valanghe per sciare a Livigno (Lombardia, Alta Valtellina), con le fonti e l&#x27;ora di ogni dato.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<meta name="apple-mobile-web-app-title" content="Livigno">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a6a6b0;--vi:#a970ff;--vi2:#2a1748;--line:#26262d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+h1,h2,.big{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:condensed;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}
+h2{font-size:28px;margin:44px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+a{color:var(--vi)}
+p{margin:.4em 0;max-width:70ch}
+.mute{color:var(--mute);font-size:14px}
+.verd{display:inline-block;margin:14px 0 6px;padding:6px 12px;border:2px solid var(--vi);border-radius:8px;font-weight:600}
+.inc{display:inline-block;font-size:13px;font-weight:600;color:var(--vi);border:1px solid var(--vi);border-radius:5px;padding:0 6px;margin-inline-end:6px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
+.big{font-size:clamp(64px,16vw,120px);font-weight:700}
+.big small{font-size:.38em;color:var(--mute);font-weight:600}
+.bar{height:12px;background:var(--vi2);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--vi)}
+.stat{margin-bottom:12px}.stat b{font-size:20px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+#days{grid-template-columns:1fr}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tend{border-style:dashed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid #4a4a55;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs a{font-size:15px;border:1px dashed #4a4a55;border-radius:999px;padding:7px 14px;text-decoration:none}
+.topbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.topbar a{font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--vi);border-radius:999px;padding:6px 14px}
+html{scroll-behavior:smooth}#fonti{scroll-margin-top:12px}
+.sub{color:var(--mute);font-size:18px;margin:4px 0 0}
+.noimp{border:1px solid var(--line);border-radius:12px;padding:16px}
+.tabs button[aria-selected="true"]{background:var(--vi);border-color:var(--vi);color:#000;font-weight:600}
+.cfg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.cfg>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cfg b{display:block;font-size:17px}
+.fasce{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fa{border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.3}
+.fa.wet{border-color:var(--vi);background:var(--vi2)}
+.fa .mute{font-size:13px}.fa .h{white-space:nowrap}
+.fn{white-space:nowrap;font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.1}
+.fn small{font-size:.55em}
+.fr{font-size:14px;font-weight:600}
+.ft{font-size:18px;font-weight:600;margin-top:2px}
+dialog.dlg{padding:0;border:0;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;background:#000;color:var(--ink)}
+dialog.dlg::backdrop{background:#000}
+.dlgbar{position:sticky;top:0;display:flex;gap:8px;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:#000}
+.dlgbar button{font:inherit;font-weight:600;color:var(--ink);background:var(--vi2);border:1px solid var(--vi);border-radius:8px;padding:6px 14px;cursor:pointer}
+.dlgimg{overflow:auto;height:calc(100% - 60px);padding:0 12px 12px}
+.dlgimg img{display:block;width:100%;max-height:100%;object-fit:contain;margin:0 auto;border-radius:10px;background:#F5F4F8}
+dialog.zoom .dlgimg img{width:250%;max-width:none;max-height:none}
+.day{border:1px solid var(--line);border-radius:12px;padding:16px}
+.day h3{margin:0 0 6px;font-size:18px}
+.t{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-size:42px;font-weight:700;line-height:1}
+.t span{color:var(--vi)}
+.snow{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-weight:600}
+.snow .bar{flex:1;margin:0}
+ul{padding-inline-start:20px;margin:.4em 0}
+li{margin:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.src a{display:inline-block;padding:7px 0}
+.src h3{color:var(--vi);font-size:17px;margin:0 0 6px}
+.src li{list-style:none;margin:0 0 8px}.src ul{padding:0}
+.src .mute{display:block}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line)}
+.mappa{display:block;margin:10px 0}.mappa img{display:block;width:100%;height:auto;border-radius:10px;background:#F5F4F8}
+#err{display:none;border:1px solid var(--vi);padding:12px;border-radius:8px}
+.err{color:var(--vi);font-size:14px;margin:4px 0}
+.attesa{display:block;width:fit-content;font-size:13px;font-weight:700;line-height:1.3;color:#000;background:#FFC940;border-radius:5px;padding:2px 7px;margin:4px 0}
+.ieri{opacity:.45}
+.ora{font-size:16px;margin:6px 0 2px;line-height:1.4}
+.attiva{font-weight:700;color:var(--vi);margin:0 0 4px}
+.tabs button[aria-selected="true"]::before{content:"✓ "}
+.tabs button{min-height:40px}
+.fa.off{opacity:.55}.fp{font-size:15px;margin-top:4px}
+.fin{font-size:13px;margin:0 0 4px}
+.h{white-space:nowrap}
+.t em{font-style:normal;font-size:.5em;color:var(--ink);margin-inline-start:6px}
+.day.alto{border:3px solid var(--vi)}.day.alto .t{font-size:56px}.day.alto .t em{text-transform:uppercase;font-weight:800}
+/* Impaginazione compatta (19/12) */
+body{font-size:15px;line-height:1.45}
+main{padding-top:max(14px,env(safe-area-inset-top))}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:22px;margin:28px 0 10px;padding-top:10px}
+h3.sez{font-size:16px;margin:16px 0 6px}h3.sez .mute{font-weight:400;font-size:13px}
+.sub{font-size:15px}
+.mute{font-size:13px}
+.pic{font-size:14px;margin:4px 0}
+.hero{gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.big{font-size:clamp(40px,11vw,60px)}
+.bar{height:8px;margin:4px 0 2px}
+.stat{margin-bottom:8px}.stat b{font-size:16px}.stat p{margin:2px 0}
+.ora{font-size:13px;margin:4px 0 0}
+.topbar{margin-bottom:8px}.topbar a{font-size:14px;padding:5px 12px}
+.tabs{gap:5px;margin:4px 0 6px}.tabs button,.tabs a{font-size:14px;padding:5px 11px}.tabs button{min-height:36px}
+.attiva{font-size:14px}
+.vlist{display:flex;flex-wrap:wrap;gap:6px}
+.vg{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
+.vg b{font-size:20px;margin-inline-end:4px}
+.vg.alto{border:3px solid var(--vi)}.vg.alto b,.vg.alto span.n{text-transform:uppercase;font-weight:800}
+.piega{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:10px 0}
+.piega summary{cursor:pointer;color:var(--vi);font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.piega ul{font-size:14px}.piega .day{padding:10px;margin:6px 0}
+.g7{display:grid;grid-template-columns:minmax(52px,1.2fr) repeat(3,minmax(0,1fr)) minmax(0,1.05fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
+.g7>div{padding:5px 3px;border-bottom:1px solid var(--line);line-height:1.2;font-size:13px;text-align:center}
+.g7>.gd{text-align:left;font-weight:700;font-size:14px}
+.g7>.hd{color:var(--mute);font-size:12px;font-weight:600;border-bottom-color:#4a4a55}
+.g7 .ic{display:block;width:26px;height:26px;margin:0 auto 1px}.g7 .off .ic{opacity:.5}
+.g7 .v{font-size:15px;font-weight:700;display:block}
+.g7 .p{color:var(--mute);font-size:11px;display:block}
+.g7 .r{color:var(--ink);font-size:11px;display:block}
+.g7 .w{background:var(--vi2)}
+.g7 .tot .v{color:var(--vi);font-size:16px}
+.g7 .off{color:#5a5a66}
+.g7>.info{grid-column:1/-1;text-align:left;color:var(--mute);font-size:12px;padding-top:0;border-bottom:1px solid var(--line)}
+.g7>.nobd{border-bottom:0}
+.g7 .tag{display:block;font-size:10px;font-weight:600;color:var(--vi)}
+.g7>div.tend{opacity:.8;border-style:solid;border-width:0 0 1px}
+.leg7{font-size:12px;color:var(--mute);margin:4px 0}
+.avvisi ul{margin:0;padding-inline-start:18px;font-size:13px}.avvisi li{margin:2px 0}
+.fonti{font-size:13px}.fonti .src h3{font-size:14px}.fonti .cols{gap:12px}
+footer{margin-top:28px;font-size:12px}
+#days .day{padding:12px}#days .day p{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<nav class="topbar" aria-label="Navigazione"><a href="../">‹ Tutti i comprensori</a><a href="#fonti">Fonti ↓</a></nav>
+<h1>LIVIGNO</h1>
+<p id="upd" class="mute">Caricamento dei dati…</p>
+<p id="err">Non riesco a caricare i dati. Ricarica la pagina tra qualche minuto.</p>
+<section aria-label="Situazione attuale">
+<p id="sint" class="pic"></p>
+<p id="sintM" class="pic"></p>
+<section class="hero">
+  <div>
+    <div class="mute">Impianti aperti</div>
+    <div class="big" id="imp">…</div>
+    <div class="bar"><i id="impbar"></i></div>
+    <p id="impnota" class="ora">Caricamento…</p><p class="mute">Ambito impianti e piste: Tutti gli impianti dello skipass di Livigno (Carosello 3000, Mottolino, Costaccia e campi scuola). Per le piste la fonte dà solo una percentuale: quali sono chiuse non è indicato. La neve è quella dichiarata dalla fonte: il 1° gennaio 2027 il bollettino valanghe di Livigno dava valori diversi (51 cm in valle, 125 in quota).</p>
+  </div>
+  <div>
+    <div class="stat"><div class="mute">Piste aperte</div><b id="piste">…</b><div class="bar"><i id="pistebar"></i></div></div>
+    <div class="stat"><div class="mute">Neve al suolo (dichiarata dal comprensorio)</div><b id="suolo">…</b></div>
+  </div>
+</section>
+
+<h3 class="sez">Valanghe <span class="mute">(grado più alto tra le zone vicine)</span></h3>
+<p class="err" id="vErr"></p>
+<div id="val" class="vlist"><div class="mute">Caricamento del bollettino…</div></div>
+<details class="piega"><summary>Dettaglio valanghe per zona e quota</summary>
+<p class="mute">Bollettino Livigno (Alpsolut) e AINEVA Lombardia (Arpa). Zone che toccano piste e impianti: <span id="zone"></span>. Il grado indicato è il più alto tra queste zone, non per forza quello di ogni pista. Dettagli nel <a href="https://www.livigno.eu/en/avalanche-bulletin" rel="noopener noreferrer">bollettino ufficiale</a>. <span id="zNota"></span></p>
+<div id="valDet"></div>
+</details>
+</section>
+
+<h2>Prossimi 7 giorni</h2>
+<div class="tabs" role="tablist" aria-label="Fonte delle previsioni">
+  <button type="button" role="tab" data-src="om" aria-selected="true">Open-Meteo</button>
+  <button type="button" role="tab" data-src="ec" aria-selected="false">ECMWF</button>
+  <button type="button" role="tab" data-src="ch" aria-selected="false">MeteoSwiss</button>
+  <button type="button" role="tab" data-src="yr" aria-selected="false">Yr</button>
+  <a href="https://www.3bmeteo.com/meteo/Livigno" rel="noopener noreferrer" target="_blank">3B Meteo ↗</a>
+</div>
+<p class="attiva" id="attiva" aria-live="polite"></p>
+<p class="err" id="mErr"></p>
+<div id="days"><div class="mute">Caricamento delle previsioni…</div></div>
+<div class="avvisi"><h3 class="sez">Quanto sono aggiornati questi dati</h3><ul id="avvisi"><li class="mute">Caricamento…</li></ul></div>
+<details class="piega"><summary>Come leggere i numeri</summary><p class="mute" id="mInfo"></p></details>
+
+<details class="piega"><summary>Elenco impianti aperti e chiusi</summary>
+<p class="err" id="iErr"></p>
+<div class="cols">
+  <div><div class="mute">Aperti</div><ul id="ap"></ul></div>
+  <div><div class="mute">Chiusi</div><ul id="ch"></ul><div class="mute" style="margin-top:10px">Piste chiuse</div><p id="pc"></p></div>
+</div>
+</details>
+<h2 id="fonti">Fonti</h2>
+<div class="fonti"><div class="cols src">
+  <div><h3>Meteo</h3><ul>
+    <li><a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a><span class="mute" id="srcOm">Scelta automatica dei modelli, ECMWF IFS e MeteoSwiss ICON-CH2. <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+    <li><a href="https://www.yr.no/" rel="noopener noreferrer">MET Norway / Yr</a><span class="mute" id="srcYr">Dati api.met.no, <a href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noopener noreferrer">CC BY 4.0</a></span></li>
+    <li><a href="https://www.3bmeteo.com/meteo/Livigno" rel="noopener noreferrer">3B Meteo</a><span class="mute">Da consultare a mano (i termini di 3B Meteo non permettono di copiarne i dati)</span></li>
+  </ul></div>
+  <div><h3>Impianti</h3><ul>
+    <li><a href="https://www.skipasslivigno.com/it/impianti-e-piste/" rel="noopener noreferrer">skipasslivigno.com, impianti e piste (ufficiale)</a><span class="mute" id="srcImp">Letta in automatico a ogni aggiornamento</span></li>
+  </ul></div>
+  <div><h3>Neve e valanghe</h3><ul>
+    <li><a href="https://www.livigno.eu/en/avalanche-bulletin" rel="noopener noreferrer">Bollettino valanghe, Livigno (Alpsolut) e AINEVA Lombardia (Arpa)</a><span class="mute" id="srcVal"></span></li>
+  </ul></div>
+</div></div>
+<footer class="mute">
+<p>Pagina aggiornata in automatico da GitHub: solo gli impianti ogni 15 minuti dalle 7:27 alle 9:57; tutti i dati ogni ora dalle 10:12 alle 18:12 e alle 20:27, 0:12 e 6:20. Sono gli orari previsti: GitHub di solito parte 30-60 minuti dopo e può saltarne qualcuno. I dati vengono copiati dalle fonti senza correzioni. Prima di partire controlla sempre skipasslivigno.com e il bollettino valanghe.</p>
+</footer>
+</main>
+<script src="../comune/app.js"></script>
+</body>
+</html>

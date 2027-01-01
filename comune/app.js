@@ -66,13 +66,15 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
     for(const id of ['imp','impbar','piste','pistebar','tele'])if($(id))$(id).classList.toggle('ieri',!!att);
     $('impnota').innerHTML=(att?`<span class="attesa">${att}</span>`:'')+'Fonte '+esc(i.fonte||'Skilife')+': '+oraImpianti(i)
       +(i.serale?`<br>Numeri della giornata: alle ${ora(i.serale.oraIso)} ${esc(i.fonte)} segna la chiusura serale (${esc(i.serale.aperti)} su ${esc(i.totale)}).`:'');
-    $('piste').textContent=i.piste.aperte+' su '+i.piste.totale;
-    $('pistebar').style.width=pct(i.piste.aperte,i.piste.totale);
+    // aperte null: la fonte non pubblica lo stato delle singole piste, al massimo una percentuale (Livigno)
+    const pisteNote=i.piste.aperte!=null,perc=i.piste.percento;
+    $('piste').textContent=pisteNote?i.piste.aperte+' su '+i.piste.totale:perc!=null?perc+'%'+(i.piste.totale?' di '+i.piste.totale:''):'Non indicate da '+(i.fonte||'la fonte');
+    $('pistebar').style.width=pisteNote?pct(i.piste.aperte,i.piste.totale):pct(perc||0,100);
     $('suolo').textContent=i.neveSuoloTesto||(i.neveSuoloCm!=null?i.neveSuoloCm+' cm':'Non indicata da '+(i.fonte||'la fonte'));
     if($('tele'))$('tele').textContent=i.telecabinaAperta===true?'Aperta':i.telecabinaAperta===false?'Chiusa':'Non indicata';
     $('ap').innerHTML=i.listaAperti.map(c=>`<li>${esc(c)}</li>`).join('')||'<li>Nessuno</li>';
     $('ch').innerHTML=i.listaChiusi.map(c=>`<li>${esc(c)}</li>`).join('')||'<li>Nessuno</li>';
-    $('pc').textContent=i.pisteChiuse.join(', ')||'Nessuna';
+    $('pc').textContent=pisteNote?i.pisteChiuse.join(', ')||'Nessuna':'La fonte non dice quali';
     if($('srcImp'))$('srcImp').innerHTML=(i.aggiornatoFonte?'Dato del '+esc(i.aggiornatoFonte):'Ora del dato non indicata dalla fonte')+'; letto il '+esc(i.letto||'n.d.');
   }else if($('imp')){$('imp').textContent='n.d.';$('impnota').textContent='Dato impianti non disponibile.';}
   if($('iErr'))$('iErr').textContent=[i?attesa(i.aggiornatoFonteIso,i.lettoIso):'',d.impiantiErrore].filter(Boolean).join('. ');

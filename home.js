@@ -42,7 +42,7 @@ fetch('riepilogo.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0
         <div><div class="lbl">Neve al suolo</div><b>${i.suoloTesto?esc(i.suoloTesto):i.suolo!=null?esc(i.suolo)+' cm':haImp?'<span class="dt mute">non indicata dalla fonte</span>':'n.d.'}</b></div>
         <div><div class="lbl">Valanghe oggi <span class="q">(max zone vicine)</span></div>${i.valanghe?`<b class="${i.valanghe>=4?'v4':''}">${esc(i.valanghe)} ${esc(GR[i.valanghe]||'')}</b>`:'<b>n.d.</b>'}</div>
       </div>
-      ${haImp?`<div class="mute">Piste ${esc(i.pisteAperte)} su ${esc(i.pisteTotale)} · fonte ${esc(i.fonteImpianti)}</div>`:''}
+      ${haImp?`<div class="mute">${i.pisteAperte==null?(i.pistePercento!=null?`Piste aperte ${esc(i.pistePercento)}%`:'Stato piste non indicato'):`Piste ${esc(i.pisteAperte)} su ${esc(i.pisteTotale)}`} · fonte ${esc(i.fonteImpianti)}</div>`:''}
     </a>`}).join('');
 }).catch(()=>{$('err').style.display='block';$('upd').textContent='';$('list').innerHTML=''});
 }

@@ -216,10 +216,68 @@ class Valanghe(unittest.TestCase):
         self.assertEqual(sorted(v["zoneNelBollettino"]), ["Due", "Tre", "Uno"])
 
 
+    def test_bollettino_di_livigno(self):
+        """Livigno ha un file suo, senza ora di pubblicazione, con orari senza fuso e tre fasce di quota."""
+        reg = {"regions": [{"regionID": "IT-25-SO-03"}], "publicationTime": "2026-12-18T16:00:00Z",
+               "validTime": {"endTime": "2026-12-19T23:00:00Z"}, "dangerRatings": [{"mainValue": "moderate"}]}
+        loc = {"regions": [{"regionID": "IT-25-SO-LI"}], "validTime": {"endTime": "2026-12-19T23:59:59"},
+               "dangerRatings": [{"mainValue": "considerable", "elevation": {"lowerBound": "treeline", "upperBound": "treeline"}}]}
+        dati, orig = {"IT-25": {"bulletins": [reg]}, "IT-25-SO-LI": {"bulletins": [loc]}}, A.bollettino
+        A.bollettino = lambda g, r: dati.get(r)
+        try:
+            v = A.valanghe({"valanghe": {"zone": {"IT-25-SO-LI": "Livigno", "IT-25-SO-03": "Retiche"}}})[0]
+            solo = A.valanghe({"valanghe": {"zone": {"IT-25-SO-LI": "Livigno"}}})[0]
+        finally:
+            A.bollettino = orig
+        self.assertEqual(v["max"], 3)
+        self.assertEqual(v["dettaglio"], "Livigno: 3 marcato intorno al limite del bosco · Retiche: 2 moderato a tutte le quote")
+        self.assertEqual(v["pubblicato"], "venerdì 18/12, ore 17:00 (Livigno: ora non indicata)")
+        self.assertEqual(v["validoFino"], "sabato 19/12, ore 23:59")
+        self.assertEqual(solo["pubblicato"], "a un'ora non indicata")
+
     def test_limite_del_bosco(self):
         bul = {"dangerRatings": [{"mainValue": "low", "elevation": {"upperBound": "treeline"}},
                                  {"mainValue": "moderate", "elevation": {"lowerBound": "2200"}}]}
         self.assertEqual(A.descrivi(bul), (2, "1 debole sotto il limite del bosco; 2 moderato sopra 2200 m"))
+
+
+class Livigno(unittest.TestCase):
+    LIVE = "-3.8 °C meteo 31/32 aperti impianti 78 cm / 36 cm neve 8/10 attive webcam 95% aperte piste"
+
+    def pagina(self, n=21, stato="Aperto"):
+        def riquadro(num, nome, st):
+            return (f'<h3 class="modal-second-type__title bold">\n {nome} </h3><p>Impianto <strong>n° {num}</strong></p>'
+                    f'<span class="bold">Stato attuale:</span>\n <span>\n {st}\n </span></br>'
+                    '<span class="bold">Stato stagionale:</span><span> Aperto </span>')
+        def riga(pista):
+            return (f'<tr><td class="bold">3</td><td class="uppercase">Telecabina</td><td>{pista}</td>'
+                    '<td class="custom-bullet custom-bullet--red">ROSSA</td></tr>')
+        return ('<h3 class="modal-second-type__title">Parcheggio Teola</h3><p>gratis</p>'
+                + "".join(riquadro(k, f"Seggiovia {k}", stato) for k in range(1, n + 1))
+                + riquadro("26", "Seggiovia Olympic Park", "Chiuso") + riga("Zeta") + riga("Zeta") + riga("Larice &#8211; FIS"))
+
+    def test_impianti_piste_e_neve(self):
+        r = A.leggi_livigno(self.pagina(), self.LIVE)
+        self.assertEqual((r["aperti"], r["totale"], r["listaChiusi"]), (21, 22, ["26 Seggiovia Olympic Park"]))
+        self.assertEqual(r["listaAperti"][:2] + r["listaAperti"][-1:], ["1 Seggiovia 1", "2 Seggiovia 2", "21 Seggiovia 21"])
+        self.assertEqual(r["piste"], {"aperte": None, "totale": 2, "percento": 95})
+        self.assertEqual(r["neveSuoloTesto"], "78 cm in valle, 36 cm in quota")
+
+    def test_senza_riquadro_live(self):
+        for live in ("", "-/- aperti impianti - cm / - cm neve -% aperte piste"):
+            r = A.leggi_livigno(self.pagina(), live)
+            self.assertEqual((r["aperti"], r["piste"]["percento"], r["neveSuoloTesto"]), (21, None, None))
+
+    def test_pagina_cambiata(self):
+        for p in ("", self.pagina(n=3), self.pagina(stato="Sospeso")):
+            with self.assertRaises(RuntimeError):
+                A.leggi_livigno(p, self.LIVE)
+
+    def test_sintesi_con_percentuale(self):
+        imp = {"fonte": "x", "aperti": 1, "totale": 2, "piste": {"aperte": None, "totale": 74, "percento": 95}, "letto": "oggi"}
+        self.assertIn("piste aperte 95%", A.sintesi({"impiantiUfficiali": "livigno"}, imp, None))
+        imp["piste"]["percento"] = None
+        self.assertIn("stato delle piste non indicato", A.sintesi({"impiantiUfficiali": "livigno"}, imp, None))
 
 
 class StatiPiste(unittest.TestCase):
@@ -275,7 +333,7 @@ class Configurazione(unittest.TestCase):
         for c in A.IMPIANTI:
             self.assertFalse(c["valanghe"].get("ipotesi"), c["id"])
             for z in c["valanghe"]["zone"]:
-                self.assertRegex(z, r"^IT-(21|23|25)-[A-Z]{2}-\d{2}$")
+                self.assertRegex(z, r"^IT-((21|23|25)-[A-Z]{2}-\d{2}|25-SO-LI)$")
             if c["id"] in ("pila", "bormio"):  # versione italiana verificata; monterosaski.eu non verificabile
                 self.assertNotIn("/en/", c["ufficiale"]["url"], c["id"])
             self.assertTrue(c.get("puntoMeteo"), c["id"])
