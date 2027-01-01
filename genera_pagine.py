@@ -177,6 +177,8 @@ def piantina3d(c):
     testo = PIANTINA3D
     if c["id"] == "livigno":  # la fonte non dà lo stato delle singole piste
         testo = testo.replace("Dentro c'è l'elenco di piste e impianti aperti e chiusi.", "Dentro c'è l'elenco delle piste (senza stato: la fonte non dice quali sono aperte) e degli impianti aperti e chiusi.")
+    if c.get("nota3d"):
+        testo = testo.replace('Scarica circa {{MB}} MB.</p>', f'Scarica circa {{{{MB}}}} MB.</p>\n<p class="mute">{e(c["nota3d"])}</p>')
     return testo.replace("{{MB}}", peso3d(c)).replace("{{CREDITI3D}}", crediti3d(c)).replace('data-dir="3d/"', f'data-dir="{e(d)}"').replace('src="3d/anteprima.jpg"', f'src="{e(d)}anteprima.jpg"')
 
 

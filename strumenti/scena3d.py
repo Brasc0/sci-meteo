@@ -237,6 +237,7 @@ for ID in sys.argv[2:]:
         if alt(*c[0]) > alt(*c[-1]): c.reverse()
         if tipo in ('sciovia', 'funicolare') or vie == 'olympic': c = dens(c, 25.0 if tipo == 'funicolare' else 60.0)  # sostegni non sempre su OSM
         occ = t.get('aerialway:occupancy', '')
+        if chiave == '3 Telecabina Mottolino': occ = ''  # fonti discordi: skipasslivigno.com 10, livigno.eu 12, OpenStreetMap 8
         imp.append({'nome': nome, 'chiave': chiave, 'osm': t.get('name'), 'tipo': tipo, 'posti': int(occ) if occ.isdigit() else None, 'bolla': t.get('aerialway:bubble') == 'yes', 'p': [[round(x, 1), round(z, 1)] for x, z in c]})
     a, b = xz(A['zona'][2], A['zona'][1]), xz(A['zona'][0], A['zona'][3])
     scena = {'_nota': 'Generato da strumenti/scena3d.py: OpenStreetMap (ODbL) + AWS Terrain Tiles. Metri: x est, z sud, origine al centro del riquadro.',

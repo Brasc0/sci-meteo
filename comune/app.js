@@ -139,15 +139,19 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   };
   const ha=k=>!!document.querySelector(`.tabs button[data-src="${k}"]`);
   let avvisi=null,kAtt='om';
-  const mostra=k=>{if(!fonti[k]||!ha(k))k='om';const f=fonti[k];kAtt=k;if(avvisi)$('avvisi').innerHTML=avvisi(k);
+  const mostra=(k,salva=true)=>{if(!fonti[k]||!ha(k))k='om';const f=fonti[k];kAtt=k;if(avvisi)$('avvisi').innerHTML=avvisi(k);
     document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.src===k)));
     $('attiva').textContent='Scheda attiva: '+NOMI[k];
     $('sintM').textContent=sintMeteo(k);
     $('mInfo').textContent=f.info;$('mErr').textContent=f.err||'';$('days').innerHTML=k==='cf'?cfHtml(d.cfvda):modello(f.lista,k);
-    try{localStorage.setItem('fonteMeteo',k)}catch(e){}};
+    if(salva)try{localStorage.setItem('fonteMeteo',k)}catch(e){}};
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>mostra(b.dataset.src)));
   let k0='om';try{k0=localStorage.getItem('fonteMeteo')||'om'}catch(e){}
-  mostra(k0);
+  // Se la fonte scelta non ha ancora dati apre la prima scheda che ne ha, senza cambiare la scelta salvata
+  const pieno=k=>!!fonti[k]&&ha(k)&&(k==='cf'?!!d.cfvda:giorniDi(fonti[k].lista).length>0);
+  if(!ha(k0))k0='om';
+  if(!pieno(k0))k0=['om','ec','ch','yr','cf'].find(pieno)||k0;
+  mostra(k0,false);
   if(d.cfvda&&d.cfvda.emesso&&$('srcCf'))$('srcCf').textContent='Emesso '+d.cfvda.emesso.toLowerCase();
   $('zone').textContent=(d.zoneValanghe||[]).join(', ');
   if($('zNota'))$('zNota').textContent=d.zoneValangheNota||'';
@@ -160,7 +164,8 @@ fetch('data.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;retu
   if($('srcVal'))$('srcVal').textContent=v.length?'Ultimo bollettino pubblicato '+v[v.length-1].pubblicato:'';
   // Avvisi sulla freschezza: solo cosa è vecchio, incompleto o stimato.
   avvisi=k=>{const a=[],f=fonti[k],g=giorniDi(f.lista);
-    a.push(`${NOMI[k]}: ${k==='cf'?'bollettino emesso '+esc(d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'):'previsione letta il '+esc({om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k]||'n.d.')}.`);
+    const letta=k==='cf'||{om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k];
+    if(letta)a.push(`${NOMI[k]}: ${k==='cf'?'bollettino emesso '+esc(d.cfvda&&d.cfvda.emesso?d.cfvda.emesso.toLowerCase():'n.d.'):'previsione letta il '+esc({om:d.meteoOra,ec:d.meteoEcmwfOra,ch:d.meteoCh2Ora,yr:d.meteoYrOra}[k]||'n.d.')}.`);
     if(f.err)a.push(NOMI[k]+': '+esc(f.err.charAt(0).toLowerCase()+f.err.slice(1))+'.');
     if(g[0]&&notteOra(g[0]))a.push('La prima riga è la notte in corso, fino alle 6 di oggi.');
     else if(g[0]&&g[0].oggiDaAdesso)a.push(`Oggi conta solo ${esc(g[0].finestra)}.`);

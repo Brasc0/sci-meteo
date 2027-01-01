@@ -969,7 +969,7 @@ async function creaVista(dlg, dir) {
     righe.forEach(r => S_.append(el('p', 'p3d-fonte', r)));
     if (s.k === 'r' && s.o.pagina) { const f = el('p', 'p3d-orari'), l = el('a', null, nomeSito(s.o.pagina)); l.href = s.o.pagina; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.append(l); S_.append(f); }
     if (s.k === 'p' && s.o.stima) S_.append(el('p', 'p3d-fonte', 'Tracciato ricostruito, tutto o in parte: approssimativo.'));
-    if (s.k === 'p' && s.o.incerta) S_.append(el('p', 'p3d-fonte', 'Abbinamento tra tracciato e pista della fonte non confermato: lo stato può riferirsi a un\'altra pista.'));
+    if (s.k === 'p' && s.o.incerta) S_.append(el('p', 'p3d-fonte', 'Abbinamento tra tracciato e pista della fonte non confermato' + (imp && !imp.pisteNote ? '.' : ': lo stato può riferirsi a un\'altra pista.')));
     if (s.k !== 'r') S_.append(el('p', 'p3d-fonte', 'Stato: ' + (imp ? `${imp.fonte}, dato ${imp.quando}` : 'non disponibile') + '.'));
   }
 

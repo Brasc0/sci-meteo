@@ -383,6 +383,10 @@ class SoloImpianti(unittest.TestCase):
         self.assertEqual(scritti["aggiornato"], A.fmt_ora(A.NOW))
         return scritti
 
+    def test_messaggio_senza_dato_precedente(self):
+        self.assertIn("nessun dato ancora disponibile", A.senza_fonte(None, None))
+        self.assertEqual(A.senza_fonte("ieri", [1]), "Fonte non raggiungibile: mostro il dato precedente (ieri)")
+
     def test_cambia_solo_gli_impianti(self):
         d = self.prova(lambda c: self.IMP)
         self.assertEqual(d["impianti"]["aperti"], 9)

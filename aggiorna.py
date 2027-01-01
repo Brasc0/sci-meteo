@@ -865,7 +865,14 @@ def leggi_impianti(c, old):
         print(f"errore {c['id']} impianti: {e}", file=sys.stderr)
         ora = old.get("impiantiOra")
         return {"impianti": old.get("impianti"), "impiantiOra": ora,
-                "impiantiErrore": "Fonte non raggiungibile: mostro il dato precedente" + (f" ({ora})" if ora else "")}, False
+                "impiantiErrore": senza_fonte(ora, old.get("impianti"))}, False
+
+
+def senza_fonte(ora, dato):
+    """Messaggio quando una fonte non risponde: dice "dato precedente" solo se un dato precedente c'è."""
+    if not dato:
+        return "Fonte non raggiungibile: nessun dato ancora disponibile"
+    return "Fonte non raggiungibile: mostro il dato precedente" + (f" ({ora})" if ora else "")
 
 
 def leggi_dati(c):
@@ -918,8 +925,7 @@ def aggiorna(c):
             errori.append(nome)
             r[nome] = old.get(nome)
             r[nome + "Ora"] = old.get(nome + "Ora")
-            r[nome + "Errore"] = "Fonte non raggiungibile: mostro il dato precedente" + (
-                f" ({old.get(nome + 'Ora')})" if old.get(nome + "Ora") else "")
+            r[nome + "Errore"] = senza_fonte(old.get(nome + "Ora"), old.get(nome))
     n_fonti = len(fonti)
     r["impianti"] = None
     if ha_impianti(c):

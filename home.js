@@ -38,7 +38,7 @@ fetch('riepilogo.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0
       <div class="mute">${i.sottotitolo?esc(i.sottotitolo)+' · ':''}${esc(i.zona)}</div>
       <div class="nums">
         <div><div class="lbl">Impianti aperti</div>${haImp?`<div class="n${att?' ieri':''}">${esc(i.impAperti)}<small> su ${esc(i.impTotale)}</small></div><div class="bar${att?' ieri':''}"><i style="width:${pct(i.impAperti,i.impTotale)}"></i></div>${att?`<div class="attesa">${att}</div>`:''}<div class="dt">${oraImp(i)}</div>`:`<div class="no">n.d.${i.impiantiErrore?' (fonte non raggiungibile)':''}</div>`}</div>
-        <div><div class="lbl">Neve prevista <span class="q">(Open-Meteo, ${esc(q)})</span></div><div class="n">${esc(dec(i.neve3gg))}<small> cm</small></div><div class="dt mute">${esc(i.neve3ggFinestra||'')}</div><div class="dt mute">${esc(dec(i.neve7gg))} cm ${esc(i.neve7ggFinestra||'')}</div></div>
+        <div><div class="lbl">Neve prevista <span class="q">(Open-Meteo, ${esc(q)})</span></div>${i.neve3gg==null?'<div class="no">n.d.</div>':`<div class="n">${esc(dec(i.neve3gg))}<small> cm</small></div><div class="dt mute">${esc(i.neve3ggFinestra||'')}</div><div class="dt mute">${esc(dec(i.neve7gg))} cm ${esc(i.neve7ggFinestra||'')}</div>`}</div>
         <div><div class="lbl">Neve al suolo</div><b>${i.suoloTesto?esc(i.suoloTesto):i.suolo!=null?esc(i.suolo)+' cm':haImp?'<span class="dt mute">non indicata dalla fonte</span>':'n.d.'}</b></div>
         <div><div class="lbl">Valanghe oggi <span class="q">(max zone vicine)</span></div>${i.valanghe?`<b class="${i.valanghe>=4?'v4':''}">${esc(i.valanghe)} ${esc(GR[i.valanghe]||'')}</b>`:'<b>n.d.</b>'}</div>
       </div>

@@ -1,7 +1,7 @@
 {
- "aggiornato": "venerdì 01/01, ore 18:53",
- "aggiornatoIso": "2027-01-01T18:53:29+01:00",
- "aggiornatoCompleto": "venerdì 01/01, ore 18:53",
+ "aggiornato": "venerdì 01/01, ore 19:00",
+ "aggiornatoIso": "2027-01-01T19:00:08+01:00",
+ "aggiornatoCompleto": "venerdì 01/01, ore 19:00",
  "prossimo": "venerdì 01/01, ore 20:27",
  "impianto": {
   "id": "livigno",
@@ -9,32 +9,32 @@
   "sottotitolo": null,
   "zona": "Lombardia, Alta Valtellina",
   "quota": 2200,
-  "notaImpianti": "Tutti gli impianti dello skipass di Livigno (Carosello 3000, Mottolino, Costaccia e campi scuola). Per le piste la fonte dà solo una percentuale: quali sono chiuse non è indicato. La neve è quella dichiarata dalla fonte: il 1° gennaio 2027 il bollettino valanghe di Livigno dava valori diversi (51 cm in valle, 125 in quota).",
+  "notaImpianti": "Tutti gli impianti dello skipass di Livigno (Carosello 3000, Mottolino, Costaccia e campi scuola). Per le piste la fonte dà solo una percentuale: quali sono chiuse non è indicato. La neve è quella dichiarata dalla fonte: il 1° gennaio 2027 il bollettino valanghe di Livigno dava valori diversi (51 cm in valle, 125 in quota), e la fonte indicava l'ultima nevicata in quota al 27/11/2026: il valore in quota è probabilmente vecchio.",
   "puntoMeteo": "centro del comprensorio, a metà tra i versanti di Carosello 3000 e Mottolino"
  },
- "sintesi": "Impianti aperti 31 su 32, piste aperte 95% (skipasslivigno.com, letto il venerdì 01/01, ore 18:53, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato; sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 31 su 32, piste aperte 95% (skipasslivigno.com, letto il venerdì 01/01, ore 19:00, ora del dato non indicata dalla fonte). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 3 marcato; sabato 2 3 marcato.",
  "meteo": null,
  "meteoOra": null,
- "meteoErrore": "Fonte non raggiungibile: mostro il dato precedente",
+ "meteoErrore": "Fonte non raggiungibile: nessun dato ancora disponibile",
  "meteoEcmwf": null,
  "meteoEcmwfOra": null,
- "meteoEcmwfErrore": "Fonte non raggiungibile: mostro il dato precedente",
+ "meteoEcmwfErrore": "Fonte non raggiungibile: nessun dato ancora disponibile",
  "meteoCh2": null,
  "meteoCh2Ora": null,
- "meteoCh2Errore": "Fonte non raggiungibile: mostro il dato precedente",
+ "meteoCh2Errore": "Fonte non raggiungibile: nessun dato ancora disponibile",
  "meteoYr": [
   {
    "giorno": "Venerdì 1",
    "data": "2027-01-01",
-   "finestra": "dalle 18:00 di oggi alle 6 di domani",
+   "finestra": "dalle 19:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 75,
+   "codice": 73,
    "min": -13,
    "max": -6,
-   "neveCm": 2.2,
+   "neveCm": 1.5,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve forte",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -71,16 +71,16 @@
     {
      "nome": "Notte",
      "ore": "18-6",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 12,
-     "oreAttese": 12,
-     "neveCm": 2.2,
+     "stato": "parziale",
+     "dalle": 19,
+     "oreConDati": 11,
+     "oreAttese": 11,
+     "neveCm": 1.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -8,
-     "codice": 75
+     "codice": 73
     }
    ]
   },
@@ -451,7 +451,7 @@
    ]
   }
  ],
- "meteoYrOra": "venerdì 01/01, ore 18:53",
+ "meteoYrOra": "venerdì 01/01, ore 19:00",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -481,7 +481,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-02/2027-01-02-IT-25.json"
   }
  ],
- "valangheOra": "venerdì 01/01, ore 18:53",
+ "valangheOra": "venerdì 01/01, ore 19:00",
  "valangheErrore": null,
  "impianti": {
   "fonte": "skipasslivigno.com",
@@ -536,13 +536,13 @@
   "telecabinaAperta": null,
   "aggiornatoFonte": null,
   "aggiornatoFonteIso": null,
-  "letto": "venerdì 01/01, ore 18:53",
-  "lettoIso": "2027-01-01T18:53+01:00",
+  "letto": "venerdì 01/01, ore 19:00",
+  "lettoIso": "2027-01-01T19:00+01:00",
   "vecchio": false,
   "giornata": null,
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 18:53",
+ "impiantiOra": "venerdì 01/01, ore 19:00",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Livigno",
