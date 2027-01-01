@@ -403,6 +403,8 @@ async function creaVista(dlg, dir) {
     const key = racc ? 'r' + (nRacc++) : 'n' + p.n;
     if (!gruppi.has(key)) gruppi.set(key, { n: racc ? null : p.n, nome: String(p.nome || 'Collegamento').slice(0, 80), sigla: typeof p.sigla === 'string' ? p.sigla.slice(0, 8) : racc ? '' : p.n, chiave: p.chiave === undefined ? p.nome : p.chiave, ignota: !racc && p.chiave === null, colore: racc ? 'raccordo' : p.colore, racc, tratti: [] });
     gruppi.get(key).tratti.push(pts); if (p.stima === true) gruppi.get(key).stima = true; if (p.incerta === true) gruppi.get(key).incerta = true;
+    if (typeof p.nota === 'string') gruppi.get(key).nota = p.nota.slice(0, 300);
+    if (p.misure && p.misure.l > 0 && p.misure.d > 0) gruppi.get(key).misure = { l: +p.misure.l, d: +p.misure.d, fonte: String(p.misure.fonte || 'gestore').slice(0, 60) };
   }
   const piste = [];
   for (const g of gruppi.values()) {
@@ -824,7 +826,7 @@ async function creaVista(dlg, dir) {
       const righeM = mancanti.filter(u => !soloAperte || srcM(u) === 'aperta');
       if (righeM.length) {
         L.append(el('div', 'p3d-grp', 'Non disegnate sul 3D (tracciato non trovato)'));
-        righeM.forEach(u => { const pl = pillola('', srcM(u), true, !!imp && imp.pisteRiservate.has(String(u.chiave || u.nome))); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile', pl, null, srcM(u) === 'chiusa')); });
+        righeM.forEach(u => { const pl = pillola('', srcM(u), true, !!imp && imp.pisteRiservate.has(String(u.chiave || u.nome))); L.append(voce(typeof u.sigla === 'string' ? u.sigla || '●' : u.n, u.colore === 'raccordo' ? '#666' : COLORI[u.colore] || '#666', String(u.nome).slice(0, 80), 'posizione non disponibile' + (typeof u.dove === 'string' ? ' · impianto: ' + u.dove.slice(0, 80) : ''), pl, null, srcM(u) === 'chiusa')); });
       }
       if (!L.children.length) L.append(el('p', 'p3d-vuoto', imp && !imp.pisteNote ? `${imp.fonte} non dice quali piste sono aperte.` : `Nessuna pista aperta ${quando()}.`));
     } else if (scheda === 'r') {
@@ -933,13 +935,17 @@ async function creaVista(dlg, dir) {
       S_.append(x, hd);
       const st = el('div', 'p3d-st'); if (!g.racc) st.append(pillola(g.stato, g.src, true, g.riservata)); if (g.fin) st.append(el('span', 'p3d-mt', 'orario ' + testoFin(g.fin)));
       S_.append(st);
-      stat('Lunghezza', km(pr.lun)); stat('Dislivello', mt(pr.alto[2] - pr.basso[2])); stat('Pendenza max', '~' + Math.round(pr.pmax * 100) + '%');
+      // lunghezza e dislivello del gestore, se il dislivello torna col tracciato disegnato (entro il 20%)
+      const ms = g.misure, calc = pr.alto[2] - pr.basso[2], usaMs = ms && Math.abs(calc / ms.d - 1) <= 0.2;
+      stat('Lunghezza', km(usaMs ? ms.l : pr.lun)); stat('Dislivello', mt(usaMs ? ms.d : calc)); stat('Pendenza max', '~' + Math.round(pr.pmax * 100) + '%');
       stat('Partenza', mt(pr.alto[2])); stat('Arrivo', mt(pr.basso[2])); stat('Per salire', g.salita || '—');
       S_.append(dl);
       if (pr.cat.length > 2) S_.append(disegnaProfilo(pr, COLORI[g.colore] || '#ccc'));
       if (g.fonteOr) righe.push('Orario: ' + g.fonteOr + '.');
       if (g.riservata) righe.push('La fonte la segna "Aperta riservata": può essere occupata da gare o allenamenti (nostra lettura, la fonte non spiega).');
       righe.push('Le frecce gialle indicano il verso di discesa. Quote e pendenze ricavate dal rilievo: approssimate.');
+      if (ms) righe.push(usaMs ? `Lunghezza e dislivello: ${ms.fonte}.` : `Lunghezza e dislivello misurati sul tracciato disegnato; ${ms.fonte} indica ${ms.l} m e ${ms.d} m.`);
+      if (g.nota) righe.push(g.nota);
       if (g.ignota) righe.push('Tracciato e colore da OpenStreetMap: la fonte dello stato non ha questa pista, quindi non sappiamo se è aperta.');
     } else if (s.k === 'r') {
       const r = s.o, bd = el('span', 'p3d-bd', r.tipo[0]); bd.style.background = '#b4530f';

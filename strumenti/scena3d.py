@@ -10,7 +10,7 @@ COL = {'blue': 'blu', 'red': 'rossa', 'black': 'nera', 'novice': 'blu', 'easy': 
 TIPO = {'gondola': 'telecabina', 'chair_lift': 'seggiovia', 'cable_car': 'funivia', 'magic_carpet': 'tapis roulant', 'platter': 'sciovia', 't-bar': 'sciovia', 'drag_lift': 'sciovia'}
 CR = ("Piste e impianti © OpenStreetMap contributors (ODbL) · Rilievo: AWS Terrain Tiles (Copernicus EU-DEM e altre fonti pubbliche)")
 
-STATO = {'cervinia': 'Stato Skilife, orari cervinia.it', 'alagna': 'Stato Skilife, orari Monterosa Ski', 'bormio': 'Stato e orari bormioski.eu', 'san-domenico': 'Stato e orari san-domenico.com', 'livigno': 'Stato e orari skipasslivigno.com'}
+STATO = {'cervinia': 'Stato Skilife, orari cervinia.it', 'alagna': 'Stato Skilife, orari Monterosa Ski', 'bormio': 'Stato e orari bormioski.eu', 'san-domenico': 'Stato e orari san-domenico.com', 'livigno': 'Stato e orari skipasslivigno.com · Misure: carosello3000.com, mottolino.com · Registro piste Regione Lombardia (CC0)'}
 
 # impianti: (nome mostrato, nome in data.json o None se la fonte non lo dà, vie OSM)
 AREE = {
@@ -81,7 +81,7 @@ VT_INCERTE = {'VT 7 Rientro 1'}
 VT_NON_DISEGNATE = [('VT 18', 'Parco Giochi (Valtournenche)', 'PARCO GIOCHI'), ('VT 20', 'Ski Cross (Valtournenche)', 'SKI CROSS')]
 # Impianto per salire dove la vicinanza delle stazioni non basta o sbaglia (scelto guardando tracciati e quote).
 SALITE = {
- 'livigno': {'Nera': 'Valfin Monte Neve (4)', 'Scoiattolo': 'Valfin Monte Neve (4)', 'Autostrada': 'Valfin Monte Neve (4)', 'Ski Wegg': 'Valfin Monte Neve (4)', 'OSM 20 Delle Cime': 'Valfin Monte Neve (4)', 'OSM 24 Paradisin': 'Valfin Monte Neve (4)', 'OSM 25 Planon': 'Valfin Monte Neve (4)', 'OSM 26 Giorgio Rocca': 'Teola Pianoni Bassi (1)', 'OSM 2 Pemonte 2': 'Mottolino (3)',
+ 'livigno': {'Capriolo': 'Mottolino (3)', 'Libellula': 'Monte Sponda (5)', 'Trepalle I': 'Trepalle (8)', 'Nera': 'Valfin Monte Neve (4)', 'Scoiattolo': 'Valfin Monte Neve (4)', 'Autostrada': 'Valfin Monte Neve (4)', 'Ski Wegg': 'Valfin Monte Neve (4)', 'OSM 20 Delle Cime': 'Valfin Monte Neve (4)', 'OSM 24 Paradisin': 'Valfin Monte Neve (4)', 'OSM 25 Planon': 'Valfin Monte Neve (4)', 'OSM 26 Giorgio Rocca': 'Teola Pianoni Bassi (1)', 'OSM 2 Pemonte 2': 'Mottolino (3)',
   'Mottolino I': 'Mottolino (3)', 'Degli amanti': 'Mottolino (3)', 'Ermellini': 'Yepi Lift (7)', 'Passo Eira II': 'Yepi Lift (7)', 'Marmotta': 'Monte Sponda (5)', 'Pernice': 'Monte Sponda (5)', 'Rondinella': 'Monte Sponda (5)', 'Sponda FIS': 'Monte Sponda (5)', 'Sponda': 'Trepalle (8)', 'Trepalle II': 'Trepalle (8)',
   'Blesaccia II': 'Altavista (16)', 'Canalino': 'Altavista (16)', 'Diagonale': 'Altavista (16)', 'Zuelli': 'Altavista (16)', 'Femminile': 'Altavista (16)', 'Centrale': 'Carosello 3000 II (12)', 'Polvere': 'Carosello 3000 II (12)', 'Gessi': 'Federia (14)', 'K.L.': 'Federia (14)', 'Rin': 'Fontane Vetta (19)', 'Bellavista': 'Fontane Vetta (19)',
   'Larice - FIS': 'Tagliede - Costaccia (27)', 'Natale': 'Tagliede - Costaccia (27)', 'Zeta': 'Livigno Centro - Tagliede (25)', 'Valandrea': 'Tagliede - Costaccia (27)', 'Costaccia': 'Tagliede - Costaccia (27)', 'Valandrea I': 'Botarel (29a)', 'Fontana nord': 'Valandrea - Vetta (28)', 'Valle': 'Fontane Vetta (19)', 'Verdolin': 'Trepalle (8)', 'Paramountains': 'Trepalle (8)', 'Federia destra': 'Federia (14)', 'Federia sinistra': 'Federia (14)', 'Cassana': 'Cassana (30)', 'Cunabella': 'Valandrea - Vetta (28)'},
@@ -221,6 +221,14 @@ for ID in sys.argv[2:]:
         for p in g: p['nome'], p['colore'] = m['nome'], m['colore']
     for p in piste:  # colori della cartina 2026-27 (il sito e OSM non li danno tutti)
         if ID == 'san-domenico' and p.get('n') in SD_COL: p['colore'] = SD_COL[p['n']]
+
+    if os.path.exists(os.path.join(R, f'note-{ID}.json')):  # misure dei gestori, note sulle fonti, impianti delle piste non disegnate
+        NO = carica('note-' + ID)
+        for p in piste:
+            if p['n'] in NO['misure']: p['misure'] = NO['misure'][p['n']]
+            if p['n'] in NO['note']: p['nota'] = NO['note'][p['n']]
+        for k, u in UFF.items():
+            if k not in visti and k in NO['impianti']: u['dove'] = ', '.join(NO['impianti'][k])
 
     imp = []
     for nome, chiave, vie in A['impianti']:
