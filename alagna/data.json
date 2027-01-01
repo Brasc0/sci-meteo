@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 7:15",
- "aggiornatoIso": "2027-01-01T07:15:07+01:00",
+ "aggiornato": "venerdì 01/01, ore 8:42",
+ "aggiornatoIso": "2027-01-01T08:42:47+01:00",
  "aggiornatoCompleto": "venerdì 01/01, ore 7:15",
- "prossimo": "venerdì 01/01, ore 7:27",
+ "prossimo": "venerdì 01/01, ore 8:57",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 24 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: giovedì 31/12, ore 17:00, letto venerdì 01/01, ore 7:15). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
+ "sintesi": "Impianti aperti 24 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto venerdì 01/01, ore 8:42). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
@@ -1766,18 +1766,15 @@
    "Champoluc: CIOSAL",
    "Champoluc: COLLE BETTAFORCA"
   ],
-  "pisteRiservate": [
-   "Alagna: MULLERO COMPETITION",
-   "Alagna: RACCORDO COMPETITION"
-  ],
+  "pisteRiservate": [],
   "pisteNd": [],
   "neveSuoloCm": 35,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "giovedì 31/12, ore 17:00",
-  "aggiornatoFonteIso": "2026-12-31T17:00+01:00",
-  "ultimaOraFonteIso": "2026-12-31T17:00+01:00",
-  "letto": "venerdì 01/01, ore 7:15",
-  "lettoIso": "2027-01-01T07:15+01:00",
+  "aggiornatoFonte": "venerdì 01/01, ore 8:00",
+  "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
+  "ultimaOraFonteIso": "2027-01-01T08:00+01:00",
+  "letto": "venerdì 01/01, ore 8:42",
+  "lettoIso": "2027-01-01T08:42+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -1813,11 +1810,11 @@
   ],
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
-   "data": "2026-12-31",
-   "aperti": 20,
+   "data": "2027-01-01",
+   "aperti": 24,
    "totale": 28,
    "piste": {
-    "aperte": 33,
+    "aperte": 42,
     "totale": 63
    },
    "listaAperti": [
@@ -1825,14 +1822,18 @@
     "Alagna: ALAGNA-PIANALUNGA",
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
+    "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
+    "Gressoney: TAPIS ROULANT SANTANNA 2",
     "Gressoney: STAFAL-SANTANNA",
     "Gressoney: MOOS",
     "Gressoney: STAFAL-GABIET",
     "Gressoney: GABIET-LAGO",
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
+    "Gressoney: GABIET-PASSO DEI SALATI",
     "Champoluc: CHAMPOLUC-CREST",
+    "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
     "Champoluc: FONTANEY 2",
     "Champoluc: CREST-ALPE OSTAFA III",
@@ -1846,11 +1847,7 @@
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
     "Alagna: CIMALEGNA-SALATI",
-    "Gressoney: SANTANNA-BETTAFORCA",
-    "Gressoney: TAPIS ROULANT SANTANNA 2",
-    "Gressoney: GABIET-PASSO DEI SALATI",
-    "Gressoney: PASSO DEI SALATI-INDREN",
-    "Champoluc: BETTAFORCA"
+    "Gressoney: PASSO DEI SALATI-INDREN"
    ],
    "pisteChiuse": [
     "Alagna: ALAGNA",
@@ -1864,32 +1861,18 @@
     "Alagna: VARIANTE BODWITCH",
     "Alagna: VARIANTE LAGHETTI",
     "Alagna: MULLERO VARIANTE",
-    "Gressoney: PISTONE BETTA",
     "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
     "Gressoney: BETTA 1",
-    "Gressoney: NERA",
     "Gressoney: DELLE MARMOTTE",
-    "Gressoney: FUN SLOPE Parte Alta",
-    "Gressoney: FUN SLOPE Parte Bassa",
     "Gressoney: CHAMOIS",
     "Gressoney: SEEHORN",
     "Gressoney: SALATI 2",
-    "Gressoney: SALATI",
-    "Gressoney: SALATI VARIANTE",
     "Gressoney: SALATI 1",
-    "Gressoney: COLLE BETTA",
-    "Gressoney: PASSO DEI SALATI",
-    "Champoluc: DEL COLLE",
     "Champoluc: PIAN DE LA SAL",
     "Champoluc: CIOSAL",
     "Champoluc: COLLE BETTAFORCA"
    ],
-   "pisteRiservate": [
-    "Alagna: MULLERO COMPETITION",
-    "Alagna: RACCORDO COMPETITION",
-    "Gressoney: JOLANDA 1",
-    "Champoluc: OSTAFA 2"
-   ],
+   "pisteRiservate": [],
    "pisteNd": [],
    "telecabinaAperta": null,
    "perArea": [
@@ -1905,33 +1888,33 @@
     },
     {
      "nome": "Gressoney",
-     "aperti": 7,
+     "aperti": 10,
      "totale": 11,
      "piste": {
-      "aperte": 11,
+      "aperte": 19,
       "totale": 26
      },
      "neveSuoloCm": 50
     },
     {
      "nome": "Champoluc",
-     "aperti": 9,
+     "aperti": 10,
      "totale": 10,
      "piste": {
-      "aperte": 15,
+      "aperte": 16,
       "totale": 19
      },
      "neveSuoloCm": 35
     }
    ],
-   "aggiornatoFonte": "giovedì 31/12, ore 13:10",
-   "aggiornatoFonteIso": "2026-12-31T13:10+01:00",
-   "letto": "giovedì 31/12, ore 15:58",
-   "lettoIso": "2026-12-31T15:58+01:00"
+   "aggiornatoFonte": "venerdì 01/01, ore 8:00",
+   "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
+   "letto": "venerdì 01/01, ore 8:42",
+   "lettoIso": "2027-01-01T08:42+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 7:15",
+ "impiantiOra": "venerdì 01/01, ore 8:42",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
