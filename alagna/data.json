@@ -1,8 +1,8 @@
 {
- "aggiornato": "venerdì 01/01, ore 8:42",
- "aggiornatoIso": "2027-01-01T08:42:47+01:00",
+ "aggiornato": "venerdì 01/01, ore 9:15",
+ "aggiornatoIso": "2027-01-01T09:15:45+01:00",
  "aggiornatoCompleto": "venerdì 01/01, ore 7:15",
- "prossimo": "venerdì 01/01, ore 8:57",
+ "prossimo": "venerdì 01/01, ore 9:27",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 24 su 28, piste 42 su 63 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto venerdì 01/01, ore 8:42). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
+ "sintesi": "Impianti aperti 25 su 28, piste 41 su 63 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto venerdì 01/01, ore 9:15). Pericolo valanghe, grado massimo tra le zone vicine: venerdì 1 2 moderato.",
  "meteo": [
   {
    "giorno": "Venerdì 1",
@@ -1705,10 +1705,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 24,
+  "aperti": 25,
   "totale": 28,
   "piste": {
-   "aperte": 42,
+   "aperte": 41,
    "totale": 63
   },
   "listaAperti": [
@@ -1716,6 +1716,7 @@
    "Alagna: ALAGNA-PIANALUNGA",
    "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
+   "Alagna: CIMALEGNA-SALATI",
    "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
    "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1740,7 +1741,6 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
-   "Alagna: CIMALEGNA-SALATI",
    "Gressoney: PASSO DEI SALATI-INDREN"
   ],
   "pisteChiuse": [
@@ -1763,6 +1763,7 @@
    "Gressoney: SALATI 2",
    "Gressoney: SALATI 1",
    "Champoluc: PIAN DE LA SAL",
+   "Champoluc: OSTAFA 2",
    "Champoluc: CIOSAL",
    "Champoluc: COLLE BETTAFORCA"
   ],
@@ -1773,13 +1774,13 @@
   "aggiornatoFonte": "venerdì 01/01, ore 8:00",
   "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
   "ultimaOraFonteIso": "2027-01-01T08:00+01:00",
-  "letto": "venerdì 01/01, ore 8:42",
-  "lettoIso": "2027-01-01T08:42+01:00",
+  "letto": "venerdì 01/01, ore 9:15",
+  "lettoIso": "2027-01-01T09:15+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Alagna",
-    "aperti": 4,
+    "aperti": 5,
     "totale": 7,
     "piste": {
      "aperte": 7,
@@ -1802,7 +1803,7 @@
     "aperti": 10,
     "totale": 10,
     "piste": {
-     "aperte": 16,
+     "aperte": 15,
      "totale": 19
     },
     "neveSuoloCm": 35
@@ -1811,10 +1812,10 @@
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 35 cm",
   "giornata": {
    "data": "2027-01-01",
-   "aperti": 24,
+   "aperti": 25,
    "totale": 28,
    "piste": {
-    "aperte": 42,
+    "aperte": 41,
     "totale": 63
    },
    "listaAperti": [
@@ -1822,6 +1823,7 @@
     "Alagna: ALAGNA-PIANALUNGA",
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
+    "Alagna: CIMALEGNA-SALATI",
     "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1846,7 +1848,6 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
-    "Alagna: CIMALEGNA-SALATI",
     "Gressoney: PASSO DEI SALATI-INDREN"
    ],
    "pisteChiuse": [
@@ -1869,6 +1870,7 @@
     "Gressoney: SALATI 2",
     "Gressoney: SALATI 1",
     "Champoluc: PIAN DE LA SAL",
+    "Champoluc: OSTAFA 2",
     "Champoluc: CIOSAL",
     "Champoluc: COLLE BETTAFORCA"
    ],
@@ -1878,7 +1880,7 @@
    "perArea": [
     {
      "nome": "Alagna",
-     "aperti": 4,
+     "aperti": 5,
      "totale": 7,
      "piste": {
       "aperte": 7,
@@ -1901,7 +1903,7 @@
      "aperti": 10,
      "totale": 10,
      "piste": {
-      "aperte": 16,
+      "aperte": 15,
       "totale": 19
      },
      "neveSuoloCm": 35
@@ -1909,12 +1911,12 @@
    ],
    "aggiornatoFonte": "venerdì 01/01, ore 8:00",
    "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
-   "letto": "venerdì 01/01, ore 8:42",
-   "lettoIso": "2027-01-01T08:42+01:00"
+   "letto": "venerdì 01/01, ore 9:15",
+   "lettoIso": "2027-01-01T09:15+01:00"
   },
   "serale": null
  },
- "impiantiOra": "venerdì 01/01, ore 8:42",
+ "impiantiOra": "venerdì 01/01, ore 9:15",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
