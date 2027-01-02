@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 14:51",
- "aggiornatoIso": "2027-01-02T14:51:35+01:00",
- "aggiornatoCompleto": "sabato 02/01, ore 14:51",
- "prossimo": "sabato 02/01, ore 15:12",
+ "aggiornato": "sabato 02/01, ore 15:44",
+ "aggiornatoIso": "2027-01-02T15:44:28+01:00",
+ "aggiornatoCompleto": "sabato 02/01, ore 15:44",
+ "prossimo": "sabato 02/01, ore 16:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,22 +12,22 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 25 su 28, piste 41 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 10:10, letto sabato 02/01, ore 14:51). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 25 su 28, piste 41 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 10:10, letto sabato 02/01, ore 15:44). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 85,
+   "codice": 1,
    "min": -10,
    "max": -3,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Fenomeno più intenso: poco nuvoloso",
    "zero": "1700-1800 m",
-   "zeroOre": "14-18",
+   "zeroOre": "15-18",
    "raffiche": 24,
    "tendenza": false,
    "fasce": [
@@ -49,15 +49,15 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 3,
      "tMedia": -3,
-     "codice": 85
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -442,17 +442,17 @@
    ]
   }
  ],
- "meteoOra": "sabato 02/01, ore 14:51",
+ "meteoOra": "sabato 02/01, ore 15:44",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -15,
-   "max": -2,
+   "max": -3,
    "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0.1,
@@ -480,14 +480,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.1,
-     "probabilita": 79,
-     "tMedia": -4,
+     "probabilita": 73,
+     "tMedia": -5,
      "codice": 85
     },
     {
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 02/01, ore 14:51",
+ "meteoEcmwfOra": "sabato 02/01, ore 15:44",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 2,
    "min": -8,
-   "max": -3,
+   "max": -4,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: parzialmente nuvoloso",
-   "zero": "1600-1800 m",
-   "zeroOre": "14-18",
+   "zero": "1600-1700 m",
+   "zeroOre": "15-18",
    "raffiche": 87,
    "tendenza": false,
    "fasce": [
@@ -911,13 +911,13 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 0,
      "tMedia": -4,
      "codice": 2
     },
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 02/01, ore 14:51",
+ "meteoCh2Ora": "sabato 02/01, ore 15:44",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 14:00 di oggi alle 6 di domani",
+   "finestra": "dalle 15:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -15,
    "max": -3,
-   "neveCm": 0.3,
+   "neveCm": 0.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
@@ -1281,14 +1281,14 @@
      "nome": "Pomeriggio",
      "ore": "12-18",
      "stato": "parziale",
-     "dalle": 14,
-     "oreConDati": 4,
-     "oreAttese": 4,
-     "neveCm": 0.3,
+     "dalle": 15,
+     "oreConDati": 3,
+     "oreAttese": 3,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -4,
+     "tMedia": -5,
      "codice": 85
     },
     {
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 02/01, ore 14:51",
+ "meteoYrOra": "sabato 02/01, ore 15:44",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1694,7 +1694,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-02/2027-01-02-IT-21.json"
   }
  ],
- "valangheOra": "sabato 02/01, ore 14:51",
+ "valangheOra": "sabato 02/01, ore 15:44",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Sabato 02 Gennaio 2027 alle 09:41",
@@ -1781,7 +1781,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 02/01, ore 14:51",
+ "cfvdaOra": "sabato 02/01, ore 15:44",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -1859,8 +1859,8 @@
   "aggiornatoFonte": "sabato 02/01, ore 10:10",
   "aggiornatoFonteIso": "2027-01-02T10:10+01:00",
   "ultimaOraFonteIso": "2027-01-10T10:30+01:00",
-  "letto": "sabato 02/01, ore 14:51",
-  "lettoIso": "2027-01-02T14:51+01:00",
+  "letto": "sabato 02/01, ore 15:44",
+  "lettoIso": "2027-01-02T15:44+01:00",
   "vecchio": false,
   "perArea": [
    {
@@ -2001,12 +2001,12 @@
    ],
    "aggiornatoFonte": "sabato 02/01, ore 10:10",
    "aggiornatoFonteIso": "2027-01-02T10:10+01:00",
-   "letto": "sabato 02/01, ore 14:51",
-   "lettoIso": "2027-01-02T14:51+01:00"
+   "letto": "sabato 02/01, ore 15:44",
+   "lettoIso": "2027-01-02T15:44+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 14:51",
+ "impiantiOra": "sabato 02/01, ore 15:44",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
