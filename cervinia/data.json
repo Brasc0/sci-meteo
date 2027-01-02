@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 10:46",
- "aggiornatoIso": "2027-01-02T10:46:42+01:00",
- "aggiornatoCompleto": "sabato 02/01, ore 10:46",
- "prossimo": "sabato 02/01, ore 11:12",
+ "aggiornato": "sabato 02/01, ore 11:43",
+ "aggiornatoIso": "2027-01-02T11:43:23+01:00",
+ "aggiornatoCompleto": "sabato 02/01, ore 11:43",
+ "prossimo": "sabato 02/01, ore 12:12",
  "impianto": {
   "id": "cervinia",
   "nome": "Cervinia",
@@ -12,36 +12,36 @@
   "notaImpianti": "Lato italiano: Breuil-Cervinia e Valtournenche (somma dei due settori su Skilife), senza Zermatt.",
   "puntoMeteo": "Breuil-Cervinia"
  },
- "sintesi": "Impianti aperti 15 su 23, piste 36 su 73 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 10:24, letto sabato 02/01, ore 10:46). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 17 su 23, piste 42 su 73 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 10:46, letto sabato 02/01, ore 11:43). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -14,
    "max": -6,
-   "neveCm": 0.3,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1900-2100 m",
-   "zeroOre": "10-18",
-   "raffiche": 82,
+   "zeroOre": "11-18",
+   "raffiche": 85,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
-     "neveCm": 0.2,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 100,
+     "probabilita": 98,
      "tMedia": -6,
      "codice": 85
     },
@@ -66,7 +66,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 5,
@@ -83,13 +83,13 @@
    "codice": 85,
    "min": -15,
    "max": -13,
-   "neveCm": 0,
+   "neveCm": 0.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1500-1600 m",
    "zeroOre": "6-18",
-   "raffiche": 82,
+   "raffiche": 74,
    "tendenza": false,
    "fasce": [
     {
@@ -99,7 +99,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.0,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 3,
@@ -118,7 +118,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -13,
-     "codice": 85
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -148,9 +148,9 @@
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
-   "zero": "1400-1600 m",
+   "zero": "1500-1600 m",
    "zeroOre": "6-18",
-   "raffiche": 46,
+   "raffiche": 51,
    "tendenza": false,
    "fasce": [
     {
@@ -164,8 +164,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -15,
-     "codice": 3
+     "tMedia": -14,
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -178,7 +178,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -14,
+     "tMedia": -13,
      "codice": 3
     },
     {
@@ -205,13 +205,13 @@
    "codice": 71,
    "min": -14,
    "max": -4,
-   "neveCm": 1.0,
+   "neveCm": 1.4,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
    "zero": "1500-2000 m",
    "zeroOre": "6-18",
-   "raffiche": 43,
+   "raffiche": 44,
    "tendenza": false,
    "fasce": [
     {
@@ -240,7 +240,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 2,
      "tMedia": -8,
-     "codice": 0
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -249,7 +249,7 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 1.0,
+     "neveCm": 1.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 19,
@@ -265,14 +265,14 @@
    "oggiDaAdesso": false,
    "codice": 71,
    "min": -4,
-   "max": 0,
-   "neveCm": 0.1,
+   "max": -2,
+   "neveCm": 0.3,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: neve debole",
    "zero": "2200-2400 m",
    "zeroOre": "6-18",
-   "raffiche": 75,
+   "raffiche": 48,
    "tendenza": true,
    "fasce": [
     {
@@ -282,12 +282,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 23,
      "tMedia": -3,
-     "codice": 1
+     "codice": 71
     },
     {
      "nome": "Pomeriggio",
@@ -314,8 +314,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 18,
-     "tMedia": -2,
-     "codice": 71
+     "tMedia": -3,
+     "codice": 2
     }
    ]
   },
@@ -331,7 +331,7 @@
    "neveTracce": false,
    "pioggiaMm": 1.8,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
-   "zero": "2500-2700 m",
+   "zero": "2400-2700 m",
    "zeroOre": "6-18",
    "raffiche": 124,
    "tendenza": true,
@@ -442,21 +442,21 @@
    ]
   }
  ],
- "meteoOra": "sabato 02/01, ore 10:46",
+ "meteoOra": "sabato 02/01, ore 11:43",
  "meteoErrore": null,
  "meteoEcmwf": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
-   "codice": 73,
+   "codice": 71,
    "min": -17,
    "max": -6,
-   "neveCm": 1.5,
+   "neveCm": 1.3,
    "neveTracce": false,
    "pioggiaMm": 0.1,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve debole",
    "zero": null,
    "zeroOre": null,
    "raffiche": 56,
@@ -466,15 +466,15 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
-     "neveCm": 0.3,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
+     "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
-     "tMedia": -7,
-     "codice": 73
+     "tMedia": -6,
+     "codice": 71
     },
     {
      "nome": "Pomeriggio",
@@ -873,23 +873,23 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 02/01, ore 10:46",
+ "meteoEcmwfOra": "sabato 02/01, ore 11:43",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 73,
    "min": -15,
    "max": -7,
-   "neveCm": 3.1,
+   "neveCm": 2.9,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: neve moderata",
+   "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: neve moderata",
    "zero": "1800-2000 m",
-   "zeroOre": "10-18",
+   "zeroOre": "11-18",
    "raffiche": 87,
    "tendenza": false,
    "fasce": [
@@ -897,13 +897,13 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
-     "neveCm": 0.5,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 100,
+     "probabilita": 90,
      "tMedia": -9,
      "codice": 73
     },
@@ -1243,18 +1243,18 @@
    ]
   }
  ],
- "meteoCh2Ora": "sabato 02/01, ore 10:46",
+ "meteoCh2Ora": "sabato 02/01, ore 11:43",
  "meteoCh2Errore": null,
  "meteoYr": [
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
-   "finestra": "dalle 10:00 di oggi alle 6 di domani",
+   "finestra": "dalle 11:00 di oggi alle 6 di domani",
    "oggiDaAdesso": true,
    "codice": 85,
    "min": -16,
    "max": -6,
-   "neveCm": 2.4,
+   "neveCm": 2.2,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
@@ -1267,10 +1267,10 @@
      "nome": "Mattina",
      "ore": "6-12",
      "stato": "parziale",
-     "dalle": 10,
-     "oreConDati": 2,
-     "oreAttese": 2,
-     "neveCm": 0.4,
+     "dalle": 11,
+     "oreConDati": 1,
+     "oreAttese": 1,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1674,7 +1674,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 02/01, ore 10:46",
+ "meteoYrOra": "sabato 02/01, ore 11:43",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1691,7 +1691,7 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-02/2027-01-02-IT-23.json"
   }
  ],
- "valangheOra": "sabato 02/01, ore 10:46",
+ "valangheOra": "sabato 02/01, ore 11:43",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Sabato 02 Gennaio 2027 alle 09:41",
@@ -1778,14 +1778,14 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 02/01, ore 10:46",
+ "cfvdaOra": "sabato 02/01, ore 11:43",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 15,
+  "aperti": 17,
   "totale": 23,
   "piste": {
-   "aperte": 36,
+   "aperte": 42,
    "totale": 73
   },
   "listaAperti": [
@@ -1795,25 +1795,25 @@
    "C - PANCHERON",
    "E - CRETAZ",
    "H - CAMPETTO",
+   "N - PLAN MAISON",
    "PLAN-MAISON - PLAN-MAISON",
    "T - PLAN MAISON - LAGHI CIME BIANCHE",
    "T-CAMPETTO - TAPPETO CAMPETTO",
-   "Valtournenche: B - Buffalo",
    "Valtournenche: C - Segg. Becca d'Aran",
    "Valtournenche: D - Desert",
    "Valtournenche: D - Salette",
    "Valtournenche: E - Segg. La Motta",
-   "Valtournenche: F - Segg. Bec Carre"
+   "Valtournenche: F - Segg. Bec Carre",
+   "Valtournenche: G - Segg. DuCol",
+   "Valtournenche: H - SG h GRAN SOMETTA"
   ],
   "listaChiusi": [
    "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
    "G - CIELO ALTO",
-   "N - PLAN MAISON",
    "O - FORNET",
    "P - BONTADINI",
    "Z - LAGO GOILLET",
-   "Valtournenche: G - Segg. DuCol",
-   "Valtournenche: H - SG h GRAN SOMETTA"
+   "Valtournenche: B - Buffalo"
   ],
   "pisteChiuse": [
    "MURO EUROPA",
@@ -1823,7 +1823,10 @@
    "CRETAZ V - PLAN TORRETTE",
    "NERA CERVINO",
    "VALLONE",
+   "TEODULO-BONTADINI",
    "GRAN ROC",
+   "PLATEAU ROSA' - TEODULO",
+   "VENTINA - CIME BIANCHE LAGHI",
    "VENTINA GHIAC",
    "COPPA DEL MONDO",
    "MORENE FURGG",
@@ -1838,50 +1841,41 @@
   ],
   "pisteRiservate": [],
   "pisteNd": [
-   "ALPE GIOMEIN2",
    "VENTINA-COL C",
    "GRAN SOMETTA 1",
    "GRAN SOMETTA 3",
    "GRAN SOMETTA 2",
    "GASPARD",
-   "PLAN TORRETTE",
    "BONTADINI 2",
    "FORNET 2",
-   "TEODULO-BONTADINI",
    "FORNET 1",
-   "PLAN MAIS.1",
-   "PLATEAU ROSA' - TEODULO",
-   "THEOD-PLAN M",
-   "VENTINA - CIME BIANCHE LAGHI",
-   "Valtournenche: DU COL",
-   "Valtournenche: GRAN SOMETTA",
-   "Valtournenche: GRAN LAGO"
+   "THEOD-PLAN M"
   ],
   "neveSuoloCm": 70,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "sabato 02/01, ore 10:24",
-  "aggiornatoFonteIso": "2027-01-02T10:24+01:00",
-  "ultimaOraFonteIso": "2027-01-02T10:26+01:00",
-  "letto": "sabato 02/01, ore 10:46",
-  "lettoIso": "2027-01-02T10:46+01:00",
+  "aggiornatoFonte": "sabato 02/01, ore 10:46",
+  "aggiornatoFonteIso": "2027-01-02T10:46+01:00",
+  "ultimaOraFonteIso": "2027-01-02T10:49+01:00",
+  "letto": "sabato 02/01, ore 11:43",
+  "lettoIso": "2027-01-02T11:43+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Breuil-Cervinia",
-    "aperti": 9,
+    "aperti": 10,
     "totale": 15,
     "piste": {
-     "aperte": 24,
+     "aperte": 27,
      "totale": 50
     },
     "neveSuoloCm": 70
    },
    {
     "nome": "Valtournenche",
-    "aperti": 6,
+    "aperti": 7,
     "totale": 8,
     "piste": {
-     "aperte": 12,
+     "aperte": 15,
      "totale": 23
     },
     "neveSuoloCm": 15
@@ -1890,10 +1884,10 @@
   "neveSuoloTesto": "Breuil-Cervinia 70 cm, Valtournenche 15 cm",
   "giornata": {
    "data": "2027-01-02",
-   "aperti": 15,
+   "aperti": 17,
    "totale": 23,
    "piste": {
-    "aperte": 36,
+    "aperte": 42,
     "totale": 73
    },
    "listaAperti": [
@@ -1903,25 +1897,25 @@
     "C - PANCHERON",
     "E - CRETAZ",
     "H - CAMPETTO",
+    "N - PLAN MAISON",
     "PLAN-MAISON - PLAN-MAISON",
     "T - PLAN MAISON - LAGHI CIME BIANCHE",
     "T-CAMPETTO - TAPPETO CAMPETTO",
-    "Valtournenche: B - Buffalo",
     "Valtournenche: C - Segg. Becca d'Aran",
     "Valtournenche: D - Desert",
     "Valtournenche: D - Salette",
     "Valtournenche: E - Segg. La Motta",
-    "Valtournenche: F - Segg. Bec Carre"
+    "Valtournenche: F - Segg. Bec Carre",
+    "Valtournenche: G - Segg. DuCol",
+    "Valtournenche: H - SG h GRAN SOMETTA"
    ],
    "listaChiusi": [
     "F - LAGHI CIME BIANCHE - PLATEAU ROSA'",
     "G - CIELO ALTO",
-    "N - PLAN MAISON",
     "O - FORNET",
     "P - BONTADINI",
     "Z - LAGO GOILLET",
-    "Valtournenche: G - Segg. DuCol",
-    "Valtournenche: H - SG h GRAN SOMETTA"
+    "Valtournenche: B - Buffalo"
    ],
    "pisteChiuse": [
     "MURO EUROPA",
@@ -1931,7 +1925,10 @@
     "CRETAZ V - PLAN TORRETTE",
     "NERA CERVINO",
     "VALLONE",
+    "TEODULO-BONTADINI",
     "GRAN ROC",
+    "PLATEAU ROSA' - TEODULO",
+    "VENTINA - CIME BIANCHE LAGHI",
     "VENTINA GHIAC",
     "COPPA DEL MONDO",
     "MORENE FURGG",
@@ -1946,56 +1943,47 @@
    ],
    "pisteRiservate": [],
    "pisteNd": [
-    "ALPE GIOMEIN2",
     "VENTINA-COL C",
     "GRAN SOMETTA 1",
     "GRAN SOMETTA 3",
     "GRAN SOMETTA 2",
     "GASPARD",
-    "PLAN TORRETTE",
     "BONTADINI 2",
     "FORNET 2",
-    "TEODULO-BONTADINI",
     "FORNET 1",
-    "PLAN MAIS.1",
-    "PLATEAU ROSA' - TEODULO",
-    "THEOD-PLAN M",
-    "VENTINA - CIME BIANCHE LAGHI",
-    "Valtournenche: DU COL",
-    "Valtournenche: GRAN SOMETTA",
-    "Valtournenche: GRAN LAGO"
+    "THEOD-PLAN M"
    ],
    "telecabinaAperta": null,
    "perArea": [
     {
      "nome": "Breuil-Cervinia",
-     "aperti": 9,
+     "aperti": 10,
      "totale": 15,
      "piste": {
-      "aperte": 24,
+      "aperte": 27,
       "totale": 50
      },
      "neveSuoloCm": 70
     },
     {
      "nome": "Valtournenche",
-     "aperti": 6,
+     "aperti": 7,
      "totale": 8,
      "piste": {
-      "aperte": 12,
+      "aperte": 15,
       "totale": 23
      },
      "neveSuoloCm": 15
     }
    ],
-   "aggiornatoFonte": "sabato 02/01, ore 10:24",
-   "aggiornatoFonteIso": "2027-01-02T10:24+01:00",
-   "letto": "sabato 02/01, ore 10:46",
-   "lettoIso": "2027-01-02T10:46+01:00"
+   "aggiornatoFonte": "sabato 02/01, ore 10:46",
+   "aggiornatoFonteIso": "2027-01-02T10:46+01:00",
+   "letto": "sabato 02/01, ore 11:43",
+   "lettoIso": "2027-01-02T11:43+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 10:46",
+ "impiantiOra": "sabato 02/01, ore 11:43",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Cervinia e Alta Valpelline",
