@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 9:35",
- "aggiornatoIso": "2027-01-02T09:35:39+01:00",
+ "aggiornato": "sabato 02/01, ore 10:16",
+ "aggiornatoIso": "2027-01-02T10:16:08+01:00",
  "aggiornatoCompleto": "sabato 02/01, ore 6:59",
- "prossimo": "sabato 02/01, ore 9:42",
+ "prossimo": "sabato 02/01, ore 11:12",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 22 su 28, piste 39 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 8:40, letto sabato 02/01, ore 9:35). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 23 su 28, piste 37 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 9:40, letto sabato 02/01, ore 10:16). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 2",
@@ -1705,10 +1705,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 22,
+  "aperti": 23,
   "totale": 28,
   "piste": {
-   "aperte": 39,
+   "aperte": 37,
    "totale": 63
   },
   "listaAperti": [
@@ -1716,6 +1716,7 @@
    "Alagna: ALAGNA-PIANALUNGA",
    "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
+   "Alagna: CIMALEGNA-SALATI",
    "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
    "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1738,7 +1739,6 @@
   "listaChiusi": [
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
-   "Alagna: CIMALEGNA-SALATI",
    "Gressoney: GABIET-PASSO DEI SALATI",
    "Gressoney: PASSO DEI SALATI-INDREN",
    "Champoluc: BETTAFORCA"
@@ -1758,6 +1758,8 @@
    "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
    "Gressoney: BETTA 1",
    "Gressoney: DELLE MARMOTTE",
+   "Gressoney: FUN SLOPE Parte Alta",
+   "Gressoney: FUN SLOPE Parte Bassa",
    "Gressoney: CHAMOIS",
    "Gressoney: SALATI 2",
    "Gressoney: SALATI 1",
@@ -1780,16 +1782,16 @@
   ],
   "neveSuoloCm": 30,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "sabato 02/01, ore 8:40",
-  "aggiornatoFonteIso": "2027-01-02T08:40+01:00",
-  "ultimaOraFonteIso": "2027-01-02T09:20+01:00",
-  "letto": "sabato 02/01, ore 9:35",
-  "lettoIso": "2027-01-02T09:35+01:00",
+  "aggiornatoFonte": "sabato 02/01, ore 9:40",
+  "aggiornatoFonteIso": "2027-01-02T09:40+01:00",
+  "ultimaOraFonteIso": "2027-01-02T10:10+01:00",
+  "letto": "sabato 02/01, ore 10:16",
+  "lettoIso": "2027-01-02T10:16+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Alagna",
-    "aperti": 4,
+    "aperti": 5,
     "totale": 7,
     "piste": {
      "aperte": 7,
@@ -1802,7 +1804,7 @@
     "aperti": 9,
     "totale": 11,
     "piste": {
-     "aperte": 17,
+     "aperte": 15,
      "totale": 26
     },
     "neveSuoloCm": 50
@@ -1821,10 +1823,10 @@
   "neveSuoloTesto": "Alagna 50 cm, Gressoney 50 cm, Champoluc 30 cm",
   "giornata": {
    "data": "2027-01-02",
-   "aperti": 22,
+   "aperti": 23,
    "totale": 28,
    "piste": {
-    "aperte": 39,
+    "aperte": 37,
     "totale": 63
    },
    "listaAperti": [
@@ -1832,6 +1834,7 @@
     "Alagna: ALAGNA-PIANALUNGA",
     "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
+    "Alagna: CIMALEGNA-SALATI",
     "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
     "Gressoney: TAPIS ROULANT SANTANNA 2",
@@ -1854,7 +1857,6 @@
    "listaChiusi": [
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
-    "Alagna: CIMALEGNA-SALATI",
     "Gressoney: GABIET-PASSO DEI SALATI",
     "Gressoney: PASSO DEI SALATI-INDREN",
     "Champoluc: BETTAFORCA"
@@ -1874,6 +1876,8 @@
     "Gressoney: DIRETTA STAFFAL ALLENAMENTO",
     "Gressoney: BETTA 1",
     "Gressoney: DELLE MARMOTTE",
+    "Gressoney: FUN SLOPE Parte Alta",
+    "Gressoney: FUN SLOPE Parte Bassa",
     "Gressoney: CHAMOIS",
     "Gressoney: SALATI 2",
     "Gressoney: SALATI 1",
@@ -1898,7 +1902,7 @@
    "perArea": [
     {
      "nome": "Alagna",
-     "aperti": 4,
+     "aperti": 5,
      "totale": 7,
      "piste": {
       "aperte": 7,
@@ -1911,7 +1915,7 @@
      "aperti": 9,
      "totale": 11,
      "piste": {
-      "aperte": 17,
+      "aperte": 15,
       "totale": 26
      },
      "neveSuoloCm": 50
@@ -1927,14 +1931,14 @@
      "neveSuoloCm": 30
     }
    ],
-   "aggiornatoFonte": "sabato 02/01, ore 8:40",
-   "aggiornatoFonteIso": "2027-01-02T08:40+01:00",
-   "letto": "sabato 02/01, ore 9:35",
-   "lettoIso": "2027-01-02T09:35+01:00"
+   "aggiornatoFonte": "sabato 02/01, ore 9:40",
+   "aggiornatoFonteIso": "2027-01-02T09:40+01:00",
+   "letto": "sabato 02/01, ore 10:16",
+   "lettoIso": "2027-01-02T10:16+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 9:35",
+ "impiantiOra": "sabato 02/01, ore 10:16",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
