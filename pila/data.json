@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 0:38",
- "aggiornatoIso": "2027-01-02T00:38:36+01:00",
- "aggiornatoCompleto": "sabato 02/01, ore 0:38",
- "prossimo": "sabato 02/01, ore 6:20",
+ "aggiornato": "sabato 02/01, ore 6:59",
+ "aggiornatoIso": "2027-01-02T06:59:19+01:00",
+ "aggiornatoCompleto": "sabato 02/01, ore 6:59",
+ "prossimo": "sabato 02/01, ore 7:27",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,84 +12,23 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto sabato 02/01, ore 0:38). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto sabato 02/01, ore 6:59). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
-  {
-   "giorno": "Venerdì 1",
-   "data": "2027-01-01",
-   "finestra": "dalle 0:00 alle 6 di oggi",
-   "oggiDaAdesso": true,
-   "codice": 73,
-   "min": -4,
-   "max": -2,
-   "neveCm": 3.3,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": "1600 m",
-   "zeroOre": "dalle 0 alle 6",
-   "raffiche": 18,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "parziale",
-     "dalle": 0,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 3.3,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 98,
-     "tMedia": -3,
-     "codice": 73
-    }
-   ]
-  },
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 85,
-   "min": -8,
+   "min": -9,
    "max": -1,
-   "neveCm": 2.8,
+   "neveCm": 1.4,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
+   "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: rovesci di neve deboli",
    "zero": "1600-1700 m",
    "zeroOre": "6-18",
-   "raffiche": 34,
+   "raffiche": 37,
    "tendenza": false,
    "fasce": [
     {
@@ -99,7 +38,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.2,
+     "neveCm": 0.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -113,10 +52,10 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.8,
+     "neveCm": 0.6,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 93,
+     "probabilita": 100,
      "tMedia": -2,
      "codice": 85
     },
@@ -127,10 +66,10 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.8,
+     "neveCm": 0.2,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 20,
+     "probabilita": 10,
      "tMedia": -7,
      "codice": 85
     }
@@ -141,14 +80,75 @@
    "data": "2027-01-03",
    "finestra": "dalle 6 di domenica alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 2,
+   "codice": 3,
    "min": -11,
    "max": -7,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "neve": "Fenomeno più intenso: coperto",
    "zero": "1200-1300 m",
+   "zeroOre": "6-18",
+   "raffiche": 26,
+   "tendenza": false,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 6,
+     "oreAttese": 6,
+     "neveCm": 0.0,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -9,
+     "codice": 3
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 6,
+     "oreAttese": 6,
+     "neveCm": 0.0,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -7,
+     "codice": 1
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 12,
+     "oreAttese": 12,
+     "neveCm": 0.0,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -10,
+     "codice": 2
+    }
+   ]
+  },
+  {
+   "giorno": "Lunedì 4",
+   "data": "2027-01-04",
+   "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
+   "oggiDaAdesso": false,
+   "codice": 2,
+   "min": -11,
+   "max": -6,
+   "neveCm": 0,
+   "neveTracce": false,
+   "pioggiaMm": 0,
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "900-1200 m",
    "zeroOre": "6-18",
    "raffiche": 30,
    "tendenza": false,
@@ -164,69 +164,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -9,
-     "codice": 2
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -8,
-     "codice": 2
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 12,
-     "oreAttese": 12,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
      "tMedia": -10,
-     "codice": 1
-    }
-   ]
-  },
-  {
-   "giorno": "Lunedì 4",
-   "data": "2027-01-04",
-   "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
-   "oggiDaAdesso": false,
-   "codice": 0,
-   "min": -11,
-   "max": -6,
-   "neveCm": 0,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: sereno",
-   "zero": "900-1200 m",
-   "zeroOre": "6-18",
-   "raffiche": 24,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -11,
-     "codice": 0
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -240,7 +179,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -7,
-     "codice": 0
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -263,16 +202,16 @@
    "data": "2027-01-05",
    "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
+   "codice": 3,
    "min": -10,
-   "max": -2,
-   "neveCm": 0.1,
+   "max": -3,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: neve debole",
-   "zero": "1000-1400 m",
+   "neve": "Fenomeno più intenso: coperto",
+   "zero": "900-1400 m",
    "zeroOre": "6-18",
-   "raffiche": 30,
+   "raffiche": 32,
    "tendenza": false,
    "fasce": [
     {
@@ -287,7 +226,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -9,
-     "codice": 2
+     "codice": 1
     },
     {
      "nome": "Pomeriggio",
@@ -299,9 +238,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 0,
-     "tMedia": -5,
-     "codice": 2
+     "probabilita": 2,
+     "tMedia": -4,
+     "codice": 1
     },
     {
      "nome": "Notte",
@@ -310,12 +249,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 9,
+     "probabilita": 10,
      "tMedia": -4,
-     "codice": 71
+     "codice": 3
     }
    ]
   },
@@ -324,14 +263,14 @@
    "data": "2027-01-06",
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
-   "min": -1,
-   "max": 3,
-   "neveCm": 0.1,
+   "codice": 61,
+   "min": -2,
+   "max": 4,
+   "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0.5,
-   "neve": "Fenomeno più intenso: neve debole",
-   "zero": "1800-2300 m",
+   "neve": "Fenomeno più intenso: pioggia debole",
+   "zero": "1800-2100 m",
    "zeroOre": "6-18",
    "raffiche": 35,
    "tendenza": true,
@@ -343,12 +282,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 10,
-     "tMedia": 0,
-     "codice": 71
+     "tMedia": -1,
+     "codice": 0
     },
     {
      "nome": "Pomeriggio",
@@ -360,9 +299,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 6,
+     "probabilita": 8,
      "tMedia": 3,
-     "codice": 2
+     "codice": 0
     },
     {
      "nome": "Notte",
@@ -374,7 +313,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.5,
-     "probabilita": 22,
+     "probabilita": 14,
      "tMedia": 2,
      "codice": 61
     }
@@ -407,7 +346,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 1.5,
-     "probabilita": 47,
+     "probabilita": 23,
      "tMedia": 3,
      "codice": 61
     },
@@ -421,7 +360,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 10.5,
-     "probabilita": 56,
+     "probabilita": 43,
      "tMedia": 3,
      "codice": 63
     },
@@ -435,7 +374,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 11.2,
-     "probabilita": 61,
+     "probabilita": 66,
      "tMedia": 0,
      "codice": 63
     }
@@ -453,7 +392,7 @@
    "neveTracce": false,
    "pioggiaMm": 0.8,
    "neve": "Neve soprattutto: pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
-   "zero": "1300-2800 m",
+   "zero": "1100-1700 m",
    "zeroOre": "6-18",
    "raffiche": 65,
    "tendenza": true,
@@ -468,7 +407,7 @@
      "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.1,
-     "probabilita": 62,
+     "probabilita": 61,
      "tMedia": -6,
      "codice": 1
     },
@@ -482,7 +421,7 @@
      "neveCm": 0.8,
      "neveTracce": false,
      "pioggiaMm": 0.6,
-     "probabilita": 60,
+     "probabilita": 50,
      "tMedia": -1,
      "codice": 85
     },
@@ -503,70 +442,9 @@
    ]
   }
  ],
- "meteoOra": "sabato 02/01, ore 0:38",
+ "meteoOra": "sabato 02/01, ore 6:59",
  "meteoErrore": null,
  "meteoEcmwf": [
-  {
-   "giorno": "Venerdì 1",
-   "data": "2027-01-01",
-   "finestra": "dalle 0:00 alle 6 di oggi",
-   "oggiDaAdesso": true,
-   "codice": 73,
-   "min": -2,
-   "max": 0,
-   "neveCm": 3.2,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": null,
-   "zeroOre": null,
-   "raffiche": 60,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "parziale",
-     "dalle": 0,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 3.2,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 100,
-     "tMedia": -1,
-     "codice": 73
-    }
-   ]
-  },
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
@@ -574,14 +452,14 @@
    "oggiDaAdesso": false,
    "codice": 85,
    "min": -14,
-   "max": -1,
-   "neveCm": 4.3,
+   "max": 0,
+   "neveCm": 5.7,
    "neveTracce": false,
-   "pioggiaMm": 0.3,
+   "pioggiaMm": 1.5,
    "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 45,
+   "raffiche": 41,
    "tendenza": false,
    "fasce": [
     {
@@ -591,7 +469,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 2.7,
+     "neveCm": 3.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 100,
@@ -605,12 +483,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.0,
+     "neveCm": 1.5,
      "neveTracce": false,
-     "pioggiaMm": 0.0,
+     "pioggiaMm": 0.7,
      "probabilita": 100,
      "tMedia": -2,
-     "codice": 73
+     "codice": 85
     },
     {
      "nome": "Notte",
@@ -619,10 +497,10 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.6,
+     "neveCm": 0.8,
      "neveTracce": false,
-     "pioggiaMm": 0.3,
-     "probabilita": 99,
+     "pioggiaMm": 0.8,
+     "probabilita": 90,
      "tMedia": -11,
      "codice": 85
     }
@@ -642,7 +520,7 @@
    "neve": "Fenomeno più intenso: nebbia",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 28,
+   "raffiche": 29,
    "tendenza": false,
    "fasce": [
     {
@@ -655,8 +533,8 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 6,
-     "tMedia": -13,
+     "probabilita": 18,
+     "tMedia": -12,
      "codice": 3
     },
     {
@@ -671,7 +549,7 @@
      "pioggiaMm": 0.0,
      "probabilita": 0,
      "tMedia": -8,
-     "codice": 2
+     "codice": 3
     },
     {
      "nome": "Notte",
@@ -694,82 +572,35 @@
    "data": "2027-01-04",
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 71,
-   "min": -20,
-   "max": -6,
-   "neveCm": 0.1,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: neve debole",
-   "zero": null,
-   "zeroOre": null,
-   "raffiche": 42,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 12,
-     "tMedia": -17,
-     "codice": 3
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.1,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 12,
-     "tMedia": -7,
-     "codice": 71
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 12,
-     "oreAttese": 12,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 4,
-     "tMedia": -12,
-     "codice": 45
-    }
-   ]
-  },
-  {
-   "giorno": "Martedì 5",
-   "data": "2027-01-05",
-   "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
-   "oggiDaAdesso": false,
    "codice": 45,
-   "min": -22,
-   "max": -1,
+   "min": -19,
+   "max": -6,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: nebbia",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 33,
+   "raffiche": 36,
    "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
      "ore": "6-12",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 6,
+     "oreAttese": 6,
+     "neveCm": 0.0,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 0,
+     "tMedia": -16,
+     "codice": 2
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
      "stato": "intera",
      "dalle": null,
      "oreConDati": 6,
@@ -778,21 +609,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 2,
-     "tMedia": -19,
-     "codice": 45
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "intera",
-     "dalle": null,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.0,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 7,
-     "tMedia": -3,
+     "tMedia": -7,
      "codice": 2
     },
     {
@@ -805,28 +622,28 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 32,
-     "tMedia": -5,
-     "codice": 3
+     "probabilita": 6,
+     "tMedia": -15,
+     "codice": 45
     }
    ]
   },
   {
-   "giorno": "Mercoledì 6",
-   "data": "2027-01-06",
-   "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
+   "giorno": "Martedì 5",
+   "data": "2027-01-05",
+   "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
-   "min": -1,
-   "max": 2,
-   "neveCm": 0,
+   "codice": 73,
+   "min": -23,
+   "max": -2,
+   "neveCm": 1.8,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
    "zero": null,
    "zeroOre": null,
-   "raffiche": 39,
-   "tendenza": true,
+   "raffiche": 37,
+   "tendenza": false,
    "fasce": [
     {
      "nome": "Mattina",
@@ -838,9 +655,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 35,
-     "tMedia": 0,
-     "codice": 3
+     "probabilita": 0,
+     "tMedia": -20,
+     "codice": 45
     },
     {
      "nome": "Pomeriggio",
@@ -852,9 +669,70 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 30,
-     "tMedia": 2,
+     "probabilita": 4,
+     "tMedia": -4,
      "codice": 3
+    },
+    {
+     "nome": "Notte",
+     "ore": "18-6",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 12,
+     "oreAttese": 12,
+     "neveCm": 1.8,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 29,
+     "tMedia": -5,
+     "codice": 73
+    }
+   ]
+  },
+  {
+   "giorno": "Mercoledì 6",
+   "data": "2027-01-06",
+   "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
+   "oggiDaAdesso": false,
+   "codice": 71,
+   "min": -5,
+   "max": 3,
+   "neveCm": 0.1,
+   "neveTracce": false,
+   "pioggiaMm": 0,
+   "neve": "Fenomeno più intenso: neve debole",
+   "zero": null,
+   "zeroOre": null,
+   "raffiche": 32,
+   "tendenza": true,
+   "fasce": [
+    {
+     "nome": "Mattina",
+     "ore": "6-12",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 6,
+     "oreAttese": 6,
+     "neveCm": 0.1,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 29,
+     "tMedia": 0,
+     "codice": 71
+    },
+    {
+     "nome": "Pomeriggio",
+     "ore": "12-18",
+     "stato": "intera",
+     "dalle": null,
+     "oreConDati": 6,
+     "oreAttese": 6,
+     "neveCm": 0.0,
+     "neveTracce": false,
+     "pioggiaMm": 0.0,
+     "probabilita": 22,
+     "tMedia": 2,
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -866,9 +744,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 34,
-     "tMedia": 0,
-     "codice": 3
+     "probabilita": 31,
+     "tMedia": -3,
+     "codice": 45
     }
    ]
   },
@@ -879,10 +757,10 @@
    "oggiDaAdesso": false,
    "codice": 85,
    "min": -2,
-   "max": 3,
+   "max": 5,
    "neveCm": 0.6,
    "neveTracce": false,
-   "pioggiaMm": 14.6,
+   "pioggiaMm": 3.5,
    "neve": "Neve soprattutto: notte. Fenomeno più intenso: rovesci di neve deboli",
    "zero": null,
    "zeroOre": null,
@@ -898,10 +776,10 @@
      "oreAttese": 6,
      "neveCm": 0.0,
      "neveTracce": false,
-     "pioggiaMm": 6.0,
-     "probabilita": 51,
+     "pioggiaMm": 0.3,
+     "probabilita": 36,
      "tMedia": 2,
-     "codice": 80
+     "codice": 51
     },
     {
      "nome": "Pomeriggio",
@@ -912,10 +790,10 @@
      "oreAttese": 6,
      "neveCm": 0.0,
      "neveTracce": false,
-     "pioggiaMm": 6.9,
-     "probabilita": 77,
-     "tMedia": 3,
-     "codice": 80
+     "pioggiaMm": 1.9,
+     "probabilita": 45,
+     "tMedia": 4,
+     "codice": 53
     },
     {
      "nome": "Notte",
@@ -926,7 +804,7 @@
      "oreAttese": 12,
      "neveCm": 0.6,
      "neveTracce": false,
-     "pioggiaMm": 1.7,
+     "pioggiaMm": 1.3,
      "probabilita": 82,
      "tMedia": 0,
      "codice": 85
@@ -995,79 +873,18 @@
    ]
   }
  ],
- "meteoEcmwfOra": "sabato 02/01, ore 0:38",
+ "meteoEcmwfOra": "sabato 02/01, ore 6:59",
  "meteoEcmwfErrore": null,
  "meteoCh2": [
-  {
-   "giorno": "Venerdì 1",
-   "data": "2027-01-01",
-   "finestra": "dalle 0:00 alle 6 di oggi",
-   "oggiDaAdesso": true,
-   "codice": 73,
-   "min": -3,
-   "max": -3,
-   "neveCm": 0.5,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": "1600 m",
-   "zeroOre": "dalle 0 alle 6",
-   "raffiche": 46,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "parziale",
-     "dalle": 0,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 0.5,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": 62,
-     "tMedia": -3,
-     "codice": 73
-    }
-   ]
-  },
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
    "finestra": "dalle 6 di sabato alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 73,
-   "min": -8,
+   "min": -9,
    "max": -1,
-   "neveCm": 1.7,
+   "neveCm": 2.1,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Neve soprattutto: mattina. Fenomeno più intenso: neve moderata",
@@ -1083,10 +900,10 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.5,
+     "neveCm": 2.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 86,
+     "probabilita": 100,
      "tMedia": -3,
      "codice": 73
     },
@@ -1100,7 +917,7 @@
      "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 38,
+     "probabilita": 86,
      "tMedia": -2,
      "codice": 71
     },
@@ -1111,12 +928,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 14,
+     "probabilita": 5,
      "tMedia": -7,
-     "codice": 71
+     "codice": 3
     }
    ]
   },
@@ -1134,7 +951,7 @@
    "neve": "Fenomeno più intenso: neve debole",
    "zero": "1200-1300 m",
    "zeroOre": "6-18",
-   "raffiche": 28,
+   "raffiche": 29,
    "tendenza": false,
    "fasce": [
     {
@@ -1147,7 +964,7 @@
      "neveCm": 0.1,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 10,
+     "probabilita": 5,
      "tMedia": -8,
      "codice": 71
     },
@@ -1188,14 +1005,14 @@
    "oggiDaAdesso": false,
    "codice": 3,
    "min": -10,
-   "max": -8,
+   "max": -7,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
    "neve": "Fenomeno più intenso: coperto",
    "zero": "1200-1300 m",
    "zeroOre": "6-18",
-   "raffiche": 34,
+   "raffiche": 28,
    "tendenza": false,
    "fasce": [
     {
@@ -1208,7 +1025,7 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 0,
      "tMedia": -9,
      "codice": 3
     },
@@ -1247,16 +1064,16 @@
    "data": "2027-01-05",
    "finestra": "dalle 6 di martedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
+   "codice": 2,
    "min": -8,
-   "max": 1,
+   "max": 2,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
-   "zero": "1300-2000 m",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "1200-2000 m",
    "zeroOre": "6-18",
-   "raffiche": 33,
+   "raffiche": 26,
    "tendenza": false,
    "fasce": [
     {
@@ -1270,7 +1087,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 0,
-     "tMedia": -6,
+     "tMedia": -7,
      "codice": 0
     },
     {
@@ -1283,9 +1100,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
-     "tMedia": -1,
-     "codice": 1
+     "probabilita": 0,
+     "tMedia": -2,
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -1297,9 +1114,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 10,
-     "tMedia": 0,
-     "codice": 3
+     "probabilita": 5,
+     "tMedia": 1,
+     "codice": 2
     }
    ]
   },
@@ -1308,16 +1125,16 @@
    "data": "2027-01-06",
    "finestra": "dalle 6 di mercoledì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
+   "codice": 2,
    "min": 2,
    "max": 4,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
-   "zero": "2200-2500 m",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
+   "zero": "2300-2400 m",
    "zeroOre": "6-18",
-   "raffiche": 36,
+   "raffiche": 32,
    "tendenza": true,
    "fasce": [
     {
@@ -1330,9 +1147,9 @@
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 5,
+     "probabilita": 0,
      "tMedia": 2,
-     "codice": 3
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -1345,7 +1162,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": 5,
-     "tMedia": 4,
+     "tMedia": 3,
      "codice": 0
     },
     {
@@ -1353,82 +1170,21 @@
      "ore": "18-6",
      "stato": "incompleta",
      "dalle": null,
-     "oreConDati": 1,
+     "oreConDati": 7,
      "oreAttese": 12,
      "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
-     "probabilita": 10,
-     "tMedia": 4,
-     "codice": 0
+     "probabilita": 5,
+     "tMedia": 3,
+     "codice": 2
     }
    ]
   }
  ],
- "meteoCh2Ora": "sabato 02/01, ore 0:38",
+ "meteoCh2Ora": "sabato 02/01, ore 6:59",
  "meteoCh2Errore": null,
  "meteoYr": [
-  {
-   "giorno": "Venerdì 1",
-   "data": "2027-01-01",
-   "finestra": "dalle 0:00 alle 6 di oggi",
-   "oggiDaAdesso": true,
-   "codice": 73,
-   "min": -4,
-   "max": -2,
-   "neveCm": 2.2,
-   "neveTracce": false,
-   "pioggiaMm": 0,
-   "neve": "Neve soprattutto: notte. Fenomeno più intenso: neve moderata",
-   "zero": null,
-   "zeroOre": null,
-   "raffiche": null,
-   "tendenza": false,
-   "fasce": [
-    {
-     "nome": "Mattina",
-     "ore": "6-12",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Pomeriggio",
-     "ore": "12-18",
-     "stato": "passata",
-     "dalle": null,
-     "oreConDati": 0,
-     "oreAttese": 0,
-     "neveCm": null,
-     "neveTracce": false,
-     "pioggiaMm": null,
-     "probabilita": null,
-     "tMedia": null,
-     "codice": null
-    },
-    {
-     "nome": "Notte",
-     "ore": "18-6",
-     "stato": "parziale",
-     "dalle": 0,
-     "oreConDati": 6,
-     "oreAttese": 6,
-     "neveCm": 2.2,
-     "neveTracce": false,
-     "pioggiaMm": 0.0,
-     "probabilita": null,
-     "tMedia": -3,
-     "codice": 73
-    }
-   ]
-  },
   {
    "giorno": "Sabato 2",
    "data": "2027-01-02",
@@ -1437,10 +1193,10 @@
    "codice": 86,
    "min": -14,
    "max": -1,
-   "neveCm": 4.9,
+   "neveCm": 6.2,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Neve soprattutto: mattina, pomeriggio, notte. Fenomeno più intenso: rovesci di neve forti",
+   "neve": "Neve soprattutto: mattina, pomeriggio. Fenomeno più intenso: rovesci di neve forti",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1453,7 +1209,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 2.5,
+     "neveCm": 3.4,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1467,7 +1223,7 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 1.6,
+     "neveCm": 2.5,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
@@ -1481,12 +1237,12 @@
      "dalle": null,
      "oreConDati": 12,
      "oreAttese": 12,
-     "neveCm": 0.8,
+     "neveCm": 0.3,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -11,
-     "codice": 85
+     "codice": 73
     }
    ]
   },
@@ -1496,8 +1252,8 @@
    "finestra": "dalle 6 di domenica alle 6 del giorno dopo",
    "oggiDaAdesso": false,
    "codice": 45,
-   "min": -22,
-   "max": -8,
+   "min": -21,
+   "max": -7,
    "neveCm": 0,
    "neveTracce": false,
    "pioggiaMm": 0,
@@ -1518,8 +1274,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -14,
-     "codice": 45
+     "tMedia": -13,
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -1532,7 +1288,7 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -9,
+     "tMedia": -8,
      "codice": 2
     },
     {
@@ -1556,13 +1312,13 @@
    "data": "2027-01-04",
    "finestra": "dalle 6 di lunedì alle 6 del giorno dopo",
    "oggiDaAdesso": false,
-   "codice": 3,
-   "min": -21,
+   "codice": 2,
+   "min": -19,
    "max": -6,
-   "neveCm": 0.2,
+   "neveCm": 0.1,
    "neveTracce": false,
    "pioggiaMm": 0,
-   "neve": "Fenomeno più intenso: coperto",
+   "neve": "Fenomeno più intenso: parzialmente nuvoloso",
    "zero": null,
    "zeroOre": null,
    "raffiche": null,
@@ -1580,7 +1336,7 @@
      "pioggiaMm": 0.0,
      "probabilita": null,
      "tMedia": -17,
-     "codice": 3
+     "codice": 2
     },
     {
      "nome": "Pomeriggio",
@@ -1589,12 +1345,12 @@
      "dalle": null,
      "oreConDati": 6,
      "oreAttese": 6,
-     "neveCm": 0.1,
+     "neveCm": 0.0,
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -7,
-     "codice": 3
+     "tMedia": -8,
+     "codice": 2
     },
     {
      "nome": "Notte",
@@ -1607,8 +1363,8 @@
      "neveTracce": false,
      "pioggiaMm": 0.0,
      "probabilita": null,
-     "tMedia": -9,
-     "codice": 3
+     "tMedia": -12,
+     "codice": 2
     }
    ]
   },
@@ -1857,7 +1613,7 @@
    ]
   }
  ],
- "meteoYrOra": "sabato 02/01, ore 0:38",
+ "meteoYrOra": "sabato 02/01, ore 6:59",
  "meteoYrErrore": null,
  "valanghe": [
   {
@@ -1875,31 +1631,12 @@
    "url": "https://static.avalanche.report/eaws_bulletins/2027-01-02/2027-01-02-IT-23.json"
   }
  ],
- "valangheOra": "sabato 02/01, ore 0:38",
+ "valangheOra": "sabato 02/01, ore 6:59",
  "valangheErrore": null,
  "cfvda": {
   "emesso": "Venerdì 01 Gennaio 2027 alle 11:16",
   "situazione": "Una perturbazione interesserà nel pomeriggio di oggi la Valle d'Aosta, con nevicate nel fondovalle, da domani si avrà la rotazione delle correnti da nord, con temperature fredde fino a inizio settimana, in seguito è probabile una parziale rimonta anticiclonica.",
   "giorni": [
-   {
-    "giorno": "Venerdì 1",
-    "data": "2027-01-01",
-    "previsione": "Nubi in aumento, precipitazioni dal pomeriggio, intense nel settore nord-occidentale, nevose oltre 500 m, in attenuazione in serata.",
-    "temperature": "in lieve calo nelle valli e in lieve aumento in montagna.",
-    "venti": "3000 m forti nord-occidentali, in rotazione da W; episodi di foehn nelle valli superiori.",
-    "zeroTermico": "700 m → 1200 m",
-    "temp1500": "-4°C → -1°C",
-    "temp3000": "-15°C → -10°C",
-    "aosta": {
-     "min": 1,
-     "max": 5
-    },
-    "cogne": {
-     "min": -8,
-     "max": 1
-    },
-    "segnalazioni": "neve moderata a quote medie"
-   },
    {
     "giorno": "Sabato 2",
     "data": "2027-01-02",
@@ -1962,7 +1699,7 @@
   },
   "url": "https://cf.regione.vda.it/it/bollettino-meteo"
  },
- "cfvdaOra": "sabato 02/01, ore 0:38",
+ "cfvdaOra": "sabato 02/01, ore 6:59",
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
@@ -2011,9 +1748,9 @@
   "aggiornatoFonte": "venerdì 01/01, ore 8:00",
   "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
   "ultimaOraFonteIso": "2027-01-01T08:00+01:00",
-  "letto": "sabato 02/01, ore 0:38",
-  "lettoIso": "2027-01-02T00:38+01:00",
-  "vecchio": false,
+  "letto": "sabato 02/01, ore 6:59",
+  "lettoIso": "2027-01-02T06:59+01:00",
+  "vecchio": true,
   "giornata": {
    "data": "2027-01-01",
    "aperti": 13,
@@ -2059,12 +1796,12 @@
    "telecabinaAperta": true,
    "aggiornatoFonte": "venerdì 01/01, ore 8:00",
    "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
-   "letto": "sabato 02/01, ore 0:38",
-   "lettoIso": "2027-01-02T00:38+01:00"
+   "letto": "sabato 02/01, ore 6:59",
+   "lettoIso": "2027-01-02T06:59+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 0:38",
+ "impiantiOra": "sabato 02/01, ore 6:59",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
