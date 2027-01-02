@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 8:29",
- "aggiornatoIso": "2027-01-02T08:29:03+01:00",
+ "aggiornato": "sabato 02/01, ore 8:56",
+ "aggiornatoIso": "2027-01-02T08:56:31+01:00",
  "aggiornatoCompleto": "sabato 02/01, ore 6:59",
- "prossimo": "sabato 02/01, ore 8:42",
+ "prossimo": "sabato 02/01, ore 8:57",
  "impianto": {
   "id": "pila",
   "nome": "Pila",
@@ -12,7 +12,7 @@
   "notaImpianti": null,
   "puntoMeteo": "centro delle piste di Pila"
  },
- "sintesi": "Impianti aperti 13 su 15, piste 26 su 37 (Skilife, ora indicata dalla fonte: venerdì 01/01, ore 8:00, letto sabato 02/01, ore 8:29). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 12 su 15, piste 17 su 37 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 8:30, letto sabato 02/01, ore 8:56). Telecabina Aosta-Pila aperta. Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 2",
@@ -1703,10 +1703,10 @@
  "cfvdaErrore": null,
  "impianti": {
   "fonte": "Skilife",
-  "aperti": 13,
+  "aperti": 12,
   "totale": 15,
   "piste": {
-   "aperte": 26,
+   "aperte": 17,
    "totale": 37
   },
   "listaAperti": [
@@ -1715,7 +1715,6 @@
    "Leissé",
    "Gorraz Gran Grimod",
    "Grimod",
-   "Couis 2",
    "Gorraz - Couis",
    "Couis - Platta de Grevon",
    "Baby Gorraz",
@@ -1725,6 +1724,7 @@
    "La Nouva"
   ],
   "listaChiusi": [
+   "Couis 2",
    "Grimondet",
    "Fun Park Chacard"
   ],
@@ -1734,29 +1734,38 @@
    "Gorraz",
    "Plan Perdu",
    "La Nouva",
+   "Tsa Creuisa",
+   "Couis 1",
    "Bellevue",
+   "Resselin",
+   "Couis 2",
+   "Grimondet",
    "Variante Grimondet",
+   "Lo Goil",
+   "Variante Lo Goil",
    "Plan Praz",
+   "Platta de Grevon",
    "Fun Park Chacard",
+   "Skiweg 9-10-19",
    "9a",
    "9b"
   ],
   "pisteRiservate": [],
   "pisteNd": [],
-  "neveSuoloCm": 50,
+  "neveSuoloCm": 100,
   "telecabinaAperta": true,
-  "aggiornatoFonte": "venerdì 01/01, ore 8:00",
-  "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
-  "ultimaOraFonteIso": "2027-01-01T08:00+01:00",
-  "letto": "sabato 02/01, ore 8:29",
-  "lettoIso": "2027-01-02T08:29+01:00",
-  "vecchio": true,
+  "aggiornatoFonte": "sabato 02/01, ore 8:30",
+  "aggiornatoFonteIso": "2027-01-02T08:30+01:00",
+  "ultimaOraFonteIso": "2027-01-02T08:30+01:00",
+  "letto": "sabato 02/01, ore 8:56",
+  "lettoIso": "2027-01-02T08:56+01:00",
+  "vecchio": false,
   "giornata": {
-   "data": "2027-01-01",
-   "aperti": 13,
+   "data": "2027-01-02",
+   "aperti": 12,
    "totale": 15,
    "piste": {
-    "aperte": 26,
+    "aperte": 17,
     "totale": 37
    },
    "listaAperti": [
@@ -1765,7 +1774,6 @@
     "Leissé",
     "Gorraz Gran Grimod",
     "Grimod",
-    "Couis 2",
     "Gorraz - Couis",
     "Couis - Platta de Grevon",
     "Baby Gorraz",
@@ -1775,6 +1783,7 @@
     "La Nouva"
    ],
    "listaChiusi": [
+    "Couis 2",
     "Grimondet",
     "Fun Park Chacard"
    ],
@@ -1784,24 +1793,33 @@
     "Gorraz",
     "Plan Perdu",
     "La Nouva",
+    "Tsa Creuisa",
+    "Couis 1",
     "Bellevue",
+    "Resselin",
+    "Couis 2",
+    "Grimondet",
     "Variante Grimondet",
+    "Lo Goil",
+    "Variante Lo Goil",
     "Plan Praz",
+    "Platta de Grevon",
     "Fun Park Chacard",
+    "Skiweg 9-10-19",
     "9a",
     "9b"
    ],
    "pisteRiservate": [],
    "pisteNd": [],
    "telecabinaAperta": true,
-   "aggiornatoFonte": "venerdì 01/01, ore 8:00",
-   "aggiornatoFonteIso": "2027-01-01T08:00+01:00",
-   "letto": "sabato 02/01, ore 8:29",
-   "lettoIso": "2027-01-02T08:29+01:00"
+   "aggiornatoFonte": "sabato 02/01, ore 8:30",
+   "aggiornatoFonteIso": "2027-01-02T08:30+01:00",
+   "letto": "sabato 02/01, ore 8:56",
+   "lettoIso": "2027-01-02T08:56+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 8:29",
+ "impiantiOra": "sabato 02/01, ore 8:56",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Pollein-Saint-Marcel",
