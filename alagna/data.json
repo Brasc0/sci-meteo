@@ -1,8 +1,8 @@
 {
- "aggiornato": "sabato 02/01, ore 8:56",
- "aggiornatoIso": "2027-01-02T08:56:31+01:00",
+ "aggiornato": "sabato 02/01, ore 9:35",
+ "aggiornatoIso": "2027-01-02T09:35:39+01:00",
  "aggiornatoCompleto": "sabato 02/01, ore 6:59",
- "prossimo": "sabato 02/01, ore 8:57",
+ "prossimo": "sabato 02/01, ore 9:42",
  "impianto": {
   "id": "alagna",
   "nome": "Alagna",
@@ -12,7 +12,7 @@
   "notaImpianti": "Tutto il comprensorio Monterosa Ski collegato: Alagna, Gressoney-La-Trinité e Champoluc (somma dei tre settori su Skilife).",
   "puntoMeteo": "Alagna Valsesia: Gressoney e Champoluc possono avere meteo diverso"
  },
- "sintesi": "Impianti aperti 22 su 28, piste 36 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 8:00, letto sabato 02/01, ore 8:56). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
+ "sintesi": "Impianti aperti 22 su 28, piste 39 su 63 (Skilife, ora indicata dalla fonte: sabato 02/01, ore 8:40, letto sabato 02/01, ore 9:35). Pericolo valanghe, grado massimo tra le zone vicine: sabato 2 3 marcato.",
  "meteo": [
   {
    "giorno": "Sabato 2",
@@ -1708,12 +1708,13 @@
   "aperti": 22,
   "totale": 28,
   "piste": {
-   "aperte": 36,
+   "aperte": 39,
    "totale": 63
   },
   "listaAperti": [
    "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
    "Alagna: ALAGNA-PIANALUNGA",
+   "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: TAPIS ROULANT PIANALUNGA",
    "Gressoney: SANTANNA-BETTAFORCA",
    "Gressoney: TAPIS ROULANT SANTANNA 1",
@@ -1725,7 +1726,6 @@
    "Gressoney: BEDEMIE-SEEHORN",
    "Gressoney: PUNTA JOLANDA",
    "Champoluc: CHAMPOLUC-CREST",
-   "Champoluc: BETTAFORCA",
    "Champoluc: FONTANEY 1",
    "Champoluc: FONTANEY 2",
    "Champoluc: CREST-ALPE OSTAFA III",
@@ -1736,12 +1736,12 @@
    "Champoluc: ALPE MANDRIA"
   ],
   "listaChiusi": [
-   "Alagna: PIANALUNGA-BOCCHETTA",
    "Alagna: WOLD 2",
    "Alagna: TAPIS ROULANT WOLD",
    "Alagna: CIMALEGNA-SALATI",
    "Gressoney: GABIET-PASSO DEI SALATI",
-   "Gressoney: PASSO DEI SALATI-INDREN"
+   "Gressoney: PASSO DEI SALATI-INDREN",
+   "Champoluc: BETTAFORCA"
   ],
   "pisteChiuse": [
    "Alagna: ALAGNA",
@@ -1762,34 +1762,37 @@
    "Gressoney: SALATI 2",
    "Gressoney: SALATI 1",
    "Champoluc: PIAN DE LA SAL",
-   "Champoluc: OSTAFA 2",
    "Champoluc: CIOSAL",
    "Champoluc: COLLE BETTAFORCA"
   ],
-  "pisteRiservate": [],
-  "pisteNd": [
-   "Alagna: MULLERO",
+  "pisteRiservate": [
    "Alagna: MULLERO COMPETITION",
    "Alagna: RACCORDO COMPETITION",
+   "Gressoney: JOLANDA 1",
+   "Champoluc: DEL MONTE",
+   "Champoluc: OSTAFA 2"
+  ],
+  "pisteNd": [
    "Gressoney: SALATI",
    "Gressoney: SALATI VARIANTE",
-   "Gressoney: PASSO DEI SALATI"
+   "Gressoney: PASSO DEI SALATI",
+   "Champoluc: DEL COLLE"
   ],
   "neveSuoloCm": 30,
   "telecabinaAperta": null,
-  "aggiornatoFonte": "sabato 02/01, ore 8:00",
-  "aggiornatoFonteIso": "2027-01-02T08:00+01:00",
-  "ultimaOraFonteIso": "2027-01-02T08:40+01:00",
-  "letto": "sabato 02/01, ore 8:56",
-  "lettoIso": "2027-01-02T08:56+01:00",
+  "aggiornatoFonte": "sabato 02/01, ore 8:40",
+  "aggiornatoFonteIso": "2027-01-02T08:40+01:00",
+  "ultimaOraFonteIso": "2027-01-02T09:20+01:00",
+  "letto": "sabato 02/01, ore 9:35",
+  "lettoIso": "2027-01-02T09:35+01:00",
   "vecchio": false,
   "perArea": [
    {
     "nome": "Alagna",
-    "aperti": 3,
+    "aperti": 4,
     "totale": 7,
     "piste": {
-     "aperte": 4,
+     "aperte": 7,
      "totale": 18
     },
     "neveSuoloCm": 50
@@ -1806,7 +1809,7 @@
    },
    {
     "nome": "Champoluc",
-    "aperti": 10,
+    "aperti": 9,
     "totale": 10,
     "piste": {
      "aperte": 15,
@@ -1821,12 +1824,13 @@
    "aperti": 22,
    "totale": 28,
    "piste": {
-    "aperte": 36,
+    "aperte": 39,
     "totale": 63
    },
    "listaAperti": [
     "Alagna: PIANALUNGA-CIMALEGNA-SALAT",
     "Alagna: ALAGNA-PIANALUNGA",
+    "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: TAPIS ROULANT PIANALUNGA",
     "Gressoney: SANTANNA-BETTAFORCA",
     "Gressoney: TAPIS ROULANT SANTANNA 1",
@@ -1838,7 +1842,6 @@
     "Gressoney: BEDEMIE-SEEHORN",
     "Gressoney: PUNTA JOLANDA",
     "Champoluc: CHAMPOLUC-CREST",
-    "Champoluc: BETTAFORCA",
     "Champoluc: FONTANEY 1",
     "Champoluc: FONTANEY 2",
     "Champoluc: CREST-ALPE OSTAFA III",
@@ -1849,12 +1852,12 @@
     "Champoluc: ALPE MANDRIA"
    ],
    "listaChiusi": [
-    "Alagna: PIANALUNGA-BOCCHETTA",
     "Alagna: WOLD 2",
     "Alagna: TAPIS ROULANT WOLD",
     "Alagna: CIMALEGNA-SALATI",
     "Gressoney: GABIET-PASSO DEI SALATI",
-    "Gressoney: PASSO DEI SALATI-INDREN"
+    "Gressoney: PASSO DEI SALATI-INDREN",
+    "Champoluc: BETTAFORCA"
    ],
    "pisteChiuse": [
     "Alagna: ALAGNA",
@@ -1875,27 +1878,30 @@
     "Gressoney: SALATI 2",
     "Gressoney: SALATI 1",
     "Champoluc: PIAN DE LA SAL",
-    "Champoluc: OSTAFA 2",
     "Champoluc: CIOSAL",
     "Champoluc: COLLE BETTAFORCA"
    ],
-   "pisteRiservate": [],
-   "pisteNd": [
-    "Alagna: MULLERO",
+   "pisteRiservate": [
     "Alagna: MULLERO COMPETITION",
     "Alagna: RACCORDO COMPETITION",
+    "Gressoney: JOLANDA 1",
+    "Champoluc: DEL MONTE",
+    "Champoluc: OSTAFA 2"
+   ],
+   "pisteNd": [
     "Gressoney: SALATI",
     "Gressoney: SALATI VARIANTE",
-    "Gressoney: PASSO DEI SALATI"
+    "Gressoney: PASSO DEI SALATI",
+    "Champoluc: DEL COLLE"
    ],
    "telecabinaAperta": null,
    "perArea": [
     {
      "nome": "Alagna",
-     "aperti": 3,
+     "aperti": 4,
      "totale": 7,
      "piste": {
-      "aperte": 4,
+      "aperte": 7,
       "totale": 18
      },
      "neveSuoloCm": 50
@@ -1912,7 +1918,7 @@
     },
     {
      "nome": "Champoluc",
-     "aperti": 10,
+     "aperti": 9,
      "totale": 10,
      "piste": {
       "aperte": 15,
@@ -1921,14 +1927,14 @@
      "neveSuoloCm": 30
     }
    ],
-   "aggiornatoFonte": "sabato 02/01, ore 8:00",
-   "aggiornatoFonteIso": "2027-01-02T08:00+01:00",
-   "letto": "sabato 02/01, ore 8:56",
-   "lettoIso": "2027-01-02T08:56+01:00"
+   "aggiornatoFonte": "sabato 02/01, ore 8:40",
+   "aggiornatoFonteIso": "2027-01-02T08:40+01:00",
+   "letto": "sabato 02/01, ore 9:35",
+   "lettoIso": "2027-01-02T09:35+01:00"
   },
   "serale": null
  },
- "impiantiOra": "sabato 02/01, ore 8:56",
+ "impiantiOra": "sabato 02/01, ore 9:35",
  "impiantiErrore": null,
  "zoneValanghe": [
   "Alpi Pennine di confine (Alagna)",
